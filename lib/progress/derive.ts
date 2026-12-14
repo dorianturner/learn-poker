@@ -1,6 +1,6 @@
 // Pure derivations from raw progress: spot state (mastery + spaced repetition),
 // gates, stage status and per-game bests. Used on the device and on the server.
-import { GAMES, GATE_STAGES, STAGES, GameMeta, gameById, gameHref, noteById, noteHref } from '@/content/curriculum';
+import { GAMES, GATE_STAGES, STAGES, GameMeta, gameById, gameHref, gateGames, noteById, noteHref } from '@/content/curriculum';
 import { CLEAN_EV, Grade, gradeAtLeast, gradeFromEv } from '@/lib/scoring';
 import type { Decision, GateOverride, ProgressData, Round } from './types';
 
@@ -128,7 +128,8 @@ export function computeGates(rounds: Round[], overrides: GateOverride[]): GateSt
     const stage = STAGES.find((s) => s.n === gate)!;
     const met: string[] = [];
     let passedAt = 0;
-    for (const gid of stage.games) {
+    const games = gateGames(stage);
+    for (const gid of games) {
       const g = gameById(gid)!;
       const hit = rounds.filter((r) => r.game === gid && r.mode === 'path' && meetsTarget(g, r)).sort((a, b) => a.at - b.at)[0];
       if (hit) {
@@ -138,8 +139,8 @@ export function computeGates(rounds: Round[], overrides: GateOverride[]): GateSt
     }
     const ov = [...overrides].filter((o) => o.gate === gate).sort((a, b) => b.at - a.at)[0];
     const overridden = !!ov?.on;
-    const natural = met.length === stage.games.length;
-    out.push({ gate, stage: gate, met, total: stage.games.length, passed: natural || overridden, overridden: overridden && !natural, passedAt: natural ? passedAt : ov?.on ? ov.at : null });
+    const natural = met.length === games.length;
+    out.push({ gate, stage: gate, met, total: games.length, passed: natural || overridden, overridden: overridden && !natural, passedAt: natural ? passedAt : ov?.on ? ov.at : null });
   }
   return out;
 }
@@ -244,7 +245,8 @@ function stepIn(sn: number, d: Pick<Derived, 'notesRead' | 'gates'>, skipGame?: 
   const note = s.notes.find((id) => !d.notesRead.has(id));
   if (note) return { kind: 'note', id: note, title: noteById(note)!.title, href: noteHref(note) };
   const met = d.gates.find((g) => g.gate === s.n)?.met ?? [];
-  const game = s.games.find((id) => !met.includes(id) && id !== skipGame) ?? s.games.find((id) => !met.includes(id));
+  const gs = gateGames(s);
+  const game = gs.find((id) => !met.includes(id) && id !== skipGame) ?? gs.find((id) => !met.includes(id));
   if (game) return { kind: 'game', id: game, title: gameById(game)!.title, href: gameHref(game) };
   return null;
 }
