@@ -18,6 +18,8 @@ export interface GameMeta {
   scoredBy: string;
   /** postflop games need solver files */
   needsSolutions?: boolean;
+  /** extra drills: listed with the stage, but not part of its gate */
+  drill?: boolean;
 }
 
 export interface NoteMeta {
@@ -50,6 +52,12 @@ export const GAMES: GameMeta[] = [
   { id: 'open-or-fold', title: 'Open or fold', stage: 2, type: 'sprint', seconds: 60, line: 'Folded to you: raise or fold.', target: { kind: 'points', value: 30 }, scoredBy: 'Points' },
   { id: 'defend-or-fold', title: 'Defend or fold', stage: 2, type: 'sprint', seconds: 60, line: 'In the big blind against an open: fold, call or 3-bet.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
   { id: '3bet-ladder', title: '3-bet ladder', stage: 2, type: 'round', line: 'Climb a preflop sequence: fold, call, 3-bet or 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
+  { id: 'seat-utg', title: 'UTG preflop', stage: 2, type: 'round', line: 'Every UTG decision: open, and facing a 3-bet from each seat.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'seat-hj', title: 'HJ preflop', stage: 2, type: 'round', line: 'Every hijack decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'seat-co', title: 'CO preflop', stage: 2, type: 'round', line: 'Every cutoff decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'seat-btn', title: 'BTN preflop', stage: 2, type: 'round', line: 'Every button decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'seat-sb', title: 'SB preflop', stage: 2, type: 'round', line: 'Every small blind decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'seat-bb', title: 'BB preflop', stage: 2, type: 'round', line: 'Every big blind decision: defend against each seat, then face a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
 
   { id: 'btn-vs-bb-flop', title: 'C-bet or check', stage: 3, type: 'round', line: 'You opened, the big blind called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
   { id: 'bb-vs-cbet', title: 'Defend vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
@@ -63,6 +71,8 @@ export const GAMES: GameMeta[] = [
   { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true },
 
   { id: 'hu-preflop', title: 'Heads-up preflop', stage: 8, type: 'round', line: 'Two players: every preflop decision from the button and the big blind.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
+  { id: 'hu-btn', title: 'Heads-up button', stage: 8, type: 'round', line: 'Every decision on the heads-up button: open or limp, then face raises.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'hu-bb', title: 'Heads-up big blind', stage: 8, type: 'round', line: 'Every decision in the heads-up big blind: limps, raises and 4-bets.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
   { id: 'hu-cbet', title: 'Heads-up c-bet', stage: 8, type: 'round', line: 'You raised the button, the BB called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
   { id: 'hu-defend', title: 'Heads-up defend', stage: 8, type: 'round', line: 'In the big blind facing the button’s c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
@@ -102,7 +112,10 @@ const gamesOf = (s: number) => GAMES.filter((g) => g.stage === s).map((g) => g.i
 
 export const STAGES: Stage[] = [
   { n: 1, id: 'foundations', name: 'Foundations', focus: 'Hand rankings, pot odds, outs and combos until they are instant.', notes: notesOf(1), games: gamesOf(1) },
-  { n: 2, id: 'preflop', name: 'Preflop', focus: 'Open, defend and 3-bet from charts you can paint from memory.', notes: notesOf(2), games: gamesOf(2) },
+  {
+    n: 2, id: 'preflop', name: 'Preflop', focus: 'Open, defend and 3-bet from charts you can paint from memory.', notes: notesOf(2), games: gamesOf(2),
+    pages: [{ id: 'preflop-charts', title: 'Preflop charts', href: '/charts' }],
+  },
   { n: 3, id: 'flop', name: 'Flop', focus: 'Read range and nut advantage, then c-bet and defend by texture.', notes: notesOf(3), games: gamesOf(3) },
   { n: 4, id: 'turn-and-river', name: 'Turn and river', focus: 'Barrel the right cards, bluff with blockers, catch bluffs at the right price.', notes: notesOf(4), games: gamesOf(4) },
   { n: 5, id: '3bet-pots', name: '3-bet pots and stack depth', focus: 'Lower SPR, stronger ranges: commit with the right hands.', notes: notesOf(5), games: gamesOf(5) },
@@ -117,6 +130,7 @@ export const STAGES: Stage[] = [
   },
   {
     n: 8, id: 'heads-up', name: 'Heads-up', focus: 'Two players: play almost every hand, defend wide, and use position.', notes: notesOf(8), games: gamesOf(8),
+    pages: [{ id: 'hu-charts', title: 'Heads-up charts', href: '/charts?seat=hu-btn' }],
   },
 ];
 
@@ -129,6 +143,8 @@ export const REVIEW_PAGES: PageMeta[] = [
 export const GATE_STAGE: Record<number, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
 
 export const gameById = (id: string) => GAMES.find((g) => g.id === id);
+/** The games a stage's gate asks for (its drills are left out). */
+export const gateGames = (s: Stage) => s.games.filter((id) => !gameById(id)?.drill);
 export const noteById = (id: string) => NOTES.find((n) => n.id === id);
 export const stageByN = (n: number) => STAGES.find((s) => s.n === n);
 

@@ -13,8 +13,10 @@
 // Pots that see a flop are not played out. Each player's share of the pot is their
 // equity weighted by a realisation factor:
 //   R = position x (1 + G x (equity - fair share)) x (1 + L x playability)
-// position: in position 1, out of position 0.85 (single-raised), 0.9 (3-bet),
-// 0.95 (4-bet); all-in pots use raw equity. Strong hands realise more, weak hands
+// position: in position 1, out of position 0.85 (single-raised), 0.8 (3-bet),
+// 0.85 (4-bet); all-in pots use raw equity. G is 0.5 in single-raised pots and
+// 1.5 in 3-bet and 4-bet pots (tuned so fold-to-3-bet and fold-to-4-bet land
+// near published 100bb charts). Env PF_OOP, PF_G, PF_G3, PF_OUT override. Strong hands realise more, weak hands
 // less; suited, connected hands and pairs a little more. 3-way equity is estimated
 // from pairwise equities.
 //
@@ -29,8 +31,13 @@ const P = 6, SB = 4, BB = 5;
 const POST_RANK = [2, 3, 4, 5, 0, 1]; // postflop order: SB, BB, UTG, HJ, CO, BTN (last = in position)
 const STACK = 100;
 type PotType = 'srp' | '3bp' | '4bp' | 'allin';
-const OOP_R: Record<PotType, number> = { srp: 0.85, '3bp': 0.9, '4bp': 0.95, allin: 1 };
-const G = Number(process.env.PF_G ?? 0.4), L = Number(process.env.PF_L ?? 0.5);
+const [oS, o3, o4] = (process.env.PF_OOP ?? '0.85,0.8,0.85').split(',').map(Number);
+const OOP_R: Record<PotType, number> = { srp: oS, '3bp': o3, '4bp': o4, allin: 1 };
+const OUT = process.env.PF_OUT ?? 'data/preflop';
+const G = Number(process.env.PF_G ?? 0.5), L = Number(process.env.PF_L ?? 0.5);
+// G in 3-bet and 4-bet pots: at a low stack-to-pot ratio weak hands realise even less
+const G3 = Number(process.env.PF_G3 ?? 1.5);
+const GT: Record<PotType, number> = { srp: G, '3bp': G3, '4bp': G3, allin: 0 };
 
 const E = JSON.parse(fs.readFileSync('data/preflop/equity.json', 'utf8')) as { classes: string[]; eq: number[]; pairs: number[] };
 const CL = E.classes;
@@ -66,8 +73,8 @@ for (const t of Object.keys(SHARE) as PotType[]) {
     for (let j = 0; j < n; j++) {
       const eo = EQ[i * n + j], ei = 1 - eo;
       if (t === 'allin') { SHARE[t][i * n + j] = eo; continue; }
-      const ro = OOP_R[t] * (1 + G * (eo - 0.5)) * (1 + L * PLAY[i]);
-      const rip = 1 * (1 + G * (ei - 0.5)) * (1 + L * PLAY[j]);
+      const ro = OOP_R[t] * (1 + GT[t] * (eo - 0.5)) * (1 + L * PLAY[i]);
+      const rip = 1 * (1 + GT[t] * (ei - 0.5)) * (1 + L * PLAY[j]);
       SHARE[t][i * n + j] = (eo * ro) / (eo * ro + ei * rip || 1);
     }
 }
@@ -445,8 +452,8 @@ for (const c of charts) {
   const ev = ids.length === 1 ? Object.fromEntries(labels.map((l, j) => [l, NODE_EV.get(ids[0])![j]])) : blendEv(ids, labels);
   evOut[c.id] = Object.fromEntries(Object.entries(ev).map(([l, v]) => [l === 'raise' && c.kind !== 'rfi' ? l : l, v.map((x) => Math.round(x * 1000) / 1000)]));
 }
-fs.writeFileSync('data/preflop/ev.json', JSON.stringify({ note: 'EV in bb of each action for each hand class (order: classes) at each chart spot, from that decision on, against the solved strategies.', classes: CL, ev: evOut }) + '\n');
-fs.writeFileSync('data/preflop/charts.json', JSON.stringify({ meta, charts }, null, 1) + '\n');
-fs.writeFileSync('data/preflop/solve-report.json', JSON.stringify({ iterations: ITER, seconds: (Date.now() - t0) / 1000, evPerSeatBb: Object.fromEntries(POS.map((p, i) => [p, +base[i].toFixed(4)])), gainPerSeatMbb: Object.fromEntries(POS.map((p, i) => [p, +(gains[i] * 1000).toFixed(2)])) }, null, 1) + '\n');
+fs.writeFileSync(`${OUT}/ev.json`, JSON.stringify({ note: 'EV in bb of each action for each hand class (order: classes) at each chart spot, from that decision on, against the solved strategies.', classes: CL, ev: evOut }) + '\n');
+fs.writeFileSync(`${OUT}/charts.json`, JSON.stringify({ meta, charts }, null, 1) + '\n');
+fs.writeFileSync(`${OUT}/solve-report.json`, JSON.stringify({ iterations: ITER, seconds: (Date.now() - t0) / 1000, evPerSeatBb: Object.fromEntries(POS.map((p, i) => [p, +base[i].toFixed(4)])), gainPerSeatMbb: Object.fromEntries(POS.map((p, i) => [p, +(gains[i] * 1000).toFixed(2)])) }, null, 1) + '\n');
 console.log('EV per seat (bb/hand):', POS.map((p, i) => `${p} ${base[i].toFixed(3)}`).join(', '));
 console.log(`wrote ${charts.length} charts`);

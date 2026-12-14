@@ -66,7 +66,6 @@ function FeedbackPanel({ verdict, onNext, last, item, answer }: { verdict: Verdi
         <b><SuitText text={verdict.summary} /></b>
         {verdict.evLost !== null ? <span className="mono">{verdict.evLost < 0.005 ? '0.00bb' : `−${verdict.evLost.toFixed(2)}bb`}</span> : null}
       </div>
-      {Custom ? <Custom q={item.q} answer={answer} verdict={verdict} /> : null}
       {verdict.rows ? (
         <div style={{ display: 'grid', gap: 6 }}>
           {verdict.rows.map((r) => (
@@ -80,6 +79,7 @@ function FeedbackPanel({ verdict, onNext, last, item, answer }: { verdict: Verdi
         </div>
       ) : null}
       {verdict.why ? <p className="why" style={{ margin: 0 }}><SuitText text={verdict.why} /></p> : null}
+      {Custom ? <Custom q={item.q} answer={answer} verdict={verdict} /> : null}
       {verdict.footnote ? <p className="meta" style={{ margin: 0 }}>{verdict.footnote}</p> : null}
       <button type="button" className="btn primary next-btn" onClick={onNext} autoFocus>
         {last ? 'See result' : 'Next'} <kbd className="key">Space</kbd>
