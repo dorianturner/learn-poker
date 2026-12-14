@@ -1,0 +1,285 @@
+{
+ "meta": {
+  "format": "6-max NLHE cash, 100bb, opens 2.5bb (SB 3bb), 3-bets about 3x in position and 3.5x out of position, 4-bets about 2.2x",
+  "source": "Hand-authored approximation of published equilibrium charts. Not solved by this platform: preflop solving is out of scope, so treat frequencies as close guides, not exact equilibrium.",
+  "notation": "postflop-solver range strings; :w is a frequency; any hand not listed folds"
+ },
+ "charts": [
+  {
+   "id": "rfi-utg",
+   "kind": "rfi",
+   "hero": "UTG",
+   "title": "UTG open",
+   "actions": {
+    "raise": "33+,22:0.5,A2s+,K9s+,Q9s+,J9s+,T9s,98s:0.5,87s:0.3,76s:0.3,65s:0.3,AJo+,KQo,ATo:0.5,KJo:0.5"
+   }
+  },
+  {
+   "id": "rfi-hj",
+   "kind": "rfi",
+   "hero": "HJ",
+   "title": "HJ open",
+   "actions": {
+    "raise": "22+,A2s+,K7s+,Q9s+,J9s+,T8s+,98s,87s,76s:0.5,65s:0.5,ATo+,KJo+,QJo,KTo:0.5"
+   }
+  },
+  {
+   "id": "rfi-co",
+   "kind": "rfi",
+   "hero": "CO",
+   "title": "CO open",
+   "actions": {
+    "raise": "22+,A2s+,K5s+,Q8s+,J8s+,T8s+,97s+,87s,76s,65s,54s,A8o+,A5o:0.5,KTo+,QTo+,JTo"
+   }
+  },
+  {
+   "id": "rfi-btn",
+   "kind": "rfi",
+   "hero": "BTN",
+   "title": "BTN open",
+   "actions": {
+    "raise": "22+,A2s+,K2s+,Q4s+,J6s+,T6s+,96s+,85s+,75s+,64s+,54s,A2o+,K9o+,K8o:0.5,QTo+,Q9o:0.5,J9o+,T9o,98o:0.5"
+   }
+  },
+  {
+   "id": "rfi-sb",
+   "kind": "rfi",
+   "hero": "SB",
+   "title": "SB open (raise or fold)",
+   "actions": {
+    "raise": "22+,A2s+,K2s+,Q4s+,J6s+,T6s+,96s+,85s+,75s+,64s+,54s,A2o+,K8o+,Q9o+,J9o+,T9o,98o:0.5"
+   }
+  },
+  {
+   "id": "hj-vs-utg",
+   "kind": "vs-open",
+   "hero": "HJ",
+   "villain": "UTG",
+   "title": "HJ facing UTG open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.5,AQs:0.5,A5s:0.5,A4s:0.5,KQs:0.5",
+    "call": "JJ:0.5,TT-77,AQs:0.5,AJs-ATs,KQs:0.5,KJs,QJs,JTs,T9s:0.5"
+   }
+  },
+  {
+   "id": "co-vs-utg",
+   "kind": "vs-open",
+   "hero": "CO",
+   "villain": "UTG",
+   "title": "CO facing UTG open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.5,AQs:0.5,A5s:0.5,A4s:0.5,KQs:0.5,AQo:0.3",
+    "call": "JJ:0.5,TT-66,AQs:0.5,AJs-ATs,KQs:0.5,KJs,QJs,JTs,T9s,98s:0.5"
+   }
+  },
+  {
+   "id": "co-vs-hj",
+   "kind": "vs-open",
+   "hero": "CO",
+   "villain": "HJ",
+   "title": "CO facing HJ open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.6,TT:0.3,AQs,AJs:0.5,A5s-A4s,KQs:0.6,AQo:0.5,KJs:0.3",
+    "call": "JJ:0.4,TT:0.7,99-66,AJs:0.5,ATs,A9s:0.5,KQs:0.4,KJs:0.7,KTs,QJs,QTs,JTs,T9s,98s"
+   }
+  },
+  {
+   "id": "btn-vs-utg",
+   "kind": "vs-open",
+   "hero": "BTN",
+   "villain": "UTG",
+   "title": "BTN facing UTG open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.4,AQs:0.5,A5s:0.5,A4s:0.5,KQs:0.4,AQo:0.3",
+    "call": "JJ:0.6,TT-55,AQs:0.5,AJs-A9s,KQs:0.6,KJs-KTs,QJs-QTs,JTs,T9s,98s,87s,76s:0.5,AQo:0.4,KQo:0.3"
+   }
+  },
+  {
+   "id": "btn-vs-hj",
+   "kind": "vs-open",
+   "hero": "BTN",
+   "villain": "HJ",
+   "title": "BTN facing HJ open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.5,TT:0.3,AQs,AJs:0.4,A5s-A3s,KQs:0.5,KJs:0.3,AQo:0.6,AJo:0.3",
+    "call": "JJ:0.5,TT:0.7,99-44,AJs:0.6,ATs-A8s,KQs:0.5,KJs:0.7,KTs-K9s,QJs-Q9s,JTs-J9s,T9s,98s,87s,76s,65s,AQo:0.4,AJo:0.4,KQo:0.7"
+   }
+  },
+  {
+   "id": "btn-vs-co",
+   "kind": "vs-open",
+   "hero": "BTN",
+   "villain": "CO",
+   "title": "BTN facing CO open",
+   "actions": {
+    "3bet": "TT+,AKs-ATs,A5s-A3s,KQs:0.6,KJs:0.6,KTs:0.6,QJs:0.5,JTs:0.3,AKo-AJo,KQo:0.5,99:0.3,76s:0.3,65s:0.3,K9s:0.3",
+    "call": "99:0.7,88-22,A9s-A6s,KQs:0.4,KJs:0.4,KTs:0.4,K9s:0.7,K8s,QJs:0.5,QTs,Q9s,JTs:0.7,J9s,T9s,T8s,98s,97s,87s,76s:0.7,65s:0.7,54s,ATo,KQo:0.5,KJo,QJo"
+   }
+  },
+  {
+   "id": "sb-vs-utg",
+   "kind": "vs-open",
+   "hero": "SB",
+   "villain": "UTG",
+   "title": "SB facing UTG open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.7,TT:0.4,AQs,AJs:0.5,A5s:0.6,A4s:0.6,KQs:0.7,AQo:0.6",
+    "call": "JJ:0.3,TT:0.3,99-77:0.4"
+   }
+  },
+  {
+   "id": "sb-vs-hj",
+   "kind": "vs-open",
+   "hero": "SB",
+   "villain": "HJ",
+   "title": "SB facing HJ open",
+   "actions": {
+    "3bet": "TT+,AKs-AJs,A5s-A4s,KQs,KJs:0.5,QJs:0.4,AKo-AQo,99:0.5,ATs:0.5",
+    "call": "99:0.3,88-66:0.4"
+   }
+  },
+  {
+   "id": "sb-vs-co",
+   "kind": "vs-open",
+   "hero": "SB",
+   "villain": "CO",
+   "title": "SB facing CO open",
+   "actions": {
+    "3bet": "99+,AKs-ATs,A9s:0.5,A5s-A3s,KQs-KTs,QJs,QTs:0.5,JTs,T9s:0.4,AKo-AJo,KQo,88:0.6,77:0.4,65s:0.3,76s:0.3",
+    "call": "88:0.3,77:0.4,66-55:0.4"
+   }
+  },
+  {
+   "id": "sb-vs-btn",
+   "kind": "vs-open",
+   "hero": "SB",
+   "villain": "BTN",
+   "title": "SB facing BTN open",
+   "actions": {
+    "3bet": "77+,AKs-A8s,A5s-A2s,KQs-K9s,QJs-Q9s,JTs-J9s,T9s,98s:0.6,87s:0.5,76s:0.5,AKo-ATo,KQo-KJo,QJo:0.5,66:0.6,55:0.5,A9o:0.4,KTo:0.4",
+    "call": "66:0.3,55:0.4,44-22:0.4,A7s-A6s:0.5"
+   }
+  },
+  {
+   "id": "bb-vs-utg",
+   "kind": "vs-open",
+   "hero": "BB",
+   "villain": "UTG",
+   "title": "BB facing UTG open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.4,AQs:0.5,A5s:0.5,A4s:0.5,KQs:0.3",
+    "call": "JJ:0.6,TT-22,AQs:0.5,AJs-A6s,A5s:0.5,A4s:0.5,A3s-A2s,KQs:0.7,KJs-K7s,QJs-Q8s,JTs-J8s,T9s-T8s,98s-97s,87s-86s,76s-75s,65s-64s,54s,AQo-ATo,KQo-KJo,QJo"
+   }
+  },
+  {
+   "id": "bb-vs-hj",
+   "kind": "vs-open",
+   "hero": "BB",
+   "villain": "HJ",
+   "title": "BB facing HJ open",
+   "actions": {
+    "3bet": "QQ+,AKs,AKo,JJ:0.5,TT:0.3,AQs,AJs:0.3,A5s-A4s,KQs:0.4,AQo:0.5",
+    "call": "JJ:0.5,TT:0.7,99-22,AJs:0.7,ATs-A6s,A3s-A2s,KQs:0.6,KJs-K6s,QJs-Q7s,JTs-J7s,T9s-T7s,98s-96s,87s-85s,76s-75s,65s-64s,54s-53s,43s:0.5,AQo:0.5,AJo-A9o,KQo-KTo,QJo-QTo,JTo"
+   }
+  },
+  {
+   "id": "bb-vs-co",
+   "kind": "vs-open",
+   "hero": "BB",
+   "villain": "CO",
+   "title": "BB facing CO open",
+   "actions": {
+    "3bet": "JJ+,TT:0.5,AKs-AQs,AJs:0.5,A5s-A3s,KQs:0.6,KJs:0.3,AKo-AQo,AJo:0.3,76s:0.3,65s:0.3,K9s:0.3",
+    "call": "TT:0.5,99-22,AJs:0.5,ATs-A6s,A2s,KQs:0.4,KJs:0.7,KTs,K9s:0.7,K8s-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s:0.7,75s-74s,65s:0.7,64s-63s,54s-53s,43s,AJo:0.7,ATo-A5o,KQo-K9o,QJo-Q9o,JTo-J9o,T9o,98o:0.5"
+   }
+  },
+  {
+   "id": "bb-vs-btn",
+   "kind": "vs-open",
+   "hero": "BB",
+   "villain": "BTN",
+   "title": "BB facing BTN open",
+   "actions": {
+    "3bet": "TT+,99:0.4,AKs-AJs,ATs:0.5,A5s-A4s,A3s:0.5,KQs,KJs:0.5,K9s:0.3,Q9s:0.3,J9s:0.3,T8s:0.3,97s:0.3,86s:0.3,75s:0.3,64s:0.3,AKo-AJo,ATo:0.4,KQo:0.5",
+    "call": "99:0.6,88-22,ATs:0.5,A9s-A6s,A3s:0.5,A2s,KJs:0.5,KTs,K9s:0.7,K8s-K2s,QJs-QTs,Q9s:0.7,Q8s-Q2s,JTs,J9s:0.7,J8s-J4s,T9s,T8s:0.7,T7s-T5s,98s,97s:0.7,96s-95s,87s,86s:0.7,85s-84s,76s,75s:0.7,74s-73s,65s,64s:0.7,63s,54s,53s,43s,ATo:0.6,A9o-A2o,KQo:0.5,KJo-K5o,QJo-Q8o,JTo-J8o,T9o-T8o,98o-97o,87o-86o,76o-75o,65o,54o:0.5"
+   }
+  },
+  {
+   "id": "bb-vs-sb",
+   "kind": "vs-open",
+   "hero": "BB",
+   "villain": "SB",
+   "title": "BB facing SB open",
+   "actions": {
+    "3bet": "99+,AKs-ATs,A5s-A2s,KQs-K9s,QJs-QTs,JTs,AKo-ATo,KQo-KJo,88:0.5,T9s:0.5,98s:0.5,87s:0.5,76s:0.5,65s:0.5,J9s:0.4,Q9s:0.4,QJo:0.4",
+    "call": "88:0.5,77-22,A9s-A6s,K8s-K2s,Q8s-Q2s,J8s-J3s,T8s-T5s,T9s:0.5,98s:0.5,97s-95s,87s:0.5,86s-84s,76s:0.5,75s-73s,65s:0.5,64s-63s,54s,53s,43s,J9s:0.6,Q9s:0.6,A9o-A2o,KTo-K5o,QJo:0.6,QTo-Q8o,JTo-J8o,T9o-T8o,98o-97o,87o-86o,76o,65o"
+   }
+  },
+  {
+   "id": "utg-vs-3bet",
+   "kind": "vs-3bet",
+   "hero": "UTG",
+   "villain": "any",
+   "title": "UTG open facing a 3-bet",
+   "actions": {
+    "4bet": "KK+,AKs,QQ:0.3,A5s:0.4,AKo:0.6",
+    "call": "QQ:0.7,JJ-99,88:0.5,AKo:0.4,AQs,AJs:0.6,KQs,QJs:0.5,JTs:0.5,T9s:0.3"
+   }
+  },
+  {
+   "id": "hj-vs-3bet",
+   "kind": "vs-3bet",
+   "hero": "HJ",
+   "villain": "any",
+   "title": "HJ open facing a 3-bet",
+   "actions": {
+    "4bet": "KK+,AKs,QQ:0.4,A5s:0.5,A4s:0.4,AKo:0.6",
+    "call": "QQ:0.6,JJ-88,77:0.5,AKo:0.4,AQs,AJs,ATs:0.5,KQs,KJs:0.5,QJs,JTs,T9s:0.5,AQo:0.4"
+   }
+  },
+  {
+   "id": "co-vs-3bet",
+   "kind": "vs-3bet",
+   "hero": "CO",
+   "villain": "BTN",
+   "title": "CO open facing a BTN 3-bet",
+   "actions": {
+    "4bet": "QQ+,AKs,JJ:0.3,A5s:0.5,A4s:0.5,AKo,AQs:0.3,KQs:0.2",
+    "call": "JJ:0.7,TT-77,66:0.5,AQs:0.7,AJs-ATs,A9s:0.5,KQs:0.8,KJs-KTs,QJs-QTs,JTs,T9s,98s,87s:0.5,76s:0.5,AQo:0.6,KQo:0.3"
+   }
+  },
+  {
+   "id": "btn-vs-3bet",
+   "kind": "vs-3bet",
+   "hero": "BTN",
+   "villain": "blinds",
+   "title": "BTN open facing a blind 3-bet",
+   "actions": {
+    "4bet": "QQ+,AKs,JJ:0.4,TT:0.2,AQs:0.3,A5s:0.5,A4s:0.5,A3s:0.5,AKo,AQo:0.3,K9s:0.2,KTs:0.2",
+    "call": "JJ:0.6,TT:0.8,99-55,44:0.5,AQs:0.7,AJs-A6s,KQs-KJs,KTs:0.8,K9s:0.8,QJs-Q9s,JTs-J9s,T9s-T8s,98s-97s,87s-86s,76s,65s,54s,AQo:0.7,AJo,ATo:0.5,KQo,KJo:0.5,QJo:0.3"
+   }
+  },
+  {
+   "id": "sb-vs-3bet",
+   "kind": "vs-3bet",
+   "hero": "SB",
+   "villain": "BB",
+   "title": "SB open facing a BB 3-bet",
+   "actions": {
+    "4bet": "QQ+,AKs,AQs:0.4,JJ:0.4,A5s:0.5,A4s:0.5,AKo,AQo:0.4,K9s:0.2,Q9s:0.2",
+    "call": "JJ:0.6,TT-44,AQs:0.6,AJs-A6s,KQs-KTs,K9s:0.8,QJs-QTs,Q9s:0.8,JTs-J9s,T9s-T8s,98s-97s,87s,76s,65s,54s,AQo:0.6,AJo-ATo,KQo-KJo,QJo"
+   }
+  },
+  {
+   "id": "vs-4bet",
+   "kind": "vs-4bet",
+   "hero": "3-bettor",
+   "villain": "any",
+   "title": "3-bettor facing a 4-bet",
+   "actions": {
+    "5bet": "KK+,AKs,QQ:0.4,AKo:0.6,A5s:0.3",
+    "call": "QQ:0.6,JJ:0.6,AKo:0.4,AQs:0.4"
+   }
+  }
+ ]
+}
