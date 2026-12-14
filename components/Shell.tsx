@@ -69,7 +69,6 @@ function Tree() {
           <Icon name="chevron" className={`chev${isOpen ? ' open' : ''}`} />
           <Icon name="folder" />
           <span className="label">{label}</span>
-          {locked ? <span className="badge">Locked</span> : null}
           {href ? (
             <Link href={href} className="badge" aria-label={`Open ${label}`} onClick={(ev) => ev.stopPropagation()}>
               <Icon name="arrow-up-right" />
@@ -104,11 +103,10 @@ function Tree() {
       {STAGES.map((s) => {
         const entries = TREE_ENTRIES.filter((e) => e.stage === s.n);
         if (hits && !entries.some((e) => hits.has(e.href))) return null;
-        const locked = ready && d.statuses.get(s.n) === 'locked';
         return folder(
           `s${s.n}`,
           `${s.n} ${s.name}`,
-          locked,
+          false,
           <>
             {group(s.n, 'Notes', entries.filter((e) => e.group === 'Notes'))}
             {group(s.n, 'Games', entries.filter((e) => e.group === 'Games'))}

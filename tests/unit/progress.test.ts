@@ -72,7 +72,7 @@ describe('gates', () => {
     const st = stageStatuses(computeGates(all, []));
     expect(st.get(1)).toBe('passed');
     expect(st.get(2)).toBe('in-progress');
-    expect(st.get(3)).toBe('locked');
+    expect(st.get(3)).toBe('open');
     expect(currentStage(st)).toBe(2);
   });
   it('ignore Practice rounds', () => {
@@ -83,9 +83,11 @@ describe('gates', () => {
     expect(computeGates([], [{ gate: 1, on: true, at: t0 }])[0].passed).toBe(true);
     expect(computeGates([], [{ gate: 1, on: true, at: t0 }, { gate: 1, on: false, at: t0 + 1 }])[0].passed).toBe(false);
   });
-  it('unlock real play with gate 2', () => {
+  it('never lock a stage', () => {
+    const fresh = stageStatuses(computeGates([], []));
+    expect(fresh.get(1)).toBe('in-progress');
+    for (const n of [2, 3, 4, 5, 6, 7, 8]) expect(fresh.get(n)).toBe('open');
     const st = stageStatuses(computeGates([], [{ gate: 1, on: true, at: t0 }, { gate: 2, on: true, at: t0 }]));
-    expect(st.get(7)).not.toBe('locked');
     expect(st.get(3)).toBe('in-progress');
   });
 });

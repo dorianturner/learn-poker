@@ -5,7 +5,6 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import { gameById } from '@/content/curriculum';
 import { spotLabel } from '@/content/spots';
 import type { Mode } from '@/lib/progress/types';
-import { useProgress } from '../ProgressProvider';
 import { GameFrame, type Source } from './GameFrame';
 import { loadGame } from './registry';
 import type { GameImpl } from './types';
@@ -14,14 +13,9 @@ function Inner({ id }: { id: string }) {
   const meta = gameById(id)!;
   const params = useSearchParams();
   const spot = params.get('spot') ?? undefined;
-  const { d, ready } = useProgress();
-  const locked = ready && meta.stage > 0 && d.statuses.get(meta.stage) === 'locked';
-  const [mode, setMode] = useState<Mode>(params.get('mode') === 'practice' ? 'practice' : 'path');
+  // every round of a stage game counts towards its stage, wherever it was opened from
+  const mode: Mode = 'path';
   const [impl, setImpl] = useState<GameImpl | null>(null);
-
-  useEffect(() => {
-    if (locked) setMode('practice');
-  }, [locked]);
   useEffect(() => {
     let live = true;
     loadGame(id).then((g) => live && setImpl(g));
@@ -45,12 +39,11 @@ function Inner({ id }: { id: string }) {
     };
   }, [id, impl, meta, mode, spot]);
 
-  const counts = mode === 'path' && !locked && meta.stage > 0;
+  const counts = meta.stage > 0;
 
   return (
     <div className="page">
-      {locked ? <p className="notice">Practice only: this stage is still locked, so the round will not count.</p> : null}
-      {spot ? <p className="meta" style={{ marginTop: 0 }}>Drill: {spotLabel(spot)} · <Link href={`/g/${id}${mode === 'practice' ? '?mode=practice' : ''}`}>All spots</Link></p> : null}
+      {spot ? <p className="meta" style={{ marginTop: 0 }}>Drill: {spotLabel(spot)} · <Link href={`/g/${id}${params.get('mode') === 'practice' ? '?mode=practice' : ''}`}>All spots</Link></p> : null}
       {source && impl ? (
         <GameFrame
           key={`${mode}-${spot ?? ''}`}

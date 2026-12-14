@@ -47,13 +47,11 @@ export function PracticeView() {
       </div>
       <div className="cards">
         {games.map((g) => {
-          const ahead = ready && g.stage > d.current && d.statuses.get(g.stage) !== 'passed';
           const s = STAGES.find((x) => x.n === g.stage)!;
           return (
-            <div key={g.id} className={`card-tile${ahead ? ' ahead' : ''}`}>
+            <div key={g.id} className="card-tile">
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
                 <span className="meta">Stage {s.n} · {g.type === 'sprint' ? 'Sprint' : 'Round'}</span>
-                {ahead ? <span className="tag dashed">Ahead of your path</span> : null}
               </div>
               <h3 style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon name="file-code" />{g.title}</h3>
               <p className="meta" style={{ margin: 0 }}>{g.line}</p>

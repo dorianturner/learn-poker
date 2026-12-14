@@ -120,16 +120,15 @@ export function computeGates(rounds: Round[], overrides: GateOverride[]): GateSt
   return out;
 }
 
-export type StageStatus = 'passed' | 'in-progress' | 'open' | 'locked';
+export type StageStatus = 'passed' | 'in-progress' | 'open';
 
 export function stageStatuses(gates: GateStatus[]): Map<number, StageStatus> {
   const passed = new Set(gates.filter((g) => g.passed).map((g) => g.gate));
   const m = new Map<number, StageStatus>();
   let current: number | null = null;
   for (const s of STAGES) {
-    const unlocked = !s.unlockedBy || passed.has(s.unlockedBy.gate);
-    if (!unlocked) m.set(s.n, 'locked');
-    else if (s.n <= 5 && passed.has(s.n)) m.set(s.n, 'passed');
+    // every stage is open from the start; gates only mark a stage as passed
+    if (s.n <= 5 && passed.has(s.n)) m.set(s.n, 'passed');
     else if (current === null && s.n <= 6) {
       current = s.n;
       m.set(s.n, 'in-progress');
@@ -187,15 +186,16 @@ export interface Derived {
 }
 
 /** Spots due now, worst grade first, then most overdue. */
-export function dueSpots(spots: Map<string, SpotState>, now: number, unlockedGames?: Set<string>): SpotState[] {
+export function dueSpots(spots: Map<string, SpotState>, now: number, games?: Set<string>): SpotState[] {
   const order = { A: 3, B: 2, C: 1, D: 0 } as const;
   return [...spots.values()]
-    .filter((s) => s.dueAt <= now && (!unlockedGames || unlockedGames.has(s.game)))
+    .filter((s) => s.dueAt <= now && (!games || games.has(s.game)))
     .sort((a, b) => order[a.grade] - order[b.grade] || (b.avgEvLost ?? 0) - (a.avgEvLost ?? 0) || a.dueAt - b.dueAt);
 }
 
-export function unlockedGameIds(statuses: Map<number, StageStatus>): Set<string> {
-  return new Set(GAMES.filter((g) => g.stage > 0 && statuses.get(g.stage) !== 'locked').map((g) => g.id));
+/** Every game in a stage (all stages are open). */
+export function stageGameIds(): Set<string> {
+  return new Set(GAMES.filter((g) => g.stage > 0).map((g) => g.id));
 }
 
 export function derive(p: ProgressData, now = Date.now()): Derived {
@@ -205,7 +205,7 @@ export function derive(p: ProgressData, now = Date.now()): Derived {
   return {
     spots, gates, statuses, current: currentStage(statuses), bests: gameBests(p.rounds),
     notesRead: new Set(p.noteReads.map((n) => n.noteId)),
-    due: dueSpots(spots, now, unlockedGameIds(statuses)),
+    due: dueSpots(spots, now, stageGameIds()),
   };
 }
 

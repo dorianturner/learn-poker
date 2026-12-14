@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { NOTES, STAGES, gameById, gameHref, noteHref } from '@/content/curriculum';
 import { allNoteIds, loadNote } from '@/lib/notes';
-import { NoteReadTracker, NoteMetaLine, LockedNotice } from '@/components/NoteClient';
+import { NoteReadTracker, NoteMetaLine } from '@/components/NoteClient';
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -30,7 +30,6 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
   return (
     <div className="note-grid">
       <article className="page narrow">
-        <LockedNotice stage={stage.n} />
         <h1>{note.title}</h1>
         <NoteMetaLine id={id} n={idx + 1} m={stage.notes.length} stageName={`${stage.n} ${stage.name}`} minutes={note.readMinutes} />
         <div className="note-body">
