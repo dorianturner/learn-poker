@@ -1,12 +1,13 @@
 'use client';
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { gameById, gameHref } from '@/content/curriculum';
+import { gameById, gameHref, type GameMeta } from '@/content/curriculum';
 import { spotGame, spotLabel } from '@/content/spots';
 import { MISTAKE_EV } from '@/lib/scoring';
 import { useProgress } from '../ProgressProvider';
 import { GameFrame, type Source } from '../game/GameFrame';
-import { loadGame } from '../game/registry';
+import { LOADERS, loadGame } from '../game/registry';
+import { SuitText } from '../game/Cards';
 
 export function LeaksView() {
   const { d } = useProgress();
@@ -47,11 +48,13 @@ export function LeaksView() {
   );
 }
 
+const MISTAKE_META: GameMeta = { id: 'mistake-bank', title: 'Mistake bank', stage: 0, type: 'round', line: 'Replay your costliest saved mistakes.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost and points' };
+
 export function MistakesView() {
   const { data, ready } = useProgress();
   const [playing, setPlaying] = useState(false);
   const saved = useMemo(
-    () => data.decisions.filter((x) => x.detail && ((x.evLost ?? 0) >= MISTAKE_EV || x.correct === false)).sort((a, b) => b.at - a.at),
+    () => data.decisions.filter((x) => x.detail && x.game in LOADERS && ((x.evLost ?? 0) >= MISTAKE_EV || x.correct === false)).sort((a, b) => b.at - a.at),
     [data.decisions],
   );
   const replay = useMemo(() => [...saved].sort((a, b) => (b.evLost ?? 0.3) - (a.evLost ?? 0.3)).slice(0, 10), [saved]);
@@ -74,7 +77,7 @@ export function MistakesView() {
       <h1>Mistake bank</h1>
       <p className="lede">Every decision that lost 0.3bb or more, and every missed fact, is saved here with its table and answer. Replay the ten costliest as a round.</p>
       {playing && replay.length ? (
-        <GameFrame meta={{ ...gameById('today')!, id: 'mistake-bank', title: 'Mistake bank' }} source={source} mode="practice" counts={false} title="Mistake bank replay" />
+        <GameFrame meta={MISTAKE_META} source={source} mode="practice" counts={false} title="Mistake bank replay" />
       ) : (
         <div className="btn-row" style={{ marginBottom: 24 }}>
           <button type="button" className="btn primary" disabled={!replay.length} onClick={() => setPlaying(true)}>Replay as a round</button>
@@ -88,7 +91,7 @@ export function MistakesView() {
               <td className="meta">{new Date(m.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</td>
               <td>{gameById(m.game)?.title ?? m.game}</td>
               <td>{spotLabel(m.spot)}</td>
-              <td className="mono" style={{ fontSize: 13 }}>{m.hand}</td>
+              <td className="mono" style={{ fontSize: 13 }}><SuitText text={m.hand} /></td>
               <td>{m.action}</td>
               <td className="num mono">{m.evLost !== null ? `${m.evLost.toFixed(2)}bb` : '✗'}</td>
             </tr>

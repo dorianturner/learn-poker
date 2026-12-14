@@ -1,6 +1,6 @@
 ---
 stage: 6
-games: [profile-the-player]
+games: [exploit-mode]
 prerequisites: [how-low-stakes-pools-deviate]
 ---
 ## The rule

@@ -1,0 +1,1482 @@
+[
+ {
+  "id": "hu-srp/AsKd7c",
+  "scenario": "hu-srp",
+  "flop": "AsKd7c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/As7d2c",
+  "scenario": "hu-srp",
+  "flop": "As7d2c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/AhQc5d",
+  "scenario": "hu-srp",
+  "flop": "AhQc5d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/AdJs3s",
+  "scenario": "hu-srp",
+  "flop": "AdJs3s",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Ac8c4d",
+  "scenario": "hu-srp",
+  "flop": "Ac8c4d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/AsAd6c",
+  "scenario": "hu-srp",
+  "flop": "AsAd6c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Ah5c4c",
+  "scenario": "hu-srp",
+  "flop": "Ah5c4c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/AhTd8c",
+  "scenario": "hu-srp",
+  "flop": "AhTd8c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/AcTc6c",
+  "scenario": "hu-srp",
+  "flop": "AcTc6c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/KsKd4h",
+  "scenario": "hu-srp",
+  "flop": "KsKd4h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Kd8s3h",
+  "scenario": "hu-srp",
+  "flop": "Kd8s3h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/KhQd6s",
+  "scenario": "hu-srp",
+  "flop": "KhQd6s",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Ks9s4d",
+  "scenario": "hu-srp",
+  "flop": "Ks9s4d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/KhTd9d",
+  "scenario": "hu-srp",
+  "flop": "KhTd9d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Kc7c2c",
+  "scenario": "hu-srp",
+  "flop": "Kc7c2c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/KsTc6h",
+  "scenario": "hu-srp",
+  "flop": "KsTc6h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Qc6d2h",
+  "scenario": "hu-srp",
+  "flop": "Qc6d2h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/QsJh8d",
+  "scenario": "hu-srp",
+  "flop": "QsJh8d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Qd9c5c",
+  "scenario": "hu-srp",
+  "flop": "Qd9c5c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Qh8h3h",
+  "scenario": "hu-srp",
+  "flop": "Qh8h3h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Jh5c2d",
+  "scenario": "hu-srp",
+  "flop": "Jh5c2d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/JdTh9s",
+  "scenario": "hu-srp",
+  "flop": "JdTh9s",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Jc8c4d",
+  "scenario": "hu-srp",
+  "flop": "Jc8c4d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Js9s3s",
+  "scenario": "hu-srp",
+  "flop": "Js9s3s",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Td8d6c",
+  "scenario": "hu-srp",
+  "flop": "Td8d6c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/Ts6h2d",
+  "scenario": "hu-srp",
+  "flop": "Ts6h2d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/TcTd4h",
+  "scenario": "hu-srp",
+  "flop": "TcTd4h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/9h8d7c",
+  "scenario": "hu-srp",
+  "flop": "9h8d7c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/9c6c3d",
+  "scenario": "hu-srp",
+  "flop": "9c6c3d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/9d9h5c",
+  "scenario": "hu-srp",
+  "flop": "9d9h5c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/8s7s4d",
+  "scenario": "hu-srp",
+  "flop": "8s7s4d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/8h5d2c",
+  "scenario": "hu-srp",
+  "flop": "8h5d2c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/7d6c5h",
+  "scenario": "hu-srp",
+  "flop": "7d6c5h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/7c4c2d",
+  "scenario": "hu-srp",
+  "flop": "7c4c2d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/7h7d3c",
+  "scenario": "hu-srp",
+  "flop": "7h7d3c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/6d5d4c",
+  "scenario": "hu-srp",
+  "flop": "6d5d4c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/6s3h2c",
+  "scenario": "hu-srp",
+  "flop": "6s3h2c",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/5h4c2d",
+  "scenario": "hu-srp",
+  "flop": "5h4c2d",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/5c5d9h",
+  "scenario": "hu-srp",
+  "flop": "5c5d9h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ },
+ {
+  "id": "hu-srp/4d4c2h",
+  "scenario": "hu-srp",
+  "flop": "4d4c2h",
+  "oop_range": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22",
+  "ip_range": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+  "pot": 100,
+  "stack": 1950,
+  "chips_per_bb": 20,
+  "sizes": {
+   "flop_ip": "33%, 75%",
+   "flop_oop_raise": "3x",
+   "turn_ip": "66%",
+   "turn_oop": "50%",
+   "turn_oop_raise": "3x",
+   "river_ip": "75%",
+   "river_oop": "75%",
+   "river_oop_raise": "2.5x"
+  },
+  "exports": {
+   "cbet_defence": true,
+   "turns": 0,
+   "rivers": 0
+  },
+  "target_pct": 0.5,
+  "max_iter": 1000,
+  "max_mem_gb": 6.5,
+  "meta": {
+   "flop": "BB checks to the button (no flop donk bets)",
+   "title": "Heads-up: button raise, BB call, single-raised pot",
+   "ip": "BTN",
+   "oop": "BB",
+   "preflop": "Heads-up, the button (small blind) raises to 2.5bb, the big blind calls",
+   "preflop_source": "Solved heads-up preflop charts (data/preflop/hu-charts.json)",
+   "rake": "none"
+  }
+ }
+]

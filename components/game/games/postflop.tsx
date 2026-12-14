@@ -23,7 +23,8 @@ export interface PostflopQ {
 
 interface Cfg {
   game: string;
-  scenario: string;
+  /** solver scenarios the game draws from (one is picked per question) */
+  scenarios: string[];
   line: (l: string) => boolean;
   hero: 'ip' | 'oop';
   spotOf: (row: SpotRow) => string;
@@ -35,12 +36,13 @@ interface Cfg {
   speech: (n: SolvedNode) => string;
 }
 
+const scenOf = (key: string) => key.split('/')[0];
 const seatNames = (m: Manifest, scen: string) => ({ ip: m.scenarios[scen]?.ip ?? 'IP', oop: m.scenarios[scen]?.oop ?? 'OOP' });
 
 export async function pickNode(cfg: Cfg, ctx: MakeCtx): Promise<PostflopQ | null> {
   const m = await loadManifest();
   if (!m) return null;
-  let rows = m.spots.filter((r) => r[0].startsWith(cfg.scenario + '/') && cfg.line(r[0].split('/')[2]));
+  let rows = m.spots.filter((r) => cfg.scenarios.includes(r[0].split('/')[0]) && cfg.line(r[0].split('/')[2]));
   if (ctx.spot) {
     const want = rows.filter((r) => cfg.spotOf(r) === ctx.spot);
     if (want.length) rows = want;
@@ -72,7 +74,7 @@ export async function pickNode(cfg: Cfg, ctx: MakeCtx): Promise<PostflopQ | null
         break;
       }
     }
-    return { file: row[1], key: row[0], spot: cfg.spotOf(row), heroIdx, node, offered, meta: metaLine(m.scenarios[cfg.scenario], node) };
+    return { file: row[1], key: row[0], spot: cfg.spotOf(row), heroIdx, node, offered, meta: metaLine(m.scenarios[scenOf(row[0])], node) };
   }
   return null;
 }
@@ -115,6 +117,7 @@ export function PostflopView({ q, submit, locked, cfg, names }: { q: PostflopQ; 
         heroStack={names.stack - heroBet}
         villStack={names.stack - villBet}
         speech={cfg.speech(n)}
+        headsUp={q.key.startsWith('hu-')}
       />
       <p className="meta" style={{ textAlign: 'center', margin: 0 }}>{cfg.story(n, null as unknown as Manifest)}</p>
       <ActionBar
@@ -139,66 +142,85 @@ const RIVER_FACING = /^x-b0-c-..-x-b0-c-..-x-b[01]$/;
 
 const amount = (n: SolvedNode) => Math.abs(n.bets[1] - n.bets[0]);
 
+let manifestCache: Manifest | null = null;
+/** Seat names and stack for the question's own scenario. */
+function namesOf(q: PostflopQ) {
+  const sc = manifestCache?.scenarios[scenOf(q.key)];
+  return { ip: sc?.ip ?? 'IP', oop: sc?.oop ?? 'OOP', stack: sc?.stack_bb ?? 100 };
+}
+
 function makeGame(cfg: Cfg, heroSeat: 'ip' | 'oop', keys: { key: string; label: string }[]): GameImpl<PostflopQ> {
-  let names = { ip: 'IP', oop: 'OOP', stack: 100 };
+  const seats = (q: PostflopQ) => {
+    const nm = namesOf(q);
+    return heroSeat === 'ip' ? { hero: nm.ip, vill: nm.oop, stack: nm.stack } : { hero: nm.oop, vill: nm.ip, stack: nm.stack };
+  };
   return {
     keys,
     async make(ctx) {
-      const m = await loadManifest();
-      if (m) {
-        const sn = seatNames(m, cfg.scenario);
-        names = { ...sn, stack: m.scenarios[cfg.scenario]?.stack_bb ?? 100 };
-      }
+      manifestCache = (await loadManifest()) ?? manifestCache;
       return pickNode(cfg, ctx) as Promise<PostflopQ>;
     },
     judge(q, a) {
-      return judgePostflop(q, a, { hero: heroSeat === 'ip' ? names.ip : names.oop, vill: heroSeat === 'ip' ? names.oop : names.ip });
+      return judgePostflop(q, a, seats(q));
     },
     View(props) {
-      return (
-        <PostflopView
-          {...props}
-          cfg={cfg}
-          names={{ hero: heroSeat === 'ip' ? names.ip : names.oop, vill: heroSeat === 'ip' ? names.oop : names.ip, stack: names.stack }}
-        />
-      );
+      return <PostflopView {...props} cfg={cfg} names={seats(props.q)} />;
     },
     serialize: (q) => ({ file: q.file, key: q.key, spot: q.spot, heroIdx: q.heroIdx, offered: q.offered }),
     restore: async (d) => {
       const x = d as { file: string; key: string; spot: string; heroIdx: number; offered: number[] };
       const m = await loadManifest();
-      if (m) names = { ...seatNames(m, cfg.scenario), stack: m.scenarios[cfg.scenario]?.stack_bb ?? 100 };
+      manifestCache = m ?? manifestCache;
       try {
         const node = await loadNode(x.file);
-        return { ...x, node, meta: m ? metaLine(m.scenarios[cfg.scenario], node) : '' };
+        return { ...x, node, meta: m ? metaLine(m.scenarios[scenOf(x.key)], node) : '' };
       } catch {
         return null;
       }
     },
     available: async () => {
       const m = await loadManifest();
-      return m ? [...new Set(m.spots.filter((r) => r[0].startsWith(cfg.scenario + '/') && cfg.line(r[0].split('/')[2])).map(cfg.spotOf))] : [];
+      return m ? [...new Set(m.spots.filter((r) => cfg.scenarios.includes(scenOf(r[0])) && cfg.line(r[0].split('/')[2])).map(cfg.spotOf))] : [];
     },
   };
 }
 
 const flopStory = (ip: string, oop: string, pre: string) => () => `${pre} Flop: ${oop} checks to you (${ip}).`;
 
+const OPEN_SEAT: Record<string, string> = { utg: 'under the gun', hj: 'from the hijack', co: 'from the cutoff', btn: 'on the button' };
+
+/** One c-bet game: the opener is BTN, CO, HJ or UTG, picked at random. */
 export const btnVsBbFlop = makeGame(
-  { game: 'btn-vs-bb-flop', scenario: 'btn-bb-srp', line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('btn-vs-bb-flop'), story: flopStory('BTN', 'BB', 'You open the button to 2.5bb, the big blind calls.'), speech: () => 'Check' },
+  {
+    game: 'btn-vs-bb-flop', scenarios: ['btn-bb-srp', 'co-bb-srp', 'hj-bb-srp', 'utg-bb-srp'], line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('btn-vs-bb-flop'),
+    story: (n) => `You open ${OPEN_SEAT[n.scenario.split('-')[0]] ?? ''} to 2.5bb, the big blind calls. Flop: BB checks to you.`,
+    speech: () => 'Check',
+  },
   'ip', [{ key: '1', label: 'Check' }, { key: '2', label: 'Bet 33%' }, { key: '3', label: 'Bet 75%' }],
 );
-export const coVsBbFlop = makeGame(
-  { game: 'co-vs-bb-flop', scenario: 'co-bb-srp', line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('co-vs-bb-flop'), story: flopStory('CO', 'BB', 'You open the cutoff to 2.5bb, the big blind calls.'), speech: () => 'Check' },
+export const huCbet = makeGame(
+  {
+    game: 'hu-cbet', scenarios: ['hu-srp'], line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('hu-cbet'),
+    story: () => 'Heads-up. You raise the button to 2.5bb, the big blind calls. Flop: BB checks to you.',
+    speech: () => 'Check',
+  },
   'ip', [{ key: '1', label: 'Check' }, { key: '2', label: 'Bet 33%' }, { key: '3', label: 'Bet 75%' }],
+);
+export const huDefend = makeGame(
+  {
+    game: 'hu-defend', scenarios: ['hu-srp'], line: (l) => l === 'x-b0' || l === 'x-b1', hero: 'oop', spotOf: flopSpot('hu-defend'),
+    story: (n) => `Heads-up. The button raises 2.5bb, you call in the big blind and check. The button bets ${amount(n)}bb.`,
+    speech: (n) => `Bet ${amount(n)}bb`,
+  },
+  'oop', [{ key: '1 / F', label: 'Fold' }, { key: '2', label: 'Call' }, { key: '3 / R', label: 'Raise' }],
 );
 export const threeBetPotFlop = makeGame(
-  { game: '3bet-pot-flop', scenario: 'btn-co-3bp', line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('3bet-pot-flop'), story: flopStory('BTN', 'CO', 'The cutoff opens 2.5bb, you 3-bet to 7.5bb on the button, the cutoff calls.'), speech: () => 'Check' },
+  { game: '3bet-pot-flop', scenarios: ['btn-co-3bp'], line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('3bet-pot-flop'), story: flopStory('BTN', 'CO', 'The cutoff opens 2.5bb, you 3-bet to 7.5bb on the button, the cutoff calls.'), speech: () => 'Check' },
   'ip', [{ key: '1', label: 'Check' }, { key: '2', label: 'Bet 25%' }, { key: '3', label: 'Bet 50%' }],
 );
 export const bbVsCbet = makeGame(
   {
-    game: 'bb-vs-cbet', scenario: 'btn-bb-srp', line: (l) => l === 'x-b0' || l === 'x-b1', hero: 'oop', spotOf: flopSpot('bb-vs-cbet'),
+    game: 'bb-vs-cbet', scenarios: ['btn-bb-srp'], line: (l) => l === 'x-b0' || l === 'x-b1', hero: 'oop', spotOf: flopSpot('bb-vs-cbet'),
     story: (n) => `The button opens 2.5bb, you call in the big blind and check. The button bets ${amount(n)}bb.`,
     speech: (n) => `Bet ${amount(n)}bb`,
   },
@@ -206,14 +228,14 @@ export const bbVsCbet = makeGame(
 );
 export const barrelOrGiveUp = makeGame(
   {
-    game: 'barrel-or-give-up', scenario: 'btn-bb-srp', line: (l) => TURN_IP.test(l), hero: 'ip', spotOf: turnSpot('barrel-or-give-up'),
+    game: 'barrel-or-give-up', scenarios: ['btn-bb-srp'], line: (l) => TURN_IP.test(l), hero: 'ip', spotOf: turnSpot('barrel-or-give-up'),
     story: (n) => `Flop: BB checks, you bet 33%, BB calls. Turn ${n.board[3]}: BB checks.`, speech: () => 'Check',
   },
   'ip', [{ key: '1', label: 'Check' }, { key: '2', label: 'Bet 50%' }, { key: '3', label: 'Bet 125%' }],
 );
 export const riverBluff = makeGame(
   {
-    game: 'river-bluff-or-check', scenario: 'btn-bb-srp', line: (l) => RIVER_IP.test(l), hero: 'ip', spotOf: turnSpot('river-bluff-or-check'),
+    game: 'river-bluff-or-check', scenarios: ['btn-bb-srp'], line: (l) => RIVER_IP.test(l), hero: 'ip', spotOf: turnSpot('river-bluff-or-check'),
     hand: (eq) => eq < 0.3,
     story: (n) => `Flop: you bet 33%, BB calls. Turn ${n.board[3]}: you bet 50%, BB calls. River ${n.board[4]}: BB checks.`, speech: () => 'Check',
   },
@@ -221,7 +243,7 @@ export const riverBluff = makeGame(
 );
 export const bluffCatcher = makeGame(
   {
-    game: 'bluff-catcher', scenario: 'btn-bb-srp', line: (l) => RIVER_FACING.test(l), hero: 'oop',
+    game: 'bluff-catcher', scenarios: ['btn-bb-srp'], line: (l) => RIVER_FACING.test(l), hero: 'oop',
     spotOf: (r) => `bluff-catcher:${r[0].endsWith('b0') ? '75' : '150'}`,
     hand: (eq) => eq > 0.12 && eq < 0.8,
     offer: (n) => n.actions.map((a, i) => (a.t === 'fold' || a.t === 'call' ? i : -1)).filter((i) => i >= 0),

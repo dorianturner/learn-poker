@@ -6,6 +6,7 @@ import { GAMES, REVIEW_PAGES, STAGES, TREE_ENTRIES, gameById, noteById, noteHref
 import { gameBadge } from '@/lib/progress/derive';
 import { crumbsFor } from '@/lib/nav';
 import { Icon, type IconName } from './Icon';
+import { ThemeToggle } from './ThemeToggle';
 import { useProgress } from './ProgressProvider';
 import dynamic from 'next/dynamic';
 
@@ -31,8 +32,8 @@ function useBadges() {
       if (!ready) return '';
       if (e.kind === 'note') return d.notesRead.has(e.id) ? '✓' : '';
       if (e.kind === 'game') {
-        if (e.id === 'today') return d.due.length ? String(d.due.length) : '';
-        return gameBadge(gameById(e.id)!, d.bests.get(e.id));
+        const g = gameById(e.id);
+        return g && g.stage > 0 ? gameBadge(g, d.bests.get(e.id)) : '';
       }
       return '';
     },
@@ -134,8 +135,8 @@ function Sidebar() {
       </Link>
       <div className="sidebar-scroll">
         <nav className="nav" aria-label="Main">
-          <Row href="/today" icon="file-code" label="Today" badge={ready && d.due.length ? String(d.due.length) : ''} current={path === '/today'} />
-          <Row href="/" icon="folder" label="Learning path" badge={ready ? `${d.current}/7` : ''} current={path === '/'} />
+          <Row href="/" icon="folder" label="Learning path" badge={ready ? `${d.current}/6` : ''} current={path === '/'} />
+          <Row href="/play" icon="file-code" label="What's the play?" current={path === '/play'} />
           <Row href="/practice" icon="file-code" label="Practice" current={path === '/practice'} />
           <Row href="/progress" icon="file-text" label="Progress" current={path === '/progress'} />
         </nav>
@@ -227,6 +228,7 @@ function TopBar() {
         ))}
       </nav>
       <SearchBox />
+      <ThemeToggle />
     </header>
   );
 }
@@ -245,6 +247,7 @@ function PhoneTop({ onSearch }: { onSearch: () => void }) {
         <span style={{ width: 8 }} />
       )}
       <span className="title">{title}</span>
+      <ThemeToggle />
       <button type="button" className="icon-btn" aria-label="Search" onClick={onSearch}>
         <Icon name="search" />
       </button>
@@ -300,11 +303,13 @@ function PhoneSearch({ open, onClose }: { open: boolean; onClose: () => void }) 
 
 function TabBar() {
   const path = usePathname();
-  const { d, ready } = useProgress();
+  // a game opened from Practice carries ?mode=practice; otherwise it belongs to Learn
+  const [practiceGame, setPracticeGame] = useState(false);
+  useEffect(() => setPracticeGame(path.startsWith('/g/') && new URLSearchParams(window.location.search).get('mode') === 'practice'), [path]);
   const tabs: { href: string; label: string; icon: IconName; on: boolean }[] = [
-    { href: '/today', label: ready && d.due.length ? `Today ${d.due.length}` : 'Today', icon: 'file-code', on: path === '/today' },
-    { href: '/', label: 'Learn', icon: 'folder', on: path === '/' || path.startsWith('/s/') || path.startsWith('/n/') },
-    { href: '/practice', label: 'Practice', icon: 'file-code', on: path === '/practice' || path.startsWith('/g/') },
+    { href: '/', label: 'Learn', icon: 'folder', on: path === '/' || path.startsWith('/s/') || path.startsWith('/n/') || (path.startsWith('/g/') && !practiceGame) },
+    { href: '/play', label: 'Play', icon: 'file-code', on: path === '/play' },
+    { href: '/practice', label: 'Practice', icon: 'file-code', on: path === '/practice' || practiceGame },
     { href: '/progress', label: 'Progress', icon: 'file-text', on: path === '/progress' || path.startsWith('/review') || path.startsWith('/real') },
   ];
   return (

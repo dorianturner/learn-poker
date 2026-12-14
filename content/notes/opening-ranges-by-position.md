@@ -1,6 +1,6 @@
 ---
 stage: 2
-games: [open-or-fold, paint-the-range]
+games: [open-or-fold]
 prerequisites: [positions-and-action-order]
 ---
 ## The rule

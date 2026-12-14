@@ -1,4 +1,5 @@
 import data from '@/data/preflop/charts.json';
+import hu from '@/data/preflop/hu-charts.json';
 import { ALL_CLASSES, HandClass, Range, parseRange } from './range';
 
 export type Position = 'UTG' | 'HJ' | 'CO' | 'BTN' | 'SB' | 'BB';
@@ -6,7 +7,8 @@ export const POSITIONS: Position[] = ['UTG', 'HJ', 'CO', 'BTN', 'SB', 'BB'];
 
 export interface Chart {
   id: string;
-  kind: 'rfi' | 'vs-open' | 'vs-3bet' | 'vs-4bet';
+  /** 6-max: rfi, vs-open, vs-3bet, vs-4bet; heads-up kinds start with hu- */
+  kind: string;
   hero: string;
   villain?: string;
   title: string;
@@ -16,9 +18,10 @@ export interface Chart {
 
 export const PREFLOP_META = data.meta;
 
-export const CHARTS: Chart[] = data.charts.map((c) => ({
+export const HU_META = hu.meta;
+
+export const CHARTS: Chart[] = [...data.charts, ...hu.charts].map((c) => ({
   ...c,
-  kind: c.kind as Chart['kind'],
   actions: Object.fromEntries(Object.entries(c.actions).map(([a, s]) => [a, parseRange(s as string)])),
 }));
 

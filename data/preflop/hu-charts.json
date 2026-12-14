@@ -1,0 +1,111 @@
+{
+ "meta": {
+  "format": "Heads-up NLHE cash, 100bb, blinds 0.5/1, no rake. The button is the small blind. Opens 2.5bb or limp; iso-raise 4bb; 3-bets to 10bb; 4-bets to 22bb; then all-in.",
+  "source": "Solved by this platform (scripts/preflop/solve-hu.ts, CFR+, 5000 iterations) under a model: flops are not played out, each player's share is equity times a realisation factor (the BB, out of position, realises 0.85 of the button's rate in single-raised and limped pots, 0.9 in 3-bet pots, 0.95 in 4-bet pots). Close to published heads-up charts, not identical to them.",
+  "notation": "postflop-solver range strings; :w is a frequency (5% steps); any hand not listed folds",
+  "exploitability": "Best-response gain, mbb/hand: SB 0.1, BB 0.1",
+  "evPerSeatBb": {
+   "SB": 0.0371,
+   "BB": -0.0371
+  }
+ },
+ "charts": [
+  {
+   "id": "hu-sb-open",
+   "kind": "hu-open",
+   "hero": "SB",
+   "villain": "BB",
+   "title": "Heads-up: button first in",
+   "actions": {
+    "raise": "AA:0.6,AKs,AQs,AJs:0.85,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo:0.75,KK:0.95,KQs,KJs:0.4,KTs,K9s,K8s,K7s:0.9,K6s:0.95,K5s:0.7,AQo:0.85,KQo:0.7,QQ:0.8,QJs,QTs,Q9s,Q8s,Q7s,Q6s:0.65,AJo:0.5,KJo,QJo,JJ:0.8,JTs,J9s,J8s,ATo:0.75,QTo:0.95,JTo:0.25,TT,T9s,T8s,T7s:0.5,A9o,K9o,Q9o,J9o,99:0.95,98s,97s,94s:0.5,93s,92s,K8o,Q8o,J8o,T8o,98o:0.6,88:0.3,87s,83s,82s,K7o,Q7o,J7o,T7o,97o,87o:0.25,77,76s,73s,K6o,Q6o,76o,66,62s:0.95,K5o,Q5o,65o:0.05,55,K4o,Q4o,44:0.9,K3o,Q3o,A2o,K2o,Q2o:0.8",
+    "limp": "AA:0.4,AJs:0.15,AKo:0.25,KK:0.05,KJs:0.6,K7s:0.1,K6s:0.05,K5s:0.3,K4s,K3s,K2s,AQo:0.15,KQo:0.3,QQ:0.2,Q6s:0.35,Q5s,Q4s,Q3s,Q2s,AJo:0.5,JJ:0.2,J7s,J6s,J5s,J4s,J3s,J2s,ATo:0.25,KTo,QTo:0.05,JTo:0.75,T7s:0.5,T6s,T5s,T4s,T3s,T2s,T9o,99:0.05,96s,95s,94s:0.5,A8o,98o:0.4,88:0.7,86s,85s,84s,A7o,87o:0.75,75s,74s,72s,A6o,J6o,T6o,96o,86o,65s,64s,63s,62s:0.05,A5o,J5o,T5o,95o,85o,75o,65o:0.95,54s,53s,52s,A4o,J4o,T4o,94o,84o,74o,54o:0.15,44:0.1,43s,42s,A3o,J3o,T3o,93o,33,32s,Q2o:0.2,J2o,T2o,92o,22"
+   }
+  },
+  {
+   "id": "hu-bb-vs-limp",
+   "kind": "hu-vs-limp",
+   "hero": "BB",
+   "villain": "SB",
+   "title": "Heads-up: BB after a limp",
+   "actions": {
+    "raise": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,AQo,KQo,QQ,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,AJo,KJo,QJo,JJ,JTs,J9s,J8s,J7s,J6s,J5s,J4s:0.4,ATo,KTo,QTo,JTo,TT,T9s,T8s,T7s,T6s:0.25,A9o,K9o,Q9o,J9o,T9o:0.35,99,98s,97s,96s,A8o,K8o,Q8o:0.2,88,87s,86s,85s,A7o,K7o:0.9,77,76s,75s,A6o,66,65s,64s:0.1,A5o,55,54s,A4o,44,A3o,33,A2o,22",
+    "check": "J4s:0.6,J3s,J2s,T6s:0.75,T5s,T4s,T3s,T2s,T9o:0.65,95s,94s,93s,92s,Q8o:0.8,J8o,T8o,98o,84s,83s,82s,K7o:0.1,Q7o,J7o,T7o,97o,87o,74s,73s,72s,K6o,Q6o,J6o,T6o,96o,86o,76o,64s:0.9,63s,62s,K5o,Q5o,J5o,T5o,95o,85o,75o,65o,53s,52s,K4o,Q4o,J4o,T4o,94o,84o,74o,64o,54o,43s,42s,K3o,Q3o,J3o,T3o,93o,83o,73o,63o,53o,43o,32s,K2o,Q2o,J2o,T2o,92o,82o,72o,62o,52o,42o,32o"
+   }
+  },
+  {
+   "id": "hu-sb-vs-iso",
+   "kind": "hu-vs-iso",
+   "hero": "SB",
+   "villain": "BB",
+   "title": "Heads-up: limped, BB raises to 4bb",
+   "actions": {
+    "3bet": "AA,AKs,AQs:0.95,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s:0.75,K4s:0.25,AQo,KQo,QQ,QJs,QTs,Q9s:0.95,Q8s:0.95,Q7s:0.05,AJo,KJo,QJo:0.9,JJ,JTs,J9s,J8s:0.05,ATo,QTo:0.05,TT,T9s,T8s:0.95,A9o:0.95,99,98s,97s:0.05,88,87s:0.1,77,K6o:0.05,66,K5o:0.05,55,44,K2o:0.05",
+    "call": "AQs:0.05,K5s:0.25,K4s:0.75,K3s,K2s,Q9s:0.05,Q8s:0.05,Q7s:0.95,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.1,J8s:0.95,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo:0.95,JTo,T8s:0.05,T7s,T6s,T5s,T4s,T3s,T2s,A9o:0.05,K9o:0.95,Q9o:0.95,J9o,T9o,97s:0.95,96s,95s,94s,93s,92s,A8o,K8o,Q8o:0.7,J8o:0.7,T8o,98o,87s:0.9,86s,85s,84s,83s:0.6,82s:0.25,A7o,K7o:0.95,Q7o:0.6,J7o:0.05,T7o:0.15,97o:0.55,87o,76s,75s,74s,73s,A6o,K6o:0.75,Q6o:0.6,76o:0.5,65s,64s,63s,A5o,K5o:0.75,Q5o:0.5,54s,53s,52s,A4o,K4o:0.7,Q4o:0.1,43s,42s,A3o,K3o:0.7,Q3o:0.1,33,32s,A2o,K2o:0.7,22"
+   }
+  },
+  {
+   "id": "hu-bb-vs-limp-3bet",
+   "kind": "hu-vs-3bet",
+   "hero": "BB",
+   "villain": "SB",
+   "title": "Heads-up: limp-3-bet to 10bb",
+   "actions": {
+    "allin": "AA,AKs,A7s:0.05,A5s:0.2,A4s:0.15,A3s:0.45,AKo:0.9,KK,QQ,QJs:0.6,Q6s:0.1,JJ:0.45,94s:0.05,93s:0.05,92s:0.25,83s:0.05,82s:0.3,J7o:0.05,T7o:0.05,97o:0.05,73s:0.1,72s:0.6,96o:0.05,86o:0.2,76o:0.2,63s:0.25,62s:0.6,A5o:0.15,Q5o:0.05,T5o:0.05,95o:0.15,85o:0.6,75o:0.6,65o:0.6,53s:0.05,52s:0.55,Q4o:0.05,T4o:0.05,94o:0.6,84o:0.6,74o:0.6,64o:0.6,54o:0.6,44:0.7,43s:0.05,42s:0.6,A3o:0.15,Q3o:0.05,J3o:0.05,T3o:0.15,93o:0.6,83o:0.6,73o:0.65,63o:0.65,53o:0.65,43o:0.65,33:0.15,32s:0.55,J2o:0.05,T2o:0.6,92o:0.6,82o:0.65,72o:0.65,62o:0.65,52o:0.65,42o:0.65,32o:0.7,22:0.05",
+    "call": "AQs,AJs,ATs,A9s,A8s,A7s:0.95,A6s,A5s:0.8,A4s:0.85,A3s:0.55,A2s,AKo:0.1,KQs,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s:0.95,K2s:0.55,AQo,KQo,QJs:0.4,QTs,Q9s,Q8s,Q7s:0.95,Q6s:0.9,Q5s:0.95,Q4s:0.25,Q3s:0.05,AJo,KJo,QJo:0.5,JJ:0.55,JTs,J9s,J8s,J7s:0.25,J3s:0.2,J2s:0.15,ATo,KTo:0.25,QTo:0.15,JTo:0.4,TT,T9s,T8s,T7s,T6s,T5s:0.45,T4s:0.3,T3s:0.4,T2s:0.55,A9o,T9o:0.15,99,98s,97s,96s,95s:0.45,94s:0.25,93s:0.3,92s:0.35,A8o:0.95,J8o:0.15,T8o:0.25,98o:0.05,88,87s,86s,85s,84s:0.1,83s:0.05,82s:0.15,A7o:0.2,Q7o:0.15,J7o:0.5,T7o:0.5,97o:0.5,87o:0.05,77,76s,75s,74s:0.6,73s:0.05,72s:0.2,K6o:0.05,Q6o:0.5,J6o:0.5,T6o:0.5,96o:0.45,86o:0.35,76o:0.1,66,65s,64s,63s:0.35,62s:0.2,A5o:0.8,K5o:0.2,Q5o:0.5,J5o:0.5,T5o:0.45,95o:0.4,85o:0.05,75o:0.1,65o:0.15,55,54s,53s:0.9,52s:0.25,A4o:0.45,K4o:0.3,Q4o:0.5,J4o:0.5,T4o:0.45,94o:0.05,84o:0.05,74o:0.1,64o:0.1,54o:0.15,44:0.3,43s:0.95,42s:0.25,A3o:0.05,K3o:0.2,Q3o:0.5,J3o:0.45,T3o:0.4,93o:0.05,83o:0.1,73o:0.05,63o:0.05,53o:0.05,43o:0.05,33:0.85,32s:0.25,K2o:0.45,Q2o:0.5,J2o:0.45,T2o:0.05,92o:0.05,82o:0.05,72o:0.05,62o:0.05,52o:0.05,42o:0.05,32o:0.05,22:0.95"
+   }
+  },
+  {
+   "id": "hu-sb-vs-limp-jam",
+   "kind": "hu-vs-jam",
+   "hero": "SB",
+   "villain": "BB",
+   "title": "Heads-up: limp-3-bet, BB shoves",
+   "actions": {
+    "call": "AA,AKs,AQs:0.1,AKo,KK,QQ,JJ,J8s:0.1,TT:0.85,K9o:0.05,Q9o:0.05,J9o:0.05,99:0.2,Q8o:0.05,J8o:0.05,88:0.1,Q7o:0.05,77:0.05,K6o:0.05,Q6o:0.05,A3o:0.05,72o:0.05,62o:0.05,52o:0.05,42o:0.05,32o:0.05"
+   }
+  },
+  {
+   "id": "hu-bb-vs-open",
+   "kind": "hu-vs-open",
+   "hero": "BB",
+   "villain": "SB",
+   "title": "Heads-up: BB vs a 2.5bb open",
+   "actions": {
+    "3bet": "AA,AKs,AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,AKo,KK,KQs,KJs,KTs,AQo,KQo,QQ,QJs,QTs,AJo,KJo,QJo:0.05,JJ,JTs,J9s,ATo,TT,T9s,T8s:0.5,A9o,99,98s:0.95,A8o:0.2,88,87s:0.6,77,76s:0.9,66,65s,55,54s:0.2,44,33:0.7",
+    "call": "K9s,K8s,K7s,K6s,K5s,K4s,K3s,K2s,Q9s,Q8s,Q7s,Q6s,Q5s,Q4s,Q3s,Q2s,QJo:0.95,J8s,J7s,J6s,J5s,J4s,J3s,J2s,KTo,QTo,JTo,T8s:0.5,T7s,T6s,T5s,T4s,T3s,T2s,K9o,Q9o,J9o,T9o,98s:0.05,97s,96s,95s,94s,93s,92s,A8o:0.8,K8o,Q8o,J8o,T8o,98o,87s:0.4,86s,85s,84s,83s,82s,A7o,K7o,Q7o,J7o,T7o,97o,87o,76s:0.1,75s,74s,73s,72s,A6o,K6o,Q6o,J6o:0.95,T6o:0.75,96o:0.3,86o,76o,64s,63s,62s,A5o,K5o,Q5o,J5o:0.05,65o,54s:0.8,53s,52s,A4o,K4o,Q4o,54o,43s,42s,A3o,K3o,Q3o,33:0.3,32s,A2o,K2o,Q2o,22"
+   }
+  },
+  {
+   "id": "hu-sb-vs-3bet",
+   "kind": "hu-vs-3bet",
+   "hero": "SB",
+   "villain": "BB",
+   "title": "Heads-up: button open, BB 3-bets to 10bb",
+   "actions": {
+    "4bet": "AA,AKs,AQs,AKo,KK,KQs,AQo:0.8,QQ,JJ,TT,99:0.7,96s:0.05,85s:0.05",
+    "call": "AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,KJs,KTs,K9s,K8s,K7s,K6s,K5s,K4s,K3s:0.85,K2s:0.85,AQo:0.2,KQo,QJs,QTs,Q9s,Q8s,Q7s,Q6s,Q5s:0.8,Q4s:0.65,Q3s:0.6,Q2s:0.65,AJo,KJo,QJo,JTs,J9s,J8s,J7s:0.9,J6s:0.65,J5s:0.7,J4s:0.75,J3s:0.4,ATo,KTo:0.95,QTo,JTo,T9s,T8s,T7s,T6s:0.7,T5s:0.15,T4s:0.1,T3s:0.1,A9o,T9o:0.1,99:0.3,98s,97s,96s:0.8,95s:0.15,A8o,88,87s,86s,85s:0.75,84s:0.05,A7o:0.85,77,76s,75s:0.95,74s:0.4,A6o:0.15,96o:0.05,66,65s,64s:0.9,63s:0.15,A5o:0.7,T5o:0.05,95o:0.05,85o:0.05,55,54s,53s:0.8,52s:0.1,A4o:0.45,T4o:0.05,94o:0.05,44,43s:0.85,A3o:0.15,T3o:0.05,33,32s:0.1,22"
+   }
+  },
+  {
+   "id": "hu-bb-vs-4bet",
+   "kind": "hu-vs-4bet",
+   "hero": "BB",
+   "villain": "SB",
+   "title": "Heads-up: BB 3-bet, button 4-bets to 22bb",
+   "actions": {
+    "5bet": "AA,AKs,AKo,KK,K5s:0.05,K4s:0.05,K3s:0.05,K2s:0.1,QQ,Q7s:0.1,Q6s:0.1,Q5s:0.15,Q4s:0.15,Q3s:0.2,Q2s:0.2,J7s:0.1,J6s:0.25,J5s:0.25,J4s:0.35,J3s:0.4,J2s:0.45,KTo:0.05,QTo:0.05,T6s:0.3,T5s:0.45,T4s:0.45,T3s:0.4,T2s:0.35,K9o:0.2,Q9o:0.15,J9o:0.25,T9o:0.3,96s:0.1,95s:0.35,94s:0.25,93s:0.15,K8o:0.15,Q8o:0.3,J8o:0.45,T8o:0.5,98o:0.45,85s:0.1,K7o:0.2,Q7o:0.45,J7o:0.55,T7o:0.55,97o:0.45,87o:0.3,77:0.35,A6o:0.05,K6o:0.25,Q6o:0.5,J6o:0.55,T6o:0.4,A5o:0.05,K5o:0.3,Q5o:0.5,J5o:0.55,A4o:0.05,K4o:0.35,Q4o:0.55,J4o:0.5,A3o:0.05,K3o:0.4,Q3o:0.55,J3o:0.25,A2o:0.05,K2o:0.4,Q2o:0.5,22:0.05",
+    "call": "AQs,AJs,ATs,A9s,A8s,A7s,A6s,A5s,A4s,A3s,A2s,KQs,KJs,KTs,K9s:0.85,K8s:0.85,K7s:0.95,K6s:0.95,K5s:0.9,K4s:0.9,K3s:0.9,K2s:0.85,AQo,KQo,QJs,QTs,Q9s,Q8s:0.9,Q7s:0.85,Q6s:0.8,Q5s:0.75,Q4s:0.7,Q3s:0.6,Q2s:0.6,AJo:0.5,JJ,JTs,J9s,J8s,J7s:0.8,J6s:0.55,J5s:0.55,J4s:0.45,J3s:0.4,J2s:0.35,KTo:0.7,QTo:0.75,JTo:0.65,TT,T9s,T8s,T7s:0.9,T6s:0.5,T5s:0.35,T4s:0.35,T3s:0.35,T2s:0.35,K9o:0.55,Q9o:0.65,J9o:0.5,T9o:0.5,99,98s,97s,96s:0.75,95s:0.4,94s:0.45,93s:0.5,92s:0.55,K8o:0.55,Q8o:0.4,J8o:0.3,T8o:0.3,98o:0.35,88,87s,86s,85s:0.7,84s:0.6,83s:0.55,82s:0.55,A7o:0.2,K7o:0.55,Q7o:0.3,J7o:0.2,T7o:0.25,97o:0.3,87o:0.4,77:0.65,76s,75s,74s:0.65,73s:0.55,72s:0.55,A6o:0.45,K6o:0.45,Q6o:0.25,J6o:0.2,T6o:0.3,96o:0.5,86o:0.55,76o:0.55,66,65s,64s:0.95,63s:0.6,62s:0.55,A5o:0.5,K5o:0.4,Q5o:0.25,J5o:0.2,T5o:0.45,95o:0.45,85o:0.5,75o:0.5,65o:0.55,55,54s,53s:0.85,52s:0.6,A4o:0.55,K4o:0.35,Q4o:0.2,J4o:0.25,T4o:0.45,94o:0.45,84o:0.45,74o:0.45,64o:0.5,54o:0.55,44,43s:0.95,42s:0.6,A3o:0.55,K3o:0.3,Q3o:0.2,J3o:0.35,T3o:0.45,93o:0.45,83o:0.45,73o:0.45,63o:0.45,53o:0.5,43o:0.5,33,32s:0.65,A2o:0.65,K2o:0.3,Q2o:0.25,J2o:0.45,T2o:0.45,92o:0.45,82o:0.45,72o:0.4,62o:0.45,52o:0.45,42o:0.45,32o:0.45,22:0.95"
+   }
+  },
+  {
+   "id": "hu-sb-vs-5bet",
+   "kind": "hu-vs-jam",
+   "hero": "SB",
+   "villain": "BB",
+   "title": "Heads-up: button 4-bet, BB shoves",
+   "actions": {
+    "call": "AA,AKs,ATs:0.15,A9s:0.6,A8s:0.6,A7s:0.6,A6s:0.5,A5s:0.55,A4s:0.45,A3s:0.45,A2s:0.4,AKo,KK,KJs:0.05,K9s:0.6,K8s:0.55,K7s:0.6,K6s:0.6,K5s:0.2,K4s:0.1,K3s:0.15,K2s:0.15,KQo:0.6,QQ,QJs:0.75,QTs:0.7,Q9s:0.65,Q8s:0.2,Q7s:0.15,Q6s:0.15,Q5s:0.15,Q4s:0.15,Q3s:0.15,Q2s:0.15,AJo:0.6,KJo:0.55,QJo:0.6,JJ,JTs:0.75,J9s:0.4,J8s:0.25,J7s:0.15,J6s:0.15,J5s:0.2,J4s:0.2,J3s:0.1,ATo:0.6,KTo:0.55,QTo:0.7,JTo:0.2,T9s:0.4,T8s:0.2,T7s:0.15,T6s:0.2,A9o:0.65,K9o:0.7,Q9o:0.15,J9o:0.2,T9o:0.2,98s:0.2,97s:0.2,A8o:0.55,K8o:0.85,Q8o:0.15,J8o:0.3,T8o:0.3,98o:0.05,88:0.25,87s:0.05,A7o:0.45,K7o:0.55,Q7o:0.3,J7o:0.45,77:0.55,73s:0.05,72s:0.05,A6o:0.5,K6o:0.1,Q6o:0.35,66:0.85,63s:0.05,62s:0.05,A5o:0.5,K5o:0.15,Q5o:0.4,95o:0.05,85o:0.05,75o:0.05,65o:0.05,55:0.8,53s:0.05,52s:0.05,A4o:0.55,K4o:0.2,Q4o:0.4,T4o:0.05,94o:0.1,84o:0.1,74o:0.1,64o:0.1,54o:0.05,44:0.85,43s:0.05,42s:0.05,A3o:0.6,K3o:0.25,Q3o:0.05,T3o:0.05,93o:0.1,83o:0.1,73o:0.2,63o:0.2,53o:0.15,43o:0.25,33:0.7,32s:0.05,A2o:0.65,K2o:0.3,J2o:0.05,T2o:0.1,92o:0.1,82o:0.15,72o:0.5,62o:0.5,52o:0.5,42o:0.5,32o:0.5,22:0.2"
+   }
+  }
+ ]
+}

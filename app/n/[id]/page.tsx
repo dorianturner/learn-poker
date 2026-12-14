@@ -62,9 +62,6 @@ export default async function NotePage({ params }: { params: Promise<{ id: strin
                     {p.title}
                   </Link>
                 ))}
-                <Link href="/today" className="btn primary">
-                  Start today&apos;s 10
-                </Link>
               </div>
             )}
           </section>

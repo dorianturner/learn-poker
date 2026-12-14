@@ -16,6 +16,15 @@ export const FLOPS = [
   '8s7s4d', '8h5d2c', '7d6c5h', '7c4c2d', '7h7d3c',
   '6d5d4c', '6s3h2c', '5h4c2d', '5c5d9h', '4d4c2h',
 ];
+// 24 more for BTN vs BB, filling textures between the ones above.
+export const FLOPS_EXTRA = [
+  'AhKh3d', 'AsQs9s', 'AcJd6h', 'Ad9c2s', 'Ah6d6c', 'AsKsQd',
+  'KdQh4c', 'KcJc5d', 'Kh8h7c', 'Ks5d5c',
+  'QdTd2c', 'QhQd7s', 'Qs7c3d',
+  'JhTd4c', 'Jd7s2h', 'JcJh8d',
+  'Tc9c2d', 'Th7d4s',
+  '9s5d2c', '8d6s3h', '8c8d4s', '7s5s3d', '6h4d3c', '5s3c2h',
+];
 // A smaller, texture-balanced subset for the scenarios that only need flop roots.
 export const FLOPS_SMALL = [
   'AsKd7c', 'As7d2c', 'AdJs3s', 'AsAd6c', 'Ah5c4c', 'AcTc6c',
@@ -26,29 +35,41 @@ export const FLOPS_SMALL = [
 
 const rs = (chart: string, action: string) => rangeToString(actionRange(chartById(chart), action));
 
+const SRP_ROOT = { flop_ip: '33%, 75%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' };
+const ROOT_ONLY = { cbet_defence: false, turns: 0, rivers: 0 };
+const vsBb = (seat: string, flops: string[]) => ({
+  scenario: `${seat.toLowerCase()}-bb-srp`, flops,
+  oop: rs(`bb-vs-${seat.toLowerCase()}`, 'call'), ip: rs(`rfi-${seat.toLowerCase()}`, 'raise'),
+  pot: 5.5, stack: 97.5, sizes: SRP_ROOT, exports: ROOT_ONLY,
+  meta: { title: `${seat} open, BB call, single-raised pot`, ip: seat, oop: 'BB', preflop: `${seat} 2.5bb, BB calls; SB folds (0.5bb dead)` },
+});
+
 const scenarios = [
   {
-    scenario: 'btn-bb-srp', flops: FLOPS,
+    scenario: 'btn-bb-srp', flops: [...FLOPS, ...FLOPS_EXTRA],
     oop: rs('bb-vs-btn', 'call'), ip: rs('rfi-btn', 'raise'),
     pot: 5.5, stack: 97.5,
     sizes: { flop_ip: '33%, 75%', flop_oop_raise: '3x', turn_ip: '50%, 125%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%, 150%', river_oop: '75%', river_oop_raise: '2.5x' },
     exports: { cbet_defence: true, turns: 3, rivers: 2 },
     meta: { title: 'BTN open, BB call, single-raised pot', ip: 'BTN', oop: 'BB', preflop: 'BTN 2.5bb, BB calls; SB folds (0.5bb dead)' },
   },
+  vsBb('CO', FLOPS),
+  vsBb('HJ', FLOPS),
+  vsBb('UTG', FLOPS),
   {
-    scenario: 'co-bb-srp', flops: FLOPS_SMALL,
-    oop: rs('bb-vs-co', 'call'), ip: rs('rfi-co', 'raise'),
-    pot: 5.5, stack: 97.5,
-    sizes: { flop_ip: '33%, 75%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' },
-    exports: { cbet_defence: false, turns: 0, rivers: 0 },
-    meta: { title: 'CO open, BB call, single-raised pot', ip: 'CO', oop: 'BB', preflop: 'CO 2.5bb, BB calls; SB folds (0.5bb dead)' },
+    scenario: 'sb-bb-srp', flops: FLOPS,
+    oop: rs('rfi-sb', 'raise'), ip: rs('bb-vs-sb', 'call'),
+    pot: 6, stack: 97,
+    sizes: { flop_oop: '33%, 75%', flop_ip_raise: '3x', flop_ip: '50%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '66%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' },
+    exports: { cbet_defence: false, turns: 0, rivers: 0, oop_root: true },
+    meta: { title: 'SB open, BB call, single-raised pot', ip: 'BB', oop: 'SB', preflop: 'Folded to the SB, SB raises to 3bb, BB calls', flop: 'SB acts first and may bet' },
   },
   {
-    scenario: 'btn-co-3bp', flops: FLOPS_SMALL,
-    oop: rs('co-vs-3bet', 'call'), ip: rs('btn-vs-co', '3bet'),
+    scenario: 'btn-co-3bp', flops: FLOPS,
+    oop: rs('co-vs-btn-3bet', 'call'), ip: rs('btn-vs-co', '3bet'),
     pot: 16.5, stack: 92.5,
     sizes: { flop_ip: '25%, 50%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' },
-    exports: { cbet_defence: false, turns: 0, rivers: 0 },
+    exports: ROOT_ONLY,
     meta: { title: 'CO open, BTN 3-bet, CO call, 3-bet pot', ip: 'BTN', oop: 'CO', preflop: 'CO 2.5bb, BTN 3-bets to 7.5bb, blinds fold, CO calls' },
   },
 ];
@@ -68,7 +89,7 @@ const jobs = scenarios.flatMap((s) =>
     target_pct: 0.5,
     max_iter: 1000,
     max_mem_gb: 6.5,
-    meta: { ...s.meta, preflop_source: 'Approximate equilibrium charts (data/preflop/charts.json)', rake: 'none', flop: 'OOP checks to the raiser (no flop donk bets)' },
+    meta: { flop: 'OOP checks to the raiser (no flop donk bets)', ...s.meta, preflop_source: 'Solved preflop charts (data/preflop/charts.json)', rake: 'none' },
   })),
 );
 fs.writeFileSync('scripts/solver/jobs.json', JSON.stringify(jobs, null, 1));

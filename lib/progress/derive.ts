@@ -1,6 +1,6 @@
 // Pure derivations from raw progress: spot state (mastery + spaced repetition),
 // gates, stage status and per-game bests. Used on the device and on the server.
-import { GAMES, STAGES, GameMeta, gameById } from '@/content/curriculum';
+import { GAMES, STAGES, GameMeta, gameById, gameHref, noteById, noteHref } from '@/content/curriculum';
 import { CLEAN_EV, Grade, gradeAtLeast, gradeFromEv } from '@/lib/scoring';
 import type { Decision, GateOverride, ProgressData, Round } from './types';
 
@@ -207,4 +207,20 @@ export function derive(p: ProgressData, now = Date.now()): Derived {
     notesRead: new Set(p.noteReads.map((n) => n.noteId)),
     due: dueSpots(spots, now, unlockedGameIds(statuses)),
   };
+}
+
+export interface NextStep { kind: 'note' | 'game' | 'stage'; id: string; title: string; href: string }
+
+/**
+ * The one thing to do next: in the current stage, the first unread note,
+ * then the first game whose gate target is not met yet, else Play.
+ */
+export function nextStep(d: Pick<Derived, 'current' | 'notesRead' | 'gates'>, skipGame?: string): NextStep {
+  const s = STAGES.find((x) => x.n === d.current)!;
+  const note = s.notes.find((id) => !d.notesRead.has(id));
+  if (note) return { kind: 'note', id: note, title: noteById(note)!.title, href: noteHref(note) };
+  const met = d.gates.find((g) => g.gate === s.n)?.met ?? [];
+  const game = s.games.find((id) => !met.includes(id) && id !== skipGame) ?? s.games.find((id) => !met.includes(id));
+  if (game) return { kind: 'game', id: game, title: gameById(game)!.title, href: gameHref(game) };
+  return { kind: 'stage', id: 'whats-the-play', title: "What's the play?", href: '/play' };
 }

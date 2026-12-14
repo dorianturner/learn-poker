@@ -3,7 +3,7 @@ import { STAGES, TREE_ENTRIES, stageByN, stageHref } from '@/content/curriculum'
 export interface Crumb { label: string; href?: string }
 
 const TOP: Record<string, string> = {
-  '/': 'Learning path', '/today': 'Today', '/practice': 'Practice', '/progress': 'Progress',
+  '/': 'Learning path', '/play': "What's the play?", '/practice': 'Practice', '/progress': 'Progress',
 };
 
 /** Breadcrumb for a path, plus the phone back link (parent folder). */

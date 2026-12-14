@@ -1,6 +1,6 @@
 ---
 stage: 3
-games: [board-sort, range-bet-guess]
+games: [btn-vs-bb-flop]
 prerequisites: [combos-and-blockers, big-blind-defence]
 ---
 ## The rule

@@ -7,6 +7,7 @@ import { useProgress } from './ProgressProvider';
 function stageOfSpot(key: string): number {
   const [scen, , line] = key.split('/');
   if (scen === 'btn-co-3bp') return 5;
+  if (scen !== 'btn-bb-srp') return 3; // other single-raised pots: flop roots only
   if (line === 'x' || /^x-b\d$/.test(line)) return 3;
   return 4; // turn and river nodes (also used by Exploits, stage 6)
 }

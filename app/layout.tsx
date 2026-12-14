@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, JetBrains_Mono } from 'next/font/google';
 import '@/styles/app.css';
+import { THEME_SCRIPT } from '@/lib/theme';
 import { ProgressProvider } from '@/components/ProgressProvider';
 import { Shell } from '@/components/Shell';
 import { SwRegisterLazy as SwRegister } from '@/components/SwRegisterLazy';
@@ -28,7 +29,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${mono.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <ProgressProvider>
           <Shell>{children}</Shell>

@@ -9,7 +9,7 @@ node_modules/
 playwright-report/
 public/sw.js
 scripts/solver/out/
-scripts/solver/solve.log
+scripts/solver/*.log
 scripts/solver/target/
 test-results/
 *.tsbuildinfo

@@ -107,8 +107,29 @@ function nearestAction(n: SolvedNode, kind: string, pctOfPot: number | null): nu
 
 const POSTFLOP_MAP: { scenario: string; ip: string[]; oop: string; game: (heroIp: boolean) => string | null }[] = [
   { scenario: 'btn-bb-srp', ip: ['BTN'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : 'bb-vs-cbet') },
-  { scenario: 'co-bb-srp', ip: ['CO', 'HJ', 'UTG'], oop: 'BB', game: (ip) => (ip ? 'co-vs-bb-flop' : null) },
+  // C-bet or check (btn-vs-bb-flop) covers every opener against the big blind
+  { scenario: 'co-bb-srp', ip: ['CO'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
+  { scenario: 'hj-bb-srp', ip: ['HJ'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
+  { scenario: 'utg-bb-srp', ip: ['UTG'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
 ];
+/** Heads-up tables: the button (small blind) raised and the big blind called. */
+const HU_POSTFLOP = { scenario: 'hu-srp', ip: ['BTN'], oop: 'BB', game: (ip: boolean) => (ip ? 'hu-cbet' : 'hu-defend') };
+
+/** The heads-up chart for the hero's decision, from the raises so far (see solve-hu.ts). */
+function huChartFor(seat: string, raises: number, limped: boolean, opened: boolean, threeBet: boolean): string | null {
+  const btn = seat === 'BTN';
+  if (raises === 0) return btn ? 'hu-sb-open' : 'hu-bb-vs-limp';
+  if (raises === 1) return btn ? (limped ? 'hu-sb-vs-iso' : null) : limped ? null : 'hu-bb-vs-open';
+  if (raises === 2) return btn && !limped && opened ? 'hu-sb-vs-3bet' : !btn && limped && opened ? 'hu-bb-vs-limp-3bet' : null;
+  if (raises === 3) return !btn && !limped && threeBet ? 'hu-bb-vs-4bet' : btn && limped && threeBet ? 'hu-sb-vs-limp-jam' : null;
+  if (raises === 4) return btn && !limped ? 'hu-sb-vs-5bet' : null;
+  return null;
+}
+let HU_EV: { classes: string[]; ev: Record<string, Record<string, number[]>> } | null = null;
+async function huEv() {
+  HU_EV ??= (await import('@/data/preflop/hu-ev.json')).default as unknown as typeof HU_EV;
+  return HU_EV!;
+}
 
 export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
   const out: ScoredDecision[] = [];
@@ -119,9 +140,34 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
 
   // ---------- preflop ----------
   let raises = 0, opener = '', heroOpened = false, heroThreeBet = false, pot = 0;
+  const headsUp = h.players.length === 2;
+  let buttonLimped = false;
   const pre = h.actions.filter((a) => a.street === 'preflop');
   for (const a of pre) {
-    if (a.player === h.hero && a.kind !== 'post') {
+    if (headsUp && a.player === h.hero && a.kind !== 'post') {
+      const text = `Preflop: ${a.kind === 'raise' ? `raise to ${a.to.toFixed(1)}bb` : a.kind}`;
+      const chartId = huChartFor(h.heroSeat, raises, buttonLimped, heroOpened, heroThreeBet);
+      const table = chartId ? (await huEv()).ev[chartId] : undefined;
+      if (chartId && table) {
+        const labels = Object.keys(table);
+        const passive = labels.find((l) => l === 'call' || l === 'check' || l === 'limp') ?? 'call';
+        const aggressive = labels.find((l) => !['fold', 'call', 'check', 'limp'].includes(l)) ?? 'raise';
+        const act = a.kind === 'fold' ? 'fold' : a.kind === 'call' || a.kind === 'check' ? passive : aggressive;
+        const i = HU_EV!.classes.indexOf(hc);
+        const evs = labels.map((l) => table[l][i]);
+        const lost = Math.max(0, Math.max(...evs) - (table[act]?.[i] ?? Math.max(...evs)));
+        const chart = chartById(chartId);
+        const s = strategyFor(chart, hc);
+        out.push({
+          street: 'preflop', text, game: 'hu-preflop', spot: `hu-preflop:${chartId.slice(3)}`, action: act, evLost: lost, correct: null,
+          note: `${chart.title}: ${hc} ${Object.entries(s).filter(([, f]) => f > 0.01).map(([k, f]) => `${k} ${Math.round(f * 100)}%`).join(', ')}. EV from the heads-up preflop solve.`,
+          detail: lost >= MISTAKE_EV ? { q: { id: chartId, hc, cards }, answer: act } : undefined,
+        });
+      } else unmatched.push(`${text} (no heads-up chart for this line)`);
+      if (a.kind === 'raise' && raises === 0) heroOpened = true;
+      if (a.kind === 'raise' && raises === 1) heroThreeBet = true;
+      if (a.kind === 'fold') break;
+    } else if (a.player === h.hero && a.kind !== 'post') {
       const name = preflopActionName(a.kind, raises);
       let chartId = '', game = '', spot = '';
       if (raises === 0 && h.heroSeat !== 'BB') {
@@ -168,6 +214,7 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
       if (a.kind === 'raise' && raises === 1) heroThreeBet = true;
       if (a.kind === 'fold') break;
     }
+    if (headsUp && raises === 0 && a.kind === 'call' && seatOf(a.player) === 'BTN') buttonLimped = true;
     if (a.kind === 'raise') {
       raises++;
       if (raises === 1) opener = seatOf(a.player);
@@ -182,9 +229,10 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
   if (h.board.length >= 3 && heroFlop.length && inFlop.size === 2 && raises === 1) {
     const villain = [...inFlop].find((p) => p !== h.hero)!;
     const vSeat = seatOf(villain);
-    const heroIp = h.heroSeat !== 'BB' && h.heroSeat !== 'SB';
+    const POST: Record<string, number> = { SB: 0, BB: 1, UTG: 2, HJ: 3, CO: 4, BTN: 5 };
+    const heroIp = (POST[h.heroSeat] ?? 0) > (POST[vSeat] ?? 0);
     const ipSeat = heroIp ? h.heroSeat : vSeat, oopSeat = heroIp ? vSeat : h.heroSeat;
-    const map = POSTFLOP_MAP.find((m) => m.ip.includes(ipSeat) && m.oop === oopSeat);
+    const map = headsUp ? (buttonLimped ? undefined : HU_POSTFLOP) : POSTFLOP_MAP.find((m) => m.ip.includes(ipSeat) && m.oop === oopSeat);
     const game = map?.game(heroIp);
     const m = await loadManifest();
     if (map && game && m) {
@@ -193,7 +241,8 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
       const first = flopActs[0];
       let line: string | null = null;
       let heroAct = heroFlop[0];
-      if (heroIp && first.player === villain && first.kind === 'check') line = 'x';
+      if (!heroIp && heroOpened && first.player === h.hero) line = 'r'; // out-of-position raiser acts first
+      else if (heroIp && first.player === villain && first.kind === 'check') line = 'x';
       else if (!heroIp && first.player === h.hero && first.kind === 'check') {
         const vb = flopActs.find((a) => a.player === villain && a.kind === 'bet');
         heroAct = flopActs.find((a, i) => a.player === h.hero && i > flopActs.indexOf(vb!))!;
@@ -205,9 +254,11 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
       const row = line ? m.spots.find((r) => r[0] === `${map.scenario}/${near.flop}/${line}`) : null;
       if (row && heroAct) {
         const node = await loadNode(row[1]);
-        const heroRange = heroIp
-          ? actionRange(chartById(`rfi-${ipSeat === 'BTN' ? 'btn' : 'co'}`), 'raise')
-          : actionRange(chartById('bb-vs-btn'), 'call');
+        const heroRange = headsUp
+          ? heroOpened ? actionRange(chartById('hu-sb-open'), 'raise') : actionRange(chartById('hu-bb-vs-open'), 'call')
+          : heroOpened
+            ? actionRange(chartById(`rfi-${h.heroSeat.toLowerCase()}`), 'raise')
+            : actionRange(chartById(`${h.heroSeat.toLowerCase()}-vs-${opener.toLowerCase()}`), 'call');
         const pct = strengthPct(cards, flop, rangeCombos(heroRange));
         const heroIdx = mapCombo(node, pct);
         const sizePct = heroAct.kind === 'bet' ? (100 * heroAct.amount) / pot : null;

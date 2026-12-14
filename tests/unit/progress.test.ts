@@ -64,11 +64,10 @@ describe('gates', () => {
   const stage1 = [
     round('hand-ranking-duel', { score: 25 }),
     round('pot-odds-blitz', { score: 20 }),
-    round('outs-counter', { score: 12 }),
   ];
   it('pass when every game of the stage meets its target in Path mode', () => {
     expect(computeGates(stage1, [])[0].passed).toBe(false);
-    const all = [...stage1, round('combo-counter', { score: 15 })];
+    const all = [...stage1, round('outs-counter', { score: 12 })];
     expect(computeGates(all, [])[0].passed).toBe(true);
     const st = stageStatuses(computeGates(all, []));
     expect(st.get(1)).toBe('passed');
@@ -77,7 +76,7 @@ describe('gates', () => {
     expect(currentStage(st)).toBe(2);
   });
   it('ignore Practice rounds', () => {
-    const all = [...stage1, round('combo-counter', { score: 40, mode: 'practice' })];
+    const all = [...stage1, round('outs-counter', { score: 40, mode: 'practice' })];
     expect(computeGates(all, [])[0].passed).toBe(false);
   });
   it('can be overridden by the player, and the latest override wins', () => {

@@ -54,14 +54,15 @@ test('a postflop round gives solver feedback and a grade', async ({ page }) => {
   await expect(page.getByText(/grade/i).first()).toBeVisible();
 });
 
-test('paint the range scores painted combos', async ({ page }) => {
-  await page.goto('/g/paint-the-range?mode=practice');
-  await page.getByRole('button', { name: /^Start/ }).click();
-  const aa = page.locator('.rgrid [data-hc="AA"]').first();
-  await aa.click();
-  await expect(aa).toHaveAttribute('aria-selected', 'true');
-  await page.keyboard.press('Enter');
-  await expect(page.getByRole('region', { name: 'Feedback' })).toContainText(/%/);
+test('home has one next step, and no Today', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: /Read next/ })).toHaveAttribute('href', '/n/rules-and-hand-rankings');
+  await expect(page.getByText('Today')).toHaveCount(0);
+});
+
+test("what's the play waits for Foundations", async ({ page }) => {
+  await page.goto('/play');
+  await expect(page.getByText(/Unlocks after Foundations/)).toBeVisible();
 });
 
 test('hand histories import, score and show in review', async ({ page }) => {

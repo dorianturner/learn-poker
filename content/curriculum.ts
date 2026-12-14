@@ -48,31 +48,27 @@ export const GAMES: GameMeta[] = [
   { id: 'hand-ranking-duel', title: 'Hand ranking duel', stage: 1, type: 'sprint', seconds: 60, line: 'Two holdings, one board: pick the winner.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
   { id: 'pot-odds-blitz', title: 'Pot odds blitz', stage: 1, type: 'sprint', seconds: 45, line: 'Pot and bet: name the equity you need.', target: { kind: 'points', value: 20 }, scoredBy: 'Points' },
   { id: 'outs-counter', title: 'Outs counter', stage: 1, type: 'sprint', seconds: 60, line: 'Hand and flop: count the clean outs.', target: { kind: 'points', value: 12 }, scoredBy: 'Points' },
-  { id: 'combo-counter', title: 'Combo counter', stage: 1, type: 'sprint', seconds: 60, line: 'A hand class with cards removed: count the combos.', target: { kind: 'points', value: 15 }, scoredBy: 'Points' },
 
   { id: 'open-or-fold', title: 'Open or fold', stage: 2, type: 'sprint', seconds: 60, line: 'Folded to you: raise or fold.', target: { kind: 'points', value: 30 }, scoredBy: 'Points' },
-  { id: 'paint-the-range', title: 'Paint the range', stage: 2, type: 'round', line: 'Paint an opening or defending range on the grid.', target: { kind: 'pct', value: 85 }, scoredBy: '% of combos right' },
   { id: 'defend-or-fold', title: 'Defend or fold', stage: 2, type: 'sprint', seconds: 60, line: 'In the big blind against an open: fold, call or 3-bet.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
   { id: '3bet-ladder', title: '3-bet ladder', stage: 2, type: 'round', line: 'Climb a preflop sequence: fold, call, 3-bet or 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
 
-  { id: 'board-sort', title: 'Board sort', stage: 3, type: 'sprint', seconds: 60, line: 'Who has the range advantage, and who has the nuts?', target: { kind: 'points', value: 14 }, scoredBy: 'Points', needsSolutions: true },
-  { id: 'range-bet-guess', title: 'Range bet guess', stage: 3, type: 'round', line: 'Guess how often the raiser’s range bets this flop.', target: { kind: 'pct', value: 88 }, scoredBy: 'Error in percentage points', needsSolutions: true },
-  { id: 'btn-vs-bb-flop', title: 'BTN vs BB flop', stage: 3, type: 'round', line: 'BB checks to you on the button: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'co-vs-bb-flop', title: 'CO vs BB flop', stage: 3, type: 'round', line: 'The same spot from the cutoff, against a tighter defence.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'bb-vs-cbet', title: 'BB vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'btn-vs-bb-flop', title: 'C-bet or check', stage: 3, type: 'round', line: 'You opened, the big blind called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'bb-vs-cbet', title: 'Defend vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
-  { id: 'turn-card-sort', title: 'Turn card sort', stage: 4, type: 'sprint', seconds: 60, line: 'Good or bad barrel card for the flop bettor?', target: { kind: 'points', value: 18 }, scoredBy: 'Points', needsSolutions: true },
   { id: 'barrel-or-give-up', title: 'Barrel or give up', stage: 4, type: 'round', line: 'Turn after a called c-bet: check, bet 50% or 125%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
   { id: 'river-bluff-or-check', title: 'River bluff or check', stage: 4, type: 'round', line: 'You missed: check, bet 75% or bet 150%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
   { id: 'bluff-catcher', title: 'Bluff-catcher', stage: 4, type: 'round', line: 'Facing a river bet: call or fold.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
-  { id: 'spr-sprint', title: 'SPR sprint', stage: 5, type: 'sprint', seconds: 60, line: 'Pot and stacks: name the SPR band and whether top pair stacks off.', target: { kind: 'points', value: 16 }, scoredBy: 'Points' },
   { id: '3bet-pot-flop', title: '3-bet pot flop', stage: 5, type: 'round', line: 'You 3-bet the button and got called: check, bet 25% or 50%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
   { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true },
-  { id: 'profile-the-player', title: 'Profile the player', stage: 6, type: 'sprint', seconds: 60, line: 'A HUD line: pick the best adjustment.', target: { kind: 'points', value: 12 }, scoredBy: 'Points' },
 
-  { id: 'today', title: 'Today', stage: 0, type: 'round', line: 'Ten decisions picked by spaced repetition, worst spots first.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost and points' },
+  { id: 'hu-preflop', title: 'Heads-up preflop', stage: 8, type: 'round', line: 'Two players: every preflop decision from the button and the big blind.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
+  { id: 'hu-cbet', title: 'Heads-up c-bet', stage: 8, type: 'round', line: 'You raised the button, the BB called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'hu-defend', title: 'Heads-up defend', stage: 8, type: 'round', line: 'In the big blind facing the button’s c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+
+  { id: 'whats-the-play', title: "What's the play?", stage: 0, type: 'round', line: 'A real hand from any stage you have unlocked: make the decision.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
 ];
 
 export const NOTES: NoteMeta[] = [
@@ -100,6 +96,7 @@ export const NOTES: NoteMeta[] = [
   { id: 'bankroll-and-moving-up', title: 'Bankroll and moving up', stage: 7 },
   { id: 'mental-game-and-tilt', title: 'Mental game and tilt', stage: 7 },
   { id: 'weekly-study-routine', title: 'Weekly study routine', stage: 7 },
+  { id: 'heads-up-basics', title: 'Heads-up basics', stage: 8 },
 ];
 
 const notesOf = (s: number) => NOTES.filter((n) => n.stage === s).map((n) => n.id);
@@ -121,6 +118,10 @@ export const STAGES: Stage[] = [
     ],
     unlockedBy: { gate: 2, text: 'Unlocks with Gate 2 (Preflop passed) and runs alongside stages 3 to 6.' },
   },
+  {
+    n: 8, id: 'heads-up', name: 'Heads-up', focus: 'Two players: play almost every hand, defend wide, and use position.', notes: notesOf(8), games: gamesOf(8),
+    unlockedBy: { gate: 2, text: 'Unlocks with Gate 2 (Preflop passed). A side track: it never blocks the other stages.' },
+  },
 ];
 
 export const REVIEW_PAGES: PageMeta[] = [
@@ -136,7 +137,7 @@ export const noteById = (id: string) => NOTES.find((n) => n.id === id);
 export const stageByN = (n: number) => STAGES.find((s) => s.n === n);
 
 export const noteHref = (id: string) => `/n/${id}`;
-export const gameHref = (id: string) => (id === 'today' ? '/today' : `/g/${id}`);
+export const gameHref = (id: string) => (id === 'whats-the-play' ? '/play' : `/g/${id}`);
 export const stageHref = (n: number) => `/s/${n}`;
 
 export function targetText(g: GameMeta): string {
@@ -157,7 +158,7 @@ export interface TreeEntry {
 }
 
 export const TREE_ENTRIES: TreeEntry[] = [
-  { kind: 'game', id: 'today', title: 'Today', href: '/today', stage: 'top' },
+  { kind: 'game', id: 'whats-the-play', title: "What's the play?", href: '/play', stage: 'top' },
   ...STAGES.flatMap((s) => [
     ...s.notes.map((id) => ({ kind: 'note' as const, id, title: noteById(id)!.title, href: noteHref(id), stage: s.n, group: 'Notes' })),
     ...s.games.map((id) => ({ kind: 'game' as const, id, title: gameById(id)!.title, href: gameHref(id), stage: s.n, group: 'Games' })),
