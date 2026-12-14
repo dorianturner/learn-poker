@@ -56,7 +56,7 @@ function Inner({ id }: { id: string }) {
         <div>
           <p className="meta" style={{ margin: 0 }}>
             {stage ? `Stage ${stage.n} · ${stage.name} · ` : ''}
-            {meta.type === 'sprint' ? `Sprint, ${meta.seconds}s` : 'Round, 10 decisions'}
+            {meta.type === 'sprint' ? `Sprint, ${meta.seconds}s` : `Round, ${impl?.roundSize ?? 10} ${meta.id === 'paint-the-range' ? 'ranges' : 'decisions'}`}
             {spot ? ` · Drill: ${spotLabel(spot)}` : ''}
           </p>
         </div>

@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono } from 'next/font/google';
 import '@/styles/app.css';
 import { ProgressProvider } from '@/components/ProgressProvider';
 import { Shell } from '@/components/Shell';
-import { SwRegister } from '@/components/SwRegister';
+import { SwRegisterLazy as SwRegister } from '@/components/SwRegisterLazy';
 
 const inter = Inter({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-inter', display: 'swap' });
 const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '600'], variable: '--font-mono-jb', display: 'swap' });
@@ -34,8 +34,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <ProgressProvider>
           <Shell>{children}</Shell>
+          <SwRegister />
         </ProgressProvider>
-        <SwRegister />
       </body>
     </html>
   );

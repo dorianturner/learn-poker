@@ -1,3 +1,5 @@
+import { SessionLogView } from '@/components/views/RealPlay';
+export const metadata = { title: 'Session log' };
 export default function Page() {
-  return <div className="page"><h1>Coming in milestone 9</h1></div>;
+  return <SessionLogView />;
 }

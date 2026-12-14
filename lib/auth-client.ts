@@ -34,7 +34,8 @@ async function postForm(action: string, fields: Record<string, string>) {
 
 export async function signIn(provider: 'google' | 'dev' = 'google') {
   sessionStorage.setItem('pt-merge-pending', '1');
-  await postForm(`/api/auth/signin/${provider}`, { callbackUrl: location.href });
+  // OAuth providers start at /signin; the local-only credentials provider posts straight to its callback
+  await postForm(provider === 'dev' ? '/api/auth/callback/dev' : `/api/auth/signin/${provider}`, { callbackUrl: location.href });
 }
 
 export async function signOut() {

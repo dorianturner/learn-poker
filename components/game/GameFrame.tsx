@@ -1,4 +1,5 @@
 'use client';
+import { GAME_RULES } from '@/content/game-rules';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { GameMeta } from '@/content/curriculum';
@@ -257,7 +258,7 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
       <div className="frame">
         <div className="stage center">
           <h1>{name}</h1>
-          <p style={{ maxWidth: 520 }}>{meta.rules}</p>
+          <p style={{ maxWidth: 520 }}>{GAME_RULES[meta.id]}</p>
           {extraIntro}
           <p className="meta">
             {sprint ? `${source.seconds} seconds. 1 point per right answer, +1 for every 5 in a row.` : source.scoring === 'pct' ? `${source.size} decisions, no clock. Scored by ${meta.scoredBy.toLowerCase()}.` : `${source.size} decisions, no clock. Graded by total EV lost: A under 0.3bb, B under 0.7bb, C under 1.2bb.`}

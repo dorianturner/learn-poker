@@ -91,7 +91,7 @@ export function AccountRow() {
         <span className="badge">▾</span>
       </button>
       {open ? (
-        <div className="menu" role="menu">
+        <div className="menu" role="menu" onClick={() => setOpen(false)}>
           <button type="button" role="menuitem" className="row" onClick={exportJson}>Export progress</button>
           <button type="button" role="menuitem" className="row" onClick={deleteAccount}>Delete account</button>
           <button type="button" role="menuitem" className="row" onClick={doSignOut}>Sign out</button>

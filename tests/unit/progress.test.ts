@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import { computeGates, computeSpotStates, DAY, dueSpots, stageStatuses, currentStage } from '@/lib/progress/derive';
+import type { Decision, Round } from '@/lib/progress/types';
+
+const t0 = new Date(2026, 11, 1, 12).getTime();
+let n = 0;
+const dec = (over: Partial<Decision>): Decision => ({
+  id: `d${n++}`, roundId: 'r', game: 'btn-vs-bb-flop', spot: 'btn-vs-bb-flop:high-dry', hand: '', action: '', evLost: 0, correct: null, ms: 1000, mode: 'path', at: t0, ...over,
+});
+const round = (game: string, over: Partial<Round>): Round => ({ id: `r${n++}`, game, mode: 'path', score: null, grade: null, evLost: null, n: 10, at: t0, ...over });
+
+describe('spaced repetition', () => {
+  it('pushes a clean spot out 1, 3, 7, 14, 30 days, at most one step a day', () => {
+    const ds = [0, 1, 4, 11, 25, 55].map((day) => dec({ at: t0 + day * DAY }));
+    const states = [1, 2, 3, 4, 5, 6].map((k) => computeSpotStates(ds.slice(0, k)).get('btn-vs-bb-flop:high-dry')!.intervalDays);
+    expect(states).toEqual([1, 3, 7, 14, 30, 30]);
+    // ten clean decisions on one day only advance once
+    const same = Array.from({ length: 10 }, () => dec({ at: t0 }));
+    expect(computeSpotStates(same).get('btn-vs-bb-flop:high-dry')!.intervalDays).toBe(1);
+  });
+  it('brings a mistake back tomorrow and resets the ladder', () => {
+    const ds = [dec({ at: t0 }), dec({ at: t0 + DAY }), dec({ at: t0 + 4 * DAY, evLost: 0.5 })];
+    const s = computeSpotStates(ds).get('btn-vs-bb-flop:high-dry')!;
+    expect(s.intervalDays).toBe(1);
+    const startOfDay = new Date(t0 + 4 * DAY);
+    startOfDay.setHours(0, 0, 0, 0);
+    expect(s.dueAt).toBe(startOfDay.getTime() + DAY);
+  });
+  it('treats under 0.05bb as clean', () => {
+    const s = computeSpotStates([dec({ evLost: 0.04 })]).get('btn-vs-bb-flop:high-dry')!;
+    expect(s.intervalDays).toBe(1);
+    expect(computeSpotStates([dec({ evLost: 0.05 }), dec({ evLost: 0.05, at: t0 + DAY })]).get('btn-vs-bb-flop:high-dry')!.intervalDays).toBe(1);
+  });
+  it('orders due spots worst grade first', () => {
+    const ds = [
+      dec({ spot: 'a:x', evLost: 0.01 }),
+      dec({ spot: 'b:x', evLost: 0.5 }),
+      dec({ spot: 'c:x', evLost: 0.08 }),
+    ];
+    const due = dueSpots(computeSpotStates(ds), t0 + 10 * DAY);
+    expect(due.map((s) => s.spot)).toEqual(['b:x', 'c:x', 'a:x']);
+  });
+});
+
+describe('mastery', () => {
+  it('uses the last 20 EV decisions, scaled to a 10-decision grade', () => {
+    const ds = [...Array(10).fill(0).map(() => dec({ evLost: 1 })), ...Array(20).fill(0).map(() => dec({ evLost: 0.01 }))];
+    const s = computeSpotStates(ds).get('btn-vs-bb-flop:high-dry')!;
+    expect(s.avgEvLost).toBeCloseTo(0.01);
+    expect(s.grade).toBe('A');
+    expect(s.mastered).toBe(true);
+  });
+  it('masters facts at 95% over the last 30', () => {
+    const ok = Array.from({ length: 30 }, (_, i) => dec({ spot: 'pot-odds-blitz:50', evLost: null, correct: i !== 0 }));
+    const s = computeSpotStates(ok).get('pot-odds-blitz:50')!;
+    expect(s.accuracy).toBeCloseTo(29 / 30);
+    expect(s.mastered).toBe(true);
+    const two = Array.from({ length: 30 }, (_, i) => dec({ spot: 'pot-odds-blitz:50', evLost: null, correct: i > 1 }));
+    expect(computeSpotStates(two).get('pot-odds-blitz:50')!.mastered).toBe(false);
+  });
+});
+
+describe('gates', () => {
+  const stage1 = [
+    round('hand-ranking-duel', { score: 25 }),
+    round('pot-odds-blitz', { score: 20 }),
+    round('outs-counter', { score: 12 }),
+  ];
+  it('pass when every game of the stage meets its target in Path mode', () => {
+    expect(computeGates(stage1, [])[0].passed).toBe(false);
+    const all = [...stage1, round('combo-counter', { score: 15 })];
+    expect(computeGates(all, [])[0].passed).toBe(true);
+    const st = stageStatuses(computeGates(all, []));
+    expect(st.get(1)).toBe('passed');
+    expect(st.get(2)).toBe('in-progress');
+    expect(st.get(3)).toBe('locked');
+    expect(currentStage(st)).toBe(2);
+  });
+  it('ignore Practice rounds', () => {
+    const all = [...stage1, round('combo-counter', { score: 40, mode: 'practice' })];
+    expect(computeGates(all, [])[0].passed).toBe(false);
+  });
+  it('can be overridden by the player, and the latest override wins', () => {
+    expect(computeGates([], [{ gate: 1, on: true, at: t0 }])[0].passed).toBe(true);
+    expect(computeGates([], [{ gate: 1, on: true, at: t0 }, { gate: 1, on: false, at: t0 + 1 }])[0].passed).toBe(false);
+  });
+  it('unlock real play with gate 2', () => {
+    const st = stageStatuses(computeGates([], [{ gate: 1, on: true, at: t0 }, { gate: 2, on: true, at: t0 }]));
+    expect(st.get(7)).not.toBe('locked');
+    expect(st.get(3)).toBe('in-progress');
+  });
+});

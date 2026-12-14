@@ -4,7 +4,7 @@ import type { Decision, GateOverride, ProgressData, Round, SessionLog, Settings 
 import { emptyProgress } from '@/lib/progress/types';
 import { derive, type Derived } from '@/lib/progress/derive';
 import * as store from '@/lib/store/db';
-import { syncNow, type SyncState } from '@/lib/store/sync';
+import type { SyncState } from '@/lib/store/sync';
 
 interface Ctx {
   ready: boolean;
@@ -43,7 +43,8 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
   const requestSync = useCallback((reason: string) => {
     if (syncing.current) return;
     syncing.current = true;
-    syncNow(reason, setSync)
+    import('@/lib/store/sync')
+      .then(({ syncNow }) => syncNow(reason, setSync))
       .then((changed) => (changed ? reload() : undefined))
       .finally(() => {
         syncing.current = false;

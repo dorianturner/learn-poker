@@ -10,8 +10,6 @@ export interface GameMeta {
   type: GameType;
   /** one line for cards and lists */
   line: string;
-  /** one-sentence rules shown on the intro screen */
-  rules: string;
   /** sprint length in seconds */
   seconds?: number;
   /** what the Learning path gate asks of this game, in Path mode */
@@ -47,34 +45,34 @@ export interface Stage {
 }
 
 export const GAMES: GameMeta[] = [
-  { id: 'hand-ranking-duel', title: 'Hand ranking duel', stage: 1, type: 'sprint', seconds: 60, line: 'Two holdings, one board: pick the winner.', rules: 'Pick the hand that wins on this board, or Split if they tie.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
-  { id: 'pot-odds-blitz', title: 'Pot odds blitz', stage: 1, type: 'sprint', seconds: 45, line: 'Pot and bet: name the equity you need.', rules: 'Pick the equity you need to call: call ÷ (pot + bet + call).', target: { kind: 'points', value: 20 }, scoredBy: 'Points' },
-  { id: 'outs-counter', title: 'Outs counter', stage: 1, type: 'sprint', seconds: 60, line: 'Hand and flop: count the clean outs.', rules: 'Type how many cards give you the best hand against the villain shown, then press Enter.', target: { kind: 'points', value: 12 }, scoredBy: 'Points' },
-  { id: 'combo-counter', title: 'Combo counter', stage: 1, type: 'sprint', seconds: 60, line: 'A hand class with cards removed: count the combos.', rules: 'Type how many combos of the hand class are left after the board cards, then press Enter.', target: { kind: 'points', value: 15 }, scoredBy: 'Points' },
+  { id: 'hand-ranking-duel', title: 'Hand ranking duel', stage: 1, type: 'sprint', seconds: 60, line: 'Two holdings, one board: pick the winner.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
+  { id: 'pot-odds-blitz', title: 'Pot odds blitz', stage: 1, type: 'sprint', seconds: 45, line: 'Pot and bet: name the equity you need.', target: { kind: 'points', value: 20 }, scoredBy: 'Points' },
+  { id: 'outs-counter', title: 'Outs counter', stage: 1, type: 'sprint', seconds: 60, line: 'Hand and flop: count the clean outs.', target: { kind: 'points', value: 12 }, scoredBy: 'Points' },
+  { id: 'combo-counter', title: 'Combo counter', stage: 1, type: 'sprint', seconds: 60, line: 'A hand class with cards removed: count the combos.', target: { kind: 'points', value: 15 }, scoredBy: 'Points' },
 
-  { id: 'open-or-fold', title: 'Open or fold', stage: 2, type: 'sprint', seconds: 60, line: 'Folded to you: raise or fold.', rules: 'It folds to you. Raise (R) if the hand is in your opening range, or fold (F).', target: { kind: 'points', value: 30 }, scoredBy: 'Points' },
-  { id: 'paint-the-range', title: 'Paint the range', stage: 2, type: 'round', line: 'Paint an opening or defending range on the grid.', rules: 'Click or drag across the 13×13 grid to paint every hand that takes the action, then press Enter to check.', target: { kind: 'pct', value: 85 }, scoredBy: '% of combos right' },
-  { id: 'defend-or-fold', title: 'Defend or fold', stage: 2, type: 'sprint', seconds: 60, line: 'In the big blind against an open: fold, call or 3-bet.', rules: 'You are in the big blind facing an open. Fold (1), call (2) or 3-bet (3).', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
-  { id: '3bet-ladder', title: '3-bet ladder', stage: 2, type: 'round', line: 'Climb a preflop sequence: fold, call, 3-bet or 4-bet.', rules: 'Ten preflop decisions with sizes. Choose fold, call or raise at each step; graded by EV lost.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
+  { id: 'open-or-fold', title: 'Open or fold', stage: 2, type: 'sprint', seconds: 60, line: 'Folded to you: raise or fold.', target: { kind: 'points', value: 30 }, scoredBy: 'Points' },
+  { id: 'paint-the-range', title: 'Paint the range', stage: 2, type: 'round', line: 'Paint an opening or defending range on the grid.', target: { kind: 'pct', value: 85 }, scoredBy: '% of combos right' },
+  { id: 'defend-or-fold', title: 'Defend or fold', stage: 2, type: 'sprint', seconds: 60, line: 'In the big blind against an open: fold, call or 3-bet.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
+  { id: '3bet-ladder', title: '3-bet ladder', stage: 2, type: 'round', line: 'Climb a preflop sequence: fold, call, 3-bet or 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
 
-  { id: 'board-sort', title: 'Board sort', stage: 3, type: 'sprint', seconds: 60, line: 'Who has the range advantage, and who has the nuts?', rules: 'For each flop, say who has the range advantage and who has the nut advantage.', target: { kind: 'points', value: 14 }, scoredBy: 'Points', needsSolutions: true },
-  { id: 'range-bet-guess', title: 'Range bet guess', stage: 3, type: 'round', line: 'Guess how often the raiser’s range bets this flop.', rules: 'Set the slider to how often the raiser bets this flop with the whole range.', target: { kind: 'pct', value: 88 }, scoredBy: 'Error in percentage points', needsSolutions: true },
-  { id: 'btn-vs-bb-flop', title: 'BTN vs BB flop', stage: 3, type: 'round', line: 'BB checks to you on the button: check, bet 33% or 75%.', rules: 'You opened the button and the big blind called and checked. Check, bet 33% or bet 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'co-vs-bb-flop', title: 'CO vs BB flop', stage: 3, type: 'round', line: 'The same spot from the cutoff, against a tighter defence.', rules: 'You opened the cutoff and the big blind called and checked. Check, bet 33% or bet 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'bb-vs-cbet', title: 'BB vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', rules: 'You defended the big blind, checked, and the button bet. Fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'board-sort', title: 'Board sort', stage: 3, type: 'sprint', seconds: 60, line: 'Who has the range advantage, and who has the nuts?', target: { kind: 'points', value: 14 }, scoredBy: 'Points', needsSolutions: true },
+  { id: 'range-bet-guess', title: 'Range bet guess', stage: 3, type: 'round', line: 'Guess how often the raiser’s range bets this flop.', target: { kind: 'pct', value: 88 }, scoredBy: 'Error in percentage points', needsSolutions: true },
+  { id: 'btn-vs-bb-flop', title: 'BTN vs BB flop', stage: 3, type: 'round', line: 'BB checks to you on the button: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'co-vs-bb-flop', title: 'CO vs BB flop', stage: 3, type: 'round', line: 'The same spot from the cutoff, against a tighter defence.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'bb-vs-cbet', title: 'BB vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
-  { id: 'turn-card-sort', title: 'Turn card sort', stage: 4, type: 'sprint', seconds: 60, line: 'Good or bad barrel card for the flop bettor?', rules: 'You bet the flop and got called. Is this turn card good (G) or bad (B) to keep betting?', target: { kind: 'points', value: 18 }, scoredBy: 'Points', needsSolutions: true },
-  { id: 'barrel-or-give-up', title: 'Barrel or give up', stage: 4, type: 'round', line: 'Turn after a called c-bet: check, bet 50% or 125%.', rules: 'Your flop c-bet was called. Check, bet 50% or bet 125% on the turn.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'river-bluff-or-check', title: 'River bluff or check', stage: 4, type: 'round', line: 'You missed: check, bet 75% or bet 150%.', rules: 'Your draw missed or your hand is weak. Check, bet 75% or bet 150% on the river.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'bluff-catcher', title: 'Bluff-catcher', stage: 4, type: 'round', line: 'Facing a river bet: call or fold.', rules: 'The button bets the river. Call or fold.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'turn-card-sort', title: 'Turn card sort', stage: 4, type: 'sprint', seconds: 60, line: 'Good or bad barrel card for the flop bettor?', target: { kind: 'points', value: 18 }, scoredBy: 'Points', needsSolutions: true },
+  { id: 'barrel-or-give-up', title: 'Barrel or give up', stage: 4, type: 'round', line: 'Turn after a called c-bet: check, bet 50% or 125%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'river-bluff-or-check', title: 'River bluff or check', stage: 4, type: 'round', line: 'You missed: check, bet 75% or bet 150%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'bluff-catcher', title: 'Bluff-catcher', stage: 4, type: 'round', line: 'Facing a river bet: call or fold.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
-  { id: 'spr-sprint', title: 'SPR sprint', stage: 5, type: 'sprint', seconds: 60, line: 'Pot and stacks: name the SPR band and whether top pair stacks off.', rules: 'Pick the stack-to-pot ratio band, then say whether top pair is happy to get it all in.', target: { kind: 'points', value: 16 }, scoredBy: 'Points' },
-  { id: '3bet-pot-flop', title: '3-bet pot flop', stage: 5, type: 'round', line: 'You 3-bet the button and got called: check, bet 25% or 50%.', rules: 'You 3-bet the cutoff from the button and they called and checked. Check, bet 25% or bet 50%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'spr-sprint', title: 'SPR sprint', stage: 5, type: 'sprint', seconds: 60, line: 'Pot and stacks: name the SPR band and whether top pair stacks off.', target: { kind: 'points', value: 16 }, scoredBy: 'Points' },
+  { id: '3bet-pot-flop', title: '3-bet pot flop', stage: 5, type: 'round', line: 'You 3-bet the button and got called: check, bet 25% or 50%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
-  { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', rules: 'The villain card names a tendency. Play the river against that player, not against a solver.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true },
-  { id: 'profile-the-player', title: 'Profile the player', stage: 6, type: 'sprint', seconds: 60, line: 'A HUD line: pick the best adjustment.', rules: 'Read the HUD stats and pick the adjustment that makes the most money against this player.', target: { kind: 'points', value: 12 }, scoredBy: 'Points' },
+  { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true },
+  { id: 'profile-the-player', title: 'Profile the player', stage: 6, type: 'sprint', seconds: 60, line: 'A HUD line: pick the best adjustment.', target: { kind: 'points', value: 12 }, scoredBy: 'Points' },
 
-  { id: 'today', title: 'Today', stage: 0, type: 'round', line: 'Ten decisions picked by spaced repetition, worst spots first.', rules: 'Ten decisions from the spots that are due, worst first. Each one is scored like its own game.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost and points' },
+  { id: 'today', title: 'Today', stage: 0, type: 'round', line: 'Ten decisions picked by spaced repetition, worst spots first.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost and points' },
 ];
 
 export const NOTES: NoteMeta[] = [

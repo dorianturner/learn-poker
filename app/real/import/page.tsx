@@ -1,3 +1,5 @@
+import { ImportView } from '@/components/views/RealPlay';
+export const metadata = { title: 'Hand history import' };
 export default function Page() {
-  return <div className="page"><h1>Coming in milestone 9</h1></div>;
+  return <ImportView />;
 }

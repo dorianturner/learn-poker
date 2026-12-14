@@ -7,7 +7,10 @@ import { gameBadge } from '@/lib/progress/derive';
 import { crumbsFor } from '@/lib/nav';
 import { Icon, type IconName } from './Icon';
 import { useProgress } from './ProgressProvider';
-import { AccountRow } from './Account';
+import dynamic from 'next/dynamic';
+
+// Account menu and sign-in code load after first paint (keeps the app shell small).
+const AccountRow = dynamic(() => import('./Account').then((m) => m.AccountRow), { ssr: false, loading: () => <div style={{ height: 76 }} /> });
 
 const SearchCtx = createContext<{ query: string; setQuery: (q: string) => void }>({ query: '', setQuery: () => {} });
 

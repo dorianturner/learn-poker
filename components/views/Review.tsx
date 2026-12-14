@@ -74,7 +74,7 @@ export function MistakesView() {
       <h1>Mistake bank</h1>
       <p className="lede">Every decision that lost 0.3bb or more, and every missed fact, is saved here with its table and answer. Replay the ten costliest as a round.</p>
       {playing && replay.length ? (
-        <GameFrame meta={{ ...gameById('today')!, id: 'mistake-bank', title: 'Mistake bank', rules: 'Replay your ten costliest saved mistakes.' }} source={source} mode="practice" counts={false} title="Mistake bank replay" />
+        <GameFrame meta={{ ...gameById('today')!, id: 'mistake-bank', title: 'Mistake bank' }} source={source} mode="practice" counts={false} title="Mistake bank replay" />
       ) : (
         <div className="btn-row" style={{ marginBottom: 24 }}>
           <button type="button" className="btn primary" disabled={!replay.length} onClick={() => setPlaying(true)}>Replay as a round</button>

@@ -1,0 +1,60 @@
+PokerStars Hand #250000000001:  Hold'em No Limit ($0.10/$0.25 USD) - 2026/12/10 20:15:03 CET [2026/12/10 14:15:03 ET]
+Table 'Alpha II' 6-max Seat #4 is the button
+Seat 1: villainA ($25.00 in chips)
+Seat 2: villainB ($31.20 in chips)
+Seat 3: villainC ($24.10 in chips)
+Seat 4: Hero ($25.00 in chips)
+Seat 5: villainD ($19.75 in chips)
+Seat 6: villainE ($27.40 in chips)
+villainD: posts small blind $0.10
+villainE: posts big blind $0.25
+*** HOLE CARDS ***
+Dealt to Hero [Ks Qs]
+villainA: folds
+villainB: folds
+villainC: folds
+Hero: raises $0.38 to $0.63
+villainD: folds
+villainE: calls $0.38
+*** FLOP *** [Kd 8s 3h]
+villainE: checks
+Hero: bets $0.45
+villainE: calls $0.45
+*** TURN *** [Kd 8s 3h] [2c]
+villainE: checks
+Hero: bets $1.10
+villainE: folds
+Uncalled bet ($1.10) returned to Hero
+Hero collected $2.18 from pot
+Hero: doesn't show hand
+*** SUMMARY ***
+Total pot $2.26 | Rake $0.08
+Board [Kd 8s 3h 2c]
+Seat 1: villainA folded before Flop (didn't bet)
+Seat 4: Hero (button) collected ($2.18)
+Seat 6: villainE (big blind) folded on the Turn
+
+PokerStars Hand #250000000002:  Hold'em No Limit ($0.10/$0.25 USD) - 2026/12/10 20:16:40 CET [2026/12/10 14:16:40 ET]
+Table 'Alpha II' 6-max Seat #2 is the button
+Seat 1: villainA ($25.00 in chips)
+Seat 2: villainB ($31.20 in chips)
+Seat 3: villainC ($24.10 in chips)
+Seat 4: Hero ($26.10 in chips)
+Seat 5: villainD ($19.65 in chips)
+Seat 6: villainE ($26.32 in chips)
+villainC: posts small blind $0.10
+Hero: posts big blind $0.25
+*** HOLE CARDS ***
+Dealt to Hero [7c 2d]
+villainD: folds
+villainE: folds
+villainA: folds
+villainB: raises $0.38 to $0.63
+villainC: folds
+Hero: folds
+Uncalled bet ($0.38) returned to villainB
+villainB collected $0.60 from pot
+*** SUMMARY ***
+Total pot $0.60 | Rake $0
+Seat 2: villainB (button) collected ($0.60)
+Seat 4: Hero (big blind) folded before Flop

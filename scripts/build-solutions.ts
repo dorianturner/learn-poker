@@ -28,6 +28,7 @@ interface RawDoc {
 }
 
 const r3 = (x: number) => Math.round(x * 1000) / 1000;
+const r5 = (x: number) => Math.round(x * 1e5) / 1e5;
 
 function wavg(vals: number[], w: number[]) {
   let a = 0, b = 0;
@@ -108,8 +109,8 @@ function main() {
         const body = {
           v: 1, scenario: doc.scenario, flop: doc.flop, line: n.line, player: n.player, board, pot: n.pot_bb, bets: n.bets_bb,
           actions: actions.map(({ t, label, pct, to }) => ({ t, label, pct, to })),
-          hero: { hands: n.hero.map((h) => h[0]), w: hW.map((x) => r3(x / hSum)), eq: hEq, s: n.hero.map((h) => h[3]), ev: n.hero.map((h) => h[4]) },
-          villain: { hands: n.villain.map((v) => v[0]), w: vW.map((x) => r3(x / vSum)), eq: vEq },
+          hero: { hands: n.hero.map((h) => h[0]), w: hW.map((x) => r5(x / hSum)), eq: hEq, s: n.hero.map((h) => h[3]), ev: n.hero.map((h) => h[4]) },
+          villain: { hands: n.villain.map((v) => v[0]), w: vW.map((x) => r5(x / vSum)), eq: vEq },
           agg,
           exploitability: doc.exploitability_pct_pot,
         };

@@ -39,8 +39,10 @@ export function ActionBar({ actions, enabled = true, fixed = true }: { actions: 
   const map: Record<string, () => void> = {};
   for (const a of actions) {
     if (a.disabled) continue;
-    map[a.key.toUpperCase()] = a.onPress;
-    for (const k of a.alt ?? []) map[k.toUpperCase()] = a.onPress;
+    // single characters match case-insensitively; named keys (Enter, Space, Escape) as written
+    const norm = (k: string) => (k.length === 1 ? k.toUpperCase() : k);
+    map[norm(a.key)] = a.onPress;
+    for (const k of a.alt ?? []) map[norm(k)] = a.onPress;
   }
   useKeys(map, enabled);
   return (
