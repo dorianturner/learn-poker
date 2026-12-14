@@ -23,6 +23,23 @@ export const TENDENCIES: [string, string][] = [
   ['over-folds-river', 'Folds to river bets far too often'],
 ];
 
+// Seat games: which kinds of decision each seat faces (checked against lib/poker/situations in tests).
+const GROUP_TEXT: Record<string, string> = { open: 'first in', 'vs-open': 'facing an open', 'vs-3bet': 'facing a 3-bet', 'vs-4bet': 'facing a 4-bet' };
+export const SEAT_GAME_GROUPS: Record<string, [string, string[]]> = {
+  'seat-utg': ['UTG', ['open', 'vs-3bet']],
+  'seat-hj': ['HJ', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
+  'seat-co': ['CO', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
+  'seat-btn': ['BTN', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
+  'seat-sb': ['SB', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
+  'seat-bb': ['BB', ['vs-open', 'vs-4bet']],
+  'hu-btn': ['HU button', ['open', 'vs-3bet', 'vs-4bet']],
+  'hu-bb': ['HU big blind', ['vs-open', 'vs-3bet', 'vs-4bet']],
+};
+const seatSpots = (game: string) => {
+  const [seat, groups] = SEAT_GAME_GROUPS[game];
+  return groups.map((g) => ({ id: `${game}:${g}`, game, label: `${seat} ${GROUP_TEXT[g]}` }));
+};
+
 export const SPOTS: SpotDef[] = [
   ...list('hand-ranking-duel', HRD_CATS),
   ...POT_SIZES.map((s) => ({ id: `pot-odds-blitz:${s}`, game: 'pot-odds-blitz', label: `${s}% pot bet` })),
@@ -30,6 +47,7 @@ export const SPOTS: SpotDef[] = [
   ...RFI_SEATS.map((s) => ({ id: `open-or-fold:${s}`, game: 'open-or-fold', label: `${s} open` })),
   ...['UTG', 'HJ', 'CO', 'BTN', 'SB'].map((s) => ({ id: `defend-or-fold:${s}`, game: 'defend-or-fold', label: `BB vs ${s} open` })),
   ...list('3bet-ladder', LADDER_KINDS),
+  ...Object.keys(SEAT_GAME_GROUPS).flatMap(seatSpots),
   ...fc('btn-vs-bb-flop', 'C-bet or check'),
   ...fc('bb-vs-cbet', 'Defend vs c-bet'),
   ...tc('barrel-or-give-up', 'Barrel'),

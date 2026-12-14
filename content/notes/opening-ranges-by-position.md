@@ -1,6 +1,6 @@
 ---
 stage: 2
-games: [open-or-fold]
+games: [open-or-fold, seat-btn]
 prerequisites: [positions-and-action-order]
 ---
 ## The rule
@@ -23,7 +23,7 @@ Raising rather than calling (limping) wins the blinds outright when everyone fol
 
 Suited and connected hands climb the list faster than their raw strength suggests, because they make flushes and straights that win big pots. Offsuit hands with a weak kicker, like K4o or Q7o, are the first to go: they make second-best pairs.
 
-The charts in this course are close approximations of published equilibrium charts at 100bb with a 2.5bb open, not solved by this platform.
+The table is a rough guide from published 100bb charts. The exact ranges this course trains are solved by the platform and sit close to them: every seat's full chart, with a reason for each hand, is on the [Preflop charts](/charts) page.
 
 ## Worked example
 

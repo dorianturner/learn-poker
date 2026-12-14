@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { GAMES, STAGES, gameById, gameHref, noteById, noteHref, stageHref, targetText } from '@/content/curriculum';
+import { GAMES, STAGES, gameById, gateGames, gameHref, noteById, noteHref, stageHref, targetText } from '@/content/curriculum';
 import { spotsOfStage } from '@/content/spots';
 import { gameBadge, meetsTarget, nextStep, type StageStatus } from '@/lib/progress/derive';
 import { Icon } from '../Icon';
@@ -62,7 +62,7 @@ export function StageBody({ n }: { n: number }) {
           </div>
           <p className="meta" style={{ margin: '4px 0 8px' }}>Hit every target to pass this stage.</p>
           <ul className="list">
-            {s.games.map((id) => {
+            {gateGames(s).map((id) => {
               const g = gameById(id)!;
               const met = gate.met.includes(id);
               const best = data.rounds.filter((r) => r.game === id && r.mode === 'path').some((r) => meetsTarget(g, r));

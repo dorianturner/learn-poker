@@ -1,6 +1,6 @@
 ---
 stage: 2
-games: [open-or-fold, defend-or-fold]
+games: [seat-sb, seat-bb]
 prerequisites: [big-blind-defence]
 ---
 ## The rule
@@ -21,4 +21,4 @@ You are in the big blind with **9♦ 6♠** facing a 3bb small-blind raise. Agai
 
 ## Play it
 
-Defend or fold includes small-blind opens; Open or fold includes the small blind. Notice how far each range stretches when only two players are left.
+SB preflop and BB preflop drill every blind decision, blind against blind included. Notice how far each range stretches when only two players are left.
