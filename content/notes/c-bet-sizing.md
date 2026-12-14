@@ -1,6 +1,6 @@
 ---
 stage: 3
-games: [btn-vs-bb-flop, co-vs-bb-flop]
+games: [btn-vs-bb-flop]
 prerequisites: [board-textures]
 ---
 ## The rule

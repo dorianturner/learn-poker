@@ -1,6 +1,6 @@
 ---
 stage: 5
-games: [spr-sprint]
+games: [3bet-pot-flop]
 prerequisites: [pot-odds-and-equity]
 ---
 ## The rule

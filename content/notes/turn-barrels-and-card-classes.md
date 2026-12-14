@@ -1,6 +1,6 @@
 ---
 stage: 4
-games: [turn-card-sort, barrel-or-give-up]
+games: [barrel-or-give-up]
 prerequisites: [c-bet-sizing, mdf-and-defending]
 ---
 ## The rule

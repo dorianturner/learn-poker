@@ -1,6 +1,6 @@
 ---
 stage: 1
-games: [combo-counter]
+games: []
 prerequisites: [rules-and-hand-rankings]
 ---
 ## The rule

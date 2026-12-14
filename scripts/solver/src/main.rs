@@ -16,6 +16,12 @@ use std::{fs, path::Path, time::Instant};
 struct Sizes {
     flop_ip: String,
     flop_oop_raise: String,
+    /// OOP flop lead sizes (only when the preflop raiser is out of position, e.g. SB vs BB)
+    #[serde(default)]
+    flop_oop: String,
+    /// IP raise sizes against an OOP flop lead
+    #[serde(default)]
+    flop_ip_raise: String,
     turn_ip: String,
     turn_oop: String,
     turn_oop_raise: String,
@@ -32,6 +38,9 @@ struct Exports {
     turns: usize,
     /// number of river cards to export per exported turn after turn bet(first size)-call
     rivers: usize,
+    /// export the OOP player's first flop decision ("r"), for an out-of-position raiser
+    #[serde(default)]
+    oop_root: bool,
 }
 
 #[derive(Deserialize, Clone)]
@@ -233,8 +242,8 @@ fn run_job(job: &Job, out_root: &Path, force: bool) -> Result<(), String> {
         turn: NOT_DEALT,
         river: NOT_DEALT,
     };
-    let oop_flop = BetSizeOptions::try_from(("", job.sizes.flop_oop_raise.as_str()))?;
-    let ip_flop = BetSizeOptions::try_from((job.sizes.flop_ip.as_str(), ""))?;
+    let oop_flop = BetSizeOptions::try_from((job.sizes.flop_oop.as_str(), job.sizes.flop_oop_raise.as_str()))?;
+    let ip_flop = BetSizeOptions::try_from((job.sizes.flop_ip.as_str(), job.sizes.flop_ip_raise.as_str()))?;
     let ip_turn = BetSizeOptions::try_from((job.sizes.turn_ip.as_str(), ""))?;
     let ip_river = BetSizeOptions::try_from((job.sizes.river_ip.as_str(), ""))?;
     let oop_turn = BetSizeOptions::try_from((job.sizes.turn_oop.as_str(), job.sizes.turn_oop_raise.as_str()))?;
@@ -270,7 +279,13 @@ fn run_job(job: &Job, out_root: &Path, force: bool) -> Result<(), String> {
     let mut nodes: Vec<Value> = Vec::new();
     let mut extra = serde_json::Map::new();
 
-    // Flop: OOP checks (no donk option), IP decides.
+    // Out-of-position raiser: export the OOP flop decision itself.
+    if job.exports.oop_root {
+        game.back_to_root();
+        nodes.push(export_node(&mut game, cpb, "r"));
+    }
+
+    // Flop: OOP checks, IP decides.
     game.back_to_root();
     let check0 = idx_of(&game, Action::Check);
     game.play(check0);
@@ -357,6 +372,7 @@ fn run_job(job: &Job, out_root: &Path, force: bool) -> Result<(), String> {
         "stack_bb": job.stack as f32 / cpb,
         "sizes": {
             "flop_ip": job.sizes.flop_ip, "flop_oop_raise": job.sizes.flop_oop_raise,
+            "flop_oop": job.sizes.flop_oop, "flop_ip_raise": job.sizes.flop_ip_raise,
             "turn_ip": job.sizes.turn_ip, "turn_oop": job.sizes.turn_oop, "turn_oop_raise": job.sizes.turn_oop_raise,
             "river_ip": job.sizes.river_ip, "river_oop": job.sizes.river_oop, "river_oop_raise": job.sizes.river_oop_raise
         },

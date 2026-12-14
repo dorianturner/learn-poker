@@ -1,6 +1,6 @@
 ---
 stage: 2
-games: [defend-or-fold, open-or-fold]
+games: [open-or-fold, defend-or-fold]
 prerequisites: [big-blind-defence]
 ---
 ## The rule

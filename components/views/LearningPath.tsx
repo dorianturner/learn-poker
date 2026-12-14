@@ -1,9 +1,8 @@
 'use client';
 import Link from 'next/link';
 import { GAMES, STAGES, gameById, gameHref, noteById, noteHref, stageHref, targetText } from '@/content/curriculum';
-import { spotLabel, spotsOfStage } from '@/content/spots';
-import { gameBadge, meetsTarget, type StageStatus } from '@/lib/progress/derive';
-import { weekStats } from '@/lib/progress/stats';
+import { spotsOfStage } from '@/content/spots';
+import { gameBadge, meetsTarget, nextStep, type StageStatus } from '@/lib/progress/derive';
 import { Icon } from '../Icon';
 import { useProgress } from '../ProgressProvider';
 
@@ -61,9 +60,7 @@ export function StageBody({ n }: { n: number }) {
             <b>Gate {gate.gate}{gate.passed ? (gate.overridden ? ': passed by override' : ': passed') : ''}</b>
             <span className="mono">{gate.met.length}/{gate.total}</span>
           </div>
-          <p className="meta" style={{ margin: '4px 0 8px' }}>
-            Reach the target in every game of this stage, playing in Learning path mode. Practice rounds never count.
-          </p>
+          <p className="meta" style={{ margin: '4px 0 8px' }}>Hit every target to unlock the next stage.</p>
           <ul className="list">
             {s.games.map((id) => {
               const g = gameById(id)!;
@@ -89,52 +86,6 @@ function masteredOf(n: number, d: ReturnType<typeof useProgress>['d']) {
   return { m, total: spots.length };
 }
 
-export function TodayCard() {
-  const { d, ready } = useProgress();
-  const due = d.due.slice(0, 5);
-  return (
-    <section className="box" aria-label="Today">
-      <div className="box-h">
-        <span>Today</span>
-        <span className="mono">{ready ? `${d.due.length} due` : ''}</span>
-      </div>
-      <div className="box-b">
-        {due.length ? (
-          <ul className="list" style={{ marginBottom: 12 }}>
-            {due.map((s) => (
-              <li key={s.spot} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '6px 0', fontSize: 13 }}>
-                <span>{spotLabel(s.spot)}</span>
-                <span className="mono">{s.grade}</span>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="meta">Nothing due yet. Play any game and its spots join the review queue.</p>
-        )}
-        <Link href="/today" className="btn primary" style={{ width: '100%' }}>
-          Start <kbd className="key">↵</kbd>
-        </Link>
-      </div>
-    </section>
-  );
-}
-
-function WeekCard() {
-  const { data, ready } = useProgress();
-  const w = weekStats(data);
-  return (
-    <section className="box" aria-label="This week">
-      <div className="box-h">This week</div>
-      <div className="stat-grid">
-        <div className="stat"><b>{ready ? w.decisions : '–'}</b><span>Decisions</span></div>
-        <div className="stat"><b>{w.evPerDecision !== null ? w.evPerDecision.toFixed(2) : '–'}</b><span>bb lost per decision</span></div>
-        <div className="stat"><b>{ready ? w.streak : '–'}</b><span>Day streak</span></div>
-        <div className="stat"><b>{ready ? w.notesRead : '–'}</b><span>Notes read</span></div>
-      </div>
-    </section>
-  );
-}
-
 export function StageRows({ expandCurrent = true }: { expandCurrent?: boolean }) {
   const { d, ready } = useProgress();
   return (
@@ -143,14 +94,14 @@ export function StageRows({ expandCurrent = true }: { expandCurrent?: boolean })
         {STAGES.map((s) => {
           const st = ready ? d.statuses.get(s.n)! : s.n === 1 ? 'in-progress' : 'locked';
           const { m, total } = masteredOf(s.n, d);
-          const isCurrent = st === 'in-progress' || (s.n === 7 && false);
+          const isCurrent = st === 'in-progress';
           return (
             <li key={s.n}>
               <Link href={stageHref(s.n)} className={`stage-row${st === 'locked' ? ' locked' : ''}`} style={isCurrent ? { background: 'var(--bg-muted)' } : undefined}>
                 <span className="n">{s.n}</span>
                 <span>
                   <b style={{ display: 'block' }}>{s.name}</b>
-                  <span className="meta">{s.focus}</span>
+                  <span className="meta desk-only">{s.focus}</span>
                 </span>
                 <span className="bar-col" title={`${m} of ${total} spots mastered`}>
                   {total ? (
@@ -176,31 +127,18 @@ export function StageRows({ expandCurrent = true }: { expandCurrent?: boolean })
 export function LearningPath() {
   const { d, ready } = useProgress();
   const cur = STAGES.find((s) => s.n === d.current)!;
+  const next = nextStep(d);
   return (
     <div className="page">
       <h1>{ready ? `Stage ${cur.n}: ${cur.name}` : 'Learning path'}</h1>
-      <p className="lede">
-        Seven stages in order. Read a short note, play its game, and the platform keeps sending you back to the spots where you lose the most. Each stage unlocks when you meet a measured gate.
-      </p>
-      <div className="btn-row" style={{ marginBottom: 32 }}>
-        <Link href="/today" className="btn primary">Start today&apos;s 10</Link>
-        <Link href="/practice" className="btn">Free practice</Link>
+      <div className="next-step">
+        <Link href={ready ? next.href : '/'} className="btn primary big">
+          <span className="meta-inv">{next.kind === 'note' ? 'Read next' : next.kind === 'game' ? 'Play next' : 'Stage done · play hands'}</span>
+          <span>{ready ? next.title : ' '}</span>
+        </Link>
+        <Link href="/play" className="btn big">What&apos;s the play?</Link>
       </div>
-      <div className="lp-grid">
-        <div>
-          <StageRows />
-        </div>
-        <aside className="rail" aria-label="Today and this week">
-          <TodayCard />
-          <WeekCard />
-          <p style={{ marginTop: 16 }}>
-            <Link href="/practice" className="row" style={{ paddingLeft: 0 }}>
-              <span className="label">Just want to play? Practice any game</span>
-              <Icon name="arrow-up-right" />
-            </Link>
-          </p>
-        </aside>
-      </div>
+      <StageRows />
     </div>
   );
 }
@@ -216,7 +154,7 @@ export function StageFolder({ n }: { n: number }) {
           <b>Locked.</b> {s.unlockedBy?.text} The notes stay readable, and every game can be played from Practice.
         </div>
       ) : null}
-      <p className="meta">Stage {s.n} of 7 · {STATUS_LABEL[st]}</p>
+      <p className="meta">{s.n <= 6 ? `Stage ${s.n} of 6 · ` : ''}{STATUS_LABEL[st]}</p>
       <h1>{s.name}</h1>
       <p className="lede">{s.focus}</p>
       <div className="box"><StageBody n={n} /></div>

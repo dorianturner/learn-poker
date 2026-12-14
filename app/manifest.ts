@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: 'Poker Training',
     short_name: 'Poker',
     description: 'Notes and scored games from beginner to winning NL25 6-max.',
-    start_url: '/today',
+    start_url: '/',
     scope: '/',
     display: 'standalone',
     orientation: 'portrait',

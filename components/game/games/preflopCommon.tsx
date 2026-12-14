@@ -4,7 +4,7 @@ import type { Card } from '@/lib/poker/cards';
 import { PCards } from '../Cards';
 import type { FreqRow } from '../types';
 
-export const ACTION_LABEL: Record<string, string> = { fold: 'Fold', call: 'Call', raise: 'Raise', '3bet': '3-bet', '4bet': '4-bet', '5bet': 'All-in' };
+export const ACTION_LABEL: Record<string, string> = { fold: 'Fold', call: 'Call', raise: 'Raise', '3bet': '3-bet', '4bet': '4-bet', '5bet': 'All-in', limp: 'Limp', check: 'Check', allin: 'All-in' };
 
 /** Sprint rule for mixed charts: an action is right if its frequency is within 15 points of the top action. */
 export function isAcceptable(chart: Chart, hc: string, action: string) {

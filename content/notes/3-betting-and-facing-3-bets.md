@@ -1,6 +1,6 @@
 ---
 stage: 2
-games: [3bet-ladder, paint-the-range]
+games: [3bet-ladder]
 prerequisites: [opening-ranges-by-position]
 ---
 ## The rule

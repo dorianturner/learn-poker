@@ -14,14 +14,16 @@ export interface TableProps {
   villStack: number;
   speech?: string;
   villainNote?: string;
+  /** two-handed table: no folded seats */
+  headsUp?: boolean;
 }
 
 /**
  * Six-seat table. Hero sits bottom centre (inverted), the villain top centre with
  * two face-down cards and a speech label; folded seats are dashed. Pot and board in the centre.
  */
-export function Table({ hero, villain, heroCards, board, pot, heroStack, villStack, speech }: TableProps) {
-  const others = SEATS.filter((s) => s !== hero && s !== villain);
+export function Table({ hero, villain, heroCards, board, pot, heroStack, villStack, speech, headsUp }: TableProps) {
+  const others = headsUp ? [] : SEATS.filter((s) => s !== hero && s !== villain);
   return (
     <div className="ptable" role="img" aria-label={`Table: you ${hero} with ${heroCards.join(' ')}, villain ${villain}, board ${board.join(' ') || 'none'}, pot ${pot}bb`}>
       <div className="seat" style={{ left: '50%', top: '13%' }}>

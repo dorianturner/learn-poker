@@ -2,13 +2,15 @@
 import { GAME_RULES } from '@/content/game-rules';
 import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import type { GameMeta } from '@/content/curriculum';
+import { targetText, type GameMeta } from '@/content/curriculum';
+import { meetsTarget, nextStep } from '@/lib/progress/derive';
 import { gradeRound, MISTAKE_EV, pointsFor, type Grade } from '@/lib/scoring';
 import type { Decision, Mode, Round } from '@/lib/progress/types';
 import { uuid } from '@/lib/store/db';
 import { rng } from '@/lib/poker/cards';
 import { useProgress } from '../ProgressProvider';
 import { useKeys } from './ActionBar';
+import { SuitText } from './Cards';
 import type { GameImpl, Verdict } from './types';
 
 export interface Item {
@@ -43,6 +45,9 @@ export interface RoundSummary {
   points: number;
 }
 
+/** A play is good if it was right, or lost almost nothing against the solver. */
+const isGood = (p: Played) => p.verdict.ok ?? (p.verdict.evLost !== null && p.verdict.evLost < 0.1);
+
 function summarise(played: Played[], scoring: Source['scoring'], points: number): RoundSummary {
   const ev = played.map((p) => p.verdict.evLost).filter((x): x is number => x !== null);
   const pcts = played.map((p) => p.verdict.pct).filter((x): x is number => x !== undefined);
@@ -58,7 +63,7 @@ function FeedbackPanel({ verdict, onNext, last, item, answer }: { verdict: Verdi
   return (
     <div className="feedback sheet" role="region" aria-label="Feedback" aria-live="polite">
       <div className="h-row" style={{ margin: 0 }}>
-        <b>{verdict.summary}</b>
+        <b><SuitText text={verdict.summary} /></b>
         {verdict.evLost !== null ? <span className="mono">{verdict.evLost < 0.005 ? '0.00bb' : `−${verdict.evLost.toFixed(2)}bb`}</span> : null}
       </div>
       {Custom ? <Custom q={item.q} answer={answer} verdict={verdict} /> : null}
@@ -74,7 +79,7 @@ function FeedbackPanel({ verdict, onNext, last, item, answer }: { verdict: Verdi
           ))}
         </div>
       ) : null}
-      {verdict.why ? <p className="why" style={{ margin: 0 }}>{verdict.why}</p> : null}
+      {verdict.why ? <p className="why" style={{ margin: 0 }}><SuitText text={verdict.why} /></p> : null}
       {verdict.footnote ? <p className="meta" style={{ margin: 0 }}>{verdict.footnote}</p> : null}
       <button type="button" className="btn primary next-btn" onClick={onNext} autoFocus>
         {last ? 'See result' : 'Next'} <kbd className="key">Space</kbd>
@@ -97,7 +102,6 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
   const [paused, setPaused] = useState(false);
   const [countIn, setCountIn] = useState<number | null>(null);
   const [summary, setSummary] = useState<RoundSummary | null>(null);
-  const [prevBest, setPrevBest] = useState<{ score: number | null; grade: string | null }>({ score: null, grade: null });
   const [empty, setEmpty] = useState(false);
   const rand = useRef(rng());
   const frameRef = useRef<HTMLDivElement>(null);
@@ -138,8 +142,6 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
   }, [meta.id, mode, recordRound, source.scoring]);
 
   const start = useCallback(async () => {
-    const b = d.bests.get(meta.id);
-    setPrevBest({ score: b?.bestScore ?? null, grade: b?.bestGrade ?? null });
     roundId.current = uuid();
     playedRef.current = [];
     pointsRef.current = 0;
@@ -163,7 +165,7 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
     requestAnimationFrame(() => {
       if (window.matchMedia('(max-width: 759px)').matches) frameRef.current?.scrollIntoView({ block: 'start' });
     });
-  }, [d.bests, load, meta.id, source.seconds]);
+  }, [load, source.seconds]);
 
   const submit = useCallback((a: unknown) => {
     if (!item || verdict || phase !== 'play' || paused || countIn !== null) return;
@@ -260,14 +262,11 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
           <h1>{name}</h1>
           <p style={{ maxWidth: 520 }}>{GAME_RULES[meta.id]}</p>
           {extraIntro}
-          <p className="meta">
-            {sprint ? `${source.seconds} seconds. 1 point per right answer, +1 for every 5 in a row.` : source.scoring === 'pct' ? `${source.size} decisions, no clock. Scored by ${meta.scoredBy.toLowerCase()}.` : `${source.size} decisions, no clock. Graded by total EV lost: A under 0.3bb, B under 0.7bb, C under 1.2bb.`}
-          </p>
+          <p className="goal">{counts ? `Goal: ${targetText(meta)}${sprint ? ` in ${source.seconds}s` : ''}` : sprint ? `${source.seconds} seconds` : `${source.size} hands`}</p>
           {item === null && empty ? <p className="notice">Nothing to play here yet. {meta.needsSolutions ? 'This game needs solved spots for this filter.' : ''}</p> : null}
-          <button type="button" className="btn primary" onClick={start} style={{ minWidth: 200 }}>
+          <button type="button" className="btn primary big" onClick={start}>
             Start <kbd className="key">Enter</kbd>
           </button>
-          <p className="meta">{counts ? 'This round counts towards the gate.' : 'Practice round: feeds Progress and review, never the gate.'}</p>
         </div>
       </div>
     );
@@ -278,82 +277,77 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
     const mistakes = played
       .filter((p) => (p.verdict.ok === false) || (p.verdict.evLost ?? 0) >= 0.05 || (p.verdict.pct !== undefined && p.verdict.pct < 90))
       .sort((a, b) => (b.verdict.evLost ?? 0) - (a.verdict.evLost ?? 0));
-    const newBest =
-      played.length > 0 &&
-      (summary.score !== null && source.scoring !== 'grade' ? prevBest.score === null || summary.score > prevBest.score : summary.grade !== null && (prevBest.grade === null || summary.grade < prevBest.grade));
+    const good = played.filter(isGood).length;
+    const met = counts && played.length > 0 && meetsTarget(meta, { score: summary.score, grade: summary.grade } as Round);
+    const next = met ? nextStep(d, meta.id) : null;
+    const big = source.scoring === 'grade' ? summary.grade : source.scoring === 'pct' ? `${summary.score}%` : source.scoring === 'mixed' ? `${good}/${played.length}` : summary.score;
+    const unit = source.scoring === 'points' ? 'points' : source.scoring === 'mixed' ? 'good plays' : source.scoring === 'pct' ? 'accuracy' : 'grade';
     return (
       <div className="frame">
         <div className="stage">
-          <p className="meta">{name} · {mode === 'path' ? 'Learning path' : 'Practice'} round</p>
           <div className="result-head">
-            <span className="result-score">
-              {source.scoring === 'grade' ? summary.grade : source.scoring === 'pct' ? `${summary.score}%` : summary.score}
-            </span>
-            <span>
-              {source.scoring === 'points' ? 'points' : source.scoring === 'pct' ? meta.scoredBy.toLowerCase() : source.scoring === 'mixed' ? `points${summary.grade ? ` · grade ${summary.grade}` : ''}` : 'grade'}
-              {summary.evLost !== null ? <span className="meta"> · {summary.evLost.toFixed(2)}bb lost over {played.filter((p) => p.verdict.evLost !== null).length} decisions</span> : null}
-              {sprint ? <span className="meta"> · {played.filter((p) => p.verdict.ok).length}/{played.length} right</span> : null}
-            </span>
-            {newBest ? <span className="tag inv">New best</span> : null}
+            <span className="result-score">{big ?? '–'}</span>
+            <span>{unit}</span>
           </div>
           {played.length === 0 ? <p className="meta">No decisions were made, so nothing was saved.</p> : null}
+          {counts && played.length ? (
+            <p className="goal">{met ? 'Target met ✓' : `Target: ${targetText(meta)}. Try again.`}</p>
+          ) : null}
+          <div className="result-actions">
+            {next && next.id !== meta.id ? (
+              <>
+                <Link href={next.href} className="btn primary big">Next: {next.title}</Link>
+                <button type="button" className="btn big" onClick={start}>Play again</button>
+              </>
+            ) : (
+              <button type="button" className="btn primary big" onClick={start}>
+                Play again <kbd className="key">Enter</kbd>
+              </button>
+            )}
+          </div>
           {mistakes.length ? (
-            <div className="mistakes">
-              <h2 style={{ marginBottom: 8 }}>Mistakes</h2>
+            <details className="mistakes">
+              <summary>Your {Math.min(5, mistakes.length)} biggest mistake{mistakes.length === 1 ? '' : 's'}</summary>
               <table className="t">
                 <tbody>
-                  {mistakes.slice(0, 12).map((p, i) => (
+                  {mistakes.slice(0, 5).map((p, i) => (
                     <tr key={i}>
-                      <td>{p.verdict.hand}</td>
-                      <td>{p.verdict.summary}</td>
+                      <td><SuitText text={p.verdict.hand} /></td>
+                      <td><SuitText text={p.verdict.summary} /></td>
                       <td className="num mono">{p.verdict.evLost !== null ? `−${p.verdict.evLost.toFixed(2)}bb` : p.verdict.pct !== undefined ? `${Math.round(p.verdict.pct)}%` : ''}</td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-            </div>
+            </details>
           ) : played.length ? (
-            <p>No mistakes worth listing. Clean round.</p>
+            <p>No mistakes. Clean round.</p>
           ) : null}
-          <div className="btn-row">
-            <button type="button" className="btn primary" onClick={start}>
-              Play again <kbd className="key">Enter</kbd>
-            </button>
-            <Link href="/review/mistakes" className="btn">Review mistakes</Link>
-            <Link href="/progress" className="btn">Progress</Link>
-          </div>
         </div>
       </div>
     );
   }
 
   // ---------- play ----------
-  const evSoFar = played.reduce((a, p) => a + (p.verdict.evLost ?? 0), 0);
-  const View = item?.impl.View;
+    const View = item?.impl.View;
   const hudCells = sprint
     ? [
-        { label: 'Points', value: String(points) },
-        { label: 'Streak', value: String(streak) },
         { label: 'Time', value: `${Math.ceil(remaining / 1000)}s` },
-        { label: 'Best', value: prevBest.score !== null ? String(prevBest.score) : '–', cls: 'best' },
+        { label: 'Points', value: String(points) },
       ]
-    : source.scoring === 'pct'
-      ? [
-          { label: 'Decision', value: `${Math.min(played.length + 1, source.size)}/${source.size}` },
-          { label: 'Average', value: played.length ? `${Math.round(played.reduce((a, p) => a + (p.verdict.pct ?? 0), 0) / played.length)}%` : '–' },
-          { label: 'Best', value: prevBest.score !== null ? `${prevBest.score}%` : '–', cls: 'best' },
-        ]
-      : [
-          { label: 'Decision', value: `${Math.min(played.length + (verdict ? 0 : 1), source.size)}/${source.size}` },
-          { label: 'EV lost', value: `${evSoFar.toFixed(2)}bb` },
-          { label: source.scoring === 'mixed' ? 'Points' : 'Grade so far', value: source.scoring === 'mixed' ? String(points) : played.length ? gradeRound(played.map((p) => p.verdict.evLost ?? 0)) : '–' },
-          { label: 'Best', value: prevBest.grade ?? '–', cls: 'best' },
-        ];
+    : [
+        { label: 'Hand', value: `${Math.min(played.length + (verdict ? 0 : 1), source.size)}/${source.size}` },
+        source.scoring === 'pct'
+          ? { label: 'Average', value: played.length ? `${Math.round(played.reduce((a, p) => a + (p.verdict.pct ?? 0), 0) / played.length)}%` : '–' }
+          : source.scoring === 'mixed'
+            ? { label: 'Good plays', value: String(played.filter(isGood).length) }
+            : { label: 'Grade so far', value: played.length ? gradeRound(played.map((p) => p.verdict.evLost ?? 0)) : '–' },
+      ];
   return (
     <div className="frame" ref={frameRef} style={{ scrollMarginTop: 'calc(56px + env(safe-area-inset-top))' }}>
       <div className="hud" role="status">
         {hudCells.map((c) => (
-          <div key={c.label} className={'cls' in c ? c.cls : undefined}>
+          <div key={c.label}>
             <b>{c.value}</b>
             <span>{c.label}</span>
           </div>
@@ -368,7 +362,7 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
         {countIn !== null || paused ? <div className="count-in" aria-live="assertive">{countIn ?? 'Paused'}</div> : null}
         {sprint ? (
           <div className="flash mono" aria-live="polite" style={{ textAlign: 'center' }}>
-            {flash ? `${flash.ok ? '✓' : '✗'} ${flash.text}` : ' '}
+            {flash ? <SuitText text={`${flash.ok ? '✓' : '✗'} ${flash.text}`} /> : ' '}
           </div>
         ) : null}
         {item && View ? <View key={played.length} q={item.q} submit={submit} locked={!!verdict} verdict={verdict} answer={answer} /> : null}

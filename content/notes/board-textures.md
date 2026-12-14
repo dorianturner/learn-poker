@@ -1,6 +1,6 @@
 ---
 stage: 3
-games: [board-sort, btn-vs-bb-flop]
+games: [btn-vs-bb-flop]
 prerequisites: [range-and-nut-advantage]
 ---
 ## The rule
