@@ -10,6 +10,7 @@
     "dev": "next dev",
     "build": "next build && node scripts/build-sw.mjs",
     "start": "next start",
+    "local": "npm run build && next start",
     "lint": "tsc --noEmit",
     "test": "vitest run",
     "e2e": "playwright test",

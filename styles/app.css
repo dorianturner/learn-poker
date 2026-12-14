@@ -13,13 +13,6 @@
   --sidebar: 280px;
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111111; --bg-muted: #222222; --fg: #f2f2f2; --fg-muted: #a3a3a3;
-    --rule: #f2f2f2; --rule-soft: #3a3a3a; --focus: #f2f2f2;
-    color-scheme: dark;
-  }
-}
 
 *, *::before, *::after { box-sizing: border-box; border-radius: 0 !important; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }

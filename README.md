@@ -1,6 +1,6 @@
 # Poker Training
 
-A free web app that takes a beginner to winning NL25 6-max cash: short notes, scored games, a learning path with measured gates, spaced repetition of your worst spots, and solver-backed postflop feedback. Installable on iPhone, works offline, syncs progress through Google sign-in.
+A free web app that takes a beginner to winning NL25 6-max cash: short notes, scored games, a learning path with measured gates, spaced repetition of your worst spots, and solver-backed postflop feedback. Black on white, installable on iPhone, works offline, syncs progress through Google sign-in.
 
 Study and review only: it never reads a live table, and imports run after a session ends.
 
@@ -18,7 +18,13 @@ npm run dev                    # http://localhost:3000
 
 Without `DATABASE_URL` the server uses **PGlite**, an in-process Postgres stored in `.pglite/`, and applies the migrations itself. Set `AUTH_DEV_LOGIN=1` and `NEXT_PUBLIC_DEV_LOGIN=1` in `.env.local` to get a **Dev sign-in** button that signs in as `dev@localhost` without Google. It only exists when `NODE_ENV` is not `production`.
 
-The service worker is only registered in production builds: `npm run build && npm start`.
+`npm run dev` compiles each page the first time you open it, so the first visit to every page is slow (seconds, longer while the solver is using the CPU). For using the app rather than editing it, run the production build, where every page is prerendered and switching is instant:
+
+```sh
+npm run local        # build once (about a minute), then serve on http://localhost:3000
+```
+
+The service worker (offline, install) is only registered in this production mode.
 
 ## Tests
 
