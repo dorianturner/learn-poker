@@ -1,7 +1,7 @@
 // Every spot the platform tracks, per game. A spot is one situation, e.g.
 // "BTN vs BB flop, K–J high dry". Mastery and spaced repetition work per spot.
 import { FLOP_CLASSES, FLOP_CLASS_LABEL, TURN_CLASSES, TURN_CLASS_LABEL } from '@/lib/poker/texture';
-import { GAMES } from './curriculum';
+import { GAMES, gameById } from './curriculum';
 
 export interface SpotDef { id: string; game: string; label: string }
 
@@ -23,7 +23,7 @@ export const TENDENCIES: [string, string][] = [
   ['over-folds-river', 'Folds to river bets far too often'],
 ];
 
-export const SPOTS: SpotDef[] = [
+const ALL_SPOTS: SpotDef[] = [
   ...list('hand-ranking-duel', HRD_CATS),
   ...POT_SIZES.map((s) => ({ id: `pot-odds-blitz:${s}`, game: 'pot-odds-blitz', label: `${s}% pot bet` })),
   ...list('outs-counter', OUTS_KINDS),
@@ -41,6 +41,9 @@ export const SPOTS: SpotDef[] = [
   ...fc('hu-cbet', 'Heads-up c-bet'),
   ...fc('hu-defend', 'Heads-up defend vs c-bet'),
 ];
+
+/** Spots of playable games only: a game hidden until its solver data ships has no spots yet. */
+export const SPOTS: SpotDef[] = ALL_SPOTS.filter((s) => gameById(s.game));
 
 export const spotLabel = (id: string) => SPOTS.find((s) => s.id === id)?.label ?? id;
 export const spotGame = (id: string) => id.split(':')[0];

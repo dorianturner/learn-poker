@@ -142,6 +142,10 @@ function main() {
   const mj = JSON.stringify(manifest);
   fs.writeFileSync(path.join(OUT, 'manifest.json.gz'), zlib.gzipSync(mj, { level: 9 }));
   if (fs.existsSync(path.join(OUT, 'manifest.json'))) fs.unlinkSync(path.join(OUT, 'manifest.json'));
+  // the list of solved scenarios the app reads at build time (content/solved.ts): games hide until their data ships
+  const solved = Object.keys(scenarios).sort();
+  fs.writeFileSync(path.join(process.cwd(), 'content', 'solved-scenarios.json'), JSON.stringify(solved, null, 2) + '\n');
+  console.log(`solved scenarios: ${solved.join(', ')}`);
   console.log(`manifest ${(mj.length / 1024).toFixed(0)} KB raw, ${(zlib.gzipSync(mj).length / 1024).toFixed(0)} KB gzipped`);
   console.log(`${spots.length} spot files, ${flops.length} flops, ${(bytes / 1024).toFixed(0)} KB gzipped`);
   void cardStr;

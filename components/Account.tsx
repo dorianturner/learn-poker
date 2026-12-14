@@ -35,7 +35,7 @@ function GoogleButton() {
 }
 
 function useAccountActions() {
-  const { data, requestSync } = useProgress();
+  const { data, requestSync, wipeDevice } = useProgress();
   const exportJson = () => {
     const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), ...data }, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -51,14 +51,17 @@ function useAccountActions() {
       alert('Could not delete the account. Check your connection and try again.');
       return;
     }
-    await store.wipeLocal();
+    await wipeDevice();
     await signOut();
   };
   const doSignOut = async () => {
-    requestSync('signout');
+    // push what is waiting first, and let that sync finish before anything is cleared
+    await requestSync('signout');
+    // that may have joined a sync that started before the latest writes: one more pass picks them up
+    if ((await store.outboxCount().catch(() => 0)) > 0) await requestSync('signout');
     // progress is on the server; clear this device so the next person starts clean
-    if ((await store.outboxCount()) > 0 && !confirm('Some progress has not synced yet and will be lost from this device. Sign out anyway?')) return;
-    await store.wipeLocal();
+    if ((await store.outboxCount().catch(() => 0)) > 0 && !confirm('Some progress has not synced yet and will be lost from this device. Sign out anyway?')) return;
+    await wipeDevice();
     await signOut();
   };
   return { exportJson, deleteAccount, doSignOut };

@@ -62,3 +62,13 @@ export function metaLine(m: ScenarioMeta | undefined, n: SolvedNode): string {
   if (!m) return '';
   return `Solved: ${m.title}, ${m.stack_bb}bb effective, ${m.pot_bb}bb pot on the flop. Sizes: flop ${m.sizes.flop_ip}${m.sizes.flop_oop_raise ? `, raise ${m.sizes.flop_oop_raise}` : ''}; turn ${m.sizes.turn_ip}; river ${m.sizes.river_ip}. Preflop ranges: approximate equilibrium charts. No rake. Exploitability ${n.exploitability}% of the pot.`;
 }
+
+/** What game engines need from solver data. The default reads the shipped files; tests pass a fake. */
+export interface SolutionsPort {
+  manifest(): Promise<Manifest | null>;
+  node(file: string): Promise<SolvedNode>;
+}
+export const solutions: SolutionsPort = { manifest: loadManifest, node: loadNode };
+
+/** The manifest row for a stable spot key (scenario/flop/line). Files are content-hashed and change on a rebuild; keys do not. */
+export const rowByKey = (m: Manifest, key: string) => m.spots.find((r) => r[0] === key);

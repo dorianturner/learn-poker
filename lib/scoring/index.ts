@@ -44,7 +44,12 @@ export function evLoss(evs: number[], chosen: number): number {
   return Math.max(0, best - evs[chosen]);
 }
 
-/** A decision is clean for spaced repetition under 0.05bb lost. */
+/**
+ * The one line between a good play and a miss: under 0.05bb lost is good. The
+ * feedback heading, the HUD's good-play count, the result screen's mistakes and
+ * spaced repetition all use it.
+ */
 export const CLEAN_EV = 0.05;
+export const isCleanEv = (evLost: number) => evLost < CLEAN_EV;
 /** Decisions losing this much or more go to the Mistake bank. */
 export const MISTAKE_EV = 0.3;

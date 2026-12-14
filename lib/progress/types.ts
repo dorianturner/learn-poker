@@ -15,6 +15,8 @@ export interface Decision {
   at: number; // epoch ms
   /** enough to replay the decision from the Mistake bank */
   detail?: unknown;
+  /** set on a Mistake bank replay: the id of the saved mistake it replays */
+  replayOf?: string;
 }
 
 export interface Round {

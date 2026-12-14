@@ -63,3 +63,10 @@ export function deal(n: number, exclude: Card[] = [], rand: () => number = Math.
 
 export const pick = <T>(arr: readonly T[], rand: () => number = Math.random): T =>
   arr[Math.floor(rand() * arr.length)];
+
+/** Text form like "A♠ K♦" for lists and feedback lines. */
+export function cardText(c: Card | string) {
+  const card = typeof c === 'string' ? parseCard(c) : c;
+  return `${RANKS[rankOf(card)]}${SUIT_SYMBOLS[suitOf(card)]}`;
+}
+export const cardsText = (cs: (Card | string)[]) => cs.map(cardText).join(' ');

@@ -16,9 +16,10 @@ function Inner({ id }: { id: string }) {
   // every round of a stage game counts towards its stage, wherever it was opened from
   const mode: Mode = 'path';
   const [impl, setImpl] = useState<GameImpl | null>(null);
+  const [failed, setFailed] = useState(false);
   useEffect(() => {
     let live = true;
-    loadGame(id).then((g) => live && setImpl(g));
+    loadGame(id).then((g) => live && setImpl(g), () => live && setFailed(true));
     return () => {
       live = false;
     };
@@ -53,7 +54,7 @@ function Inner({ id }: { id: string }) {
           counts={counts}
         />
       ) : (
-        <div className="frame"><div className="stage center"><p className="meta">Loading game…</p></div></div>
+        <div className="frame"><div className="stage center"><p className="meta">{failed ? 'This game could not be loaded. Check your connection and reload.' : 'Loading game…'}</p></div></div>
       )}
     </div>
   );

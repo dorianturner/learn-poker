@@ -31,8 +31,10 @@ export const accounts = pgTable(
 const cascadeUser = () => text('user_id').notNull().references(() => users.id, { onDelete: 'cascade' });
 const serverAt = () => timestamp('server_at', { mode: 'date', precision: 3 }).defaultNow().notNull();
 
+// Ids are client-made (UUIDs, or deterministic ids for imported hands), so they are
+// unique per user: the key is (user_id, id).
 export const decisions = pgTable('decisions', {
-  id: text('id').primaryKey(), // client UUID
+  id: text('id').notNull(), // client UUID, or hh-<hand>-<n> for imports
   userId: cascadeUser(),
   roundId: text('round_id').notNull(),
   game: text('game').notNull(),
@@ -45,11 +47,13 @@ export const decisions = pgTable('decisions', {
   mode: text('mode').notNull(), // path | practice
   createdAt: timestamp('created_at', { mode: 'date', precision: 3 }).notNull(),
   detail: jsonb('detail'),
+  /** a Mistake bank replay: the id of the decision it replays */
+  replayOf: text('replay_of'),
   serverAt: serverAt(),
-}, (t) => [index('decisions_user_server').on(t.userId, t.serverAt), index('decisions_user_spot').on(t.userId, t.spotId)]);
+}, (t) => [primaryKey({ columns: [t.userId, t.id] }), index('decisions_user_server').on(t.userId, t.serverAt), index('decisions_user_spot').on(t.userId, t.spotId)]);
 
 export const rounds = pgTable('rounds', {
-  id: text('id').primaryKey(),
+  id: text('id').notNull(),
   userId: cascadeUser(),
   game: text('game').notNull(),
   mode: text('mode').notNull(),
@@ -59,7 +63,7 @@ export const rounds = pgTable('rounds', {
   n: integer('n').notNull(),
   createdAt: timestamp('created_at', { mode: 'date', precision: 3 }).notNull(),
   serverAt: serverAt(),
-}, (t) => [index('rounds_user_server').on(t.userId, t.serverAt)]);
+}, (t) => [primaryKey({ columns: [t.userId, t.id] }), index('rounds_user_server').on(t.userId, t.serverAt)]);
 
 export const spotState = pgTable(
   'spot_state',
@@ -97,7 +101,7 @@ export const gates = pgTable(
 );
 
 export const sessionLogs = pgTable('session_logs', {
-  id: text('id').primaryKey(),
+  id: text('id').notNull(),
   userId: cascadeUser(),
   date: text('date').notNull(),
   hands: integer('hands').notNull(),
@@ -106,7 +110,7 @@ export const sessionLogs = pgTable('session_logs', {
   note: text('note'),
   createdAt: timestamp('created_at', { mode: 'date', precision: 3 }).notNull(),
   serverAt: serverAt(),
-});
+}, (t) => [primaryKey({ columns: [t.userId, t.id] })]);
 
 export const settings = pgTable('settings', {
   userId: text('user_id').primaryKey().references(() => users.id, { onDelete: 'cascade' }),

@@ -1,4 +1,5 @@
 'use client';
+import { isCleanEv } from '@/lib/scoring';
 import { pick, type Card } from '@/lib/poker/cards';
 import { chartById, strategyFor, type Chart } from '@/lib/poker/preflop';
 import { sampleClass, dealClass } from '@/lib/poker/sample';
@@ -74,7 +75,7 @@ const game: GameImpl<Q> = {
     const rows = q.actions.map((x) => ({ label: ACTION_LABEL[x] ?? x, freq: s[x] ?? 0, evLoss: Math.max(0, bestEv - ev[x]), chosen: x === action }));
     return {
       spot: q.spot, hand: `${q.hero} ${q.hc} (${cardsText(q.cards)})`, action: ACTION_LABEL[action] ?? action, ok: null, evLost,
-      summary: evLost < 0.05 ? `Good: ${ACTION_LABEL[action]}` : `Best: ${ACTION_LABEL[best]}`,
+      summary: isCleanEv(evLost) ? `Good: ${ACTION_LABEL[action]}` : `Best: ${ACTION_LABEL[best]}`,
       rows,
       why: `${chart.title}: ${q.hc} plays ${stratText(chart, q.hc)}. ${q.kind === 'vs-open' ? 'Continue with hands that do well against the opener’s range; 3-bet the top and suited blockers.' : q.kind === 'vs-3bet' ? 'Against a 3-bet, fold most of the opening range; call the hands that play well and 4-bet the very top plus a few blockers.' : 'Facing a 4-bet only the very top continues; most 3-bet bluffs fold.'}`,
       footnote: `EV from the preflop solve: ${chart.title}, ${q.hc}. ${PREFLOP_NOTE}`,

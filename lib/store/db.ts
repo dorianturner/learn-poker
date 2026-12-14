@@ -2,8 +2,9 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
 import type { Decision, GateOverride, NoteRead, ProgressData, Round, SessionLog, Settings } from '@/lib/progress/types';
 import { emptyProgress } from '@/lib/progress/types';
+import { ID_OF, recordsOf, type AnyRecord, type ListKind, type RecordKind } from '@/lib/progress/records';
 
-export type OutboxKind = 'decision' | 'round' | 'noteRead' | 'gateOverride' | 'session' | 'settings';
+export type OutboxKind = RecordKind;
 export interface OutboxItem {
   key: string; // kind:id
   kind: OutboxKind;
@@ -54,15 +55,11 @@ export async function loadAll(): Promise<ProgressData> {
   return p;
 }
 
-type Writable =
-  | { kind: 'decision'; item: Decision }
-  | { kind: 'round'; item: Round }
-  | { kind: 'noteRead'; item: NoteRead }
-  | { kind: 'gateOverride'; item: GateOverride & { id: string } }
-  | { kind: 'session'; item: SessionLog };
+type Writable = Extract<AnyRecord, { kind: ListKind }>;
 
-const storeOf = { decision: 'decisions', round: 'rounds', noteRead: 'noteReads', gateOverride: 'gateOverrides', session: 'sessions' } as const;
-const idOf = (w: Writable) => (w.kind === 'noteRead' ? w.item.noteId : w.item.id);
+/** The IndexedDB store of each list kind (settings live in kv). */
+const storeOf = { decision: 'decisions', round: 'rounds', noteRead: 'noteReads', gateOverride: 'gateOverrides', session: 'sessions' } as const satisfies { [K in ListKind]: keyof PokerDB };
+const idOf = (w: Writable) => (ID_OF[w.kind] as (x: unknown) => string)(w.item);
 
 /** Write records locally and queue them for sync, in one transaction. */
 export async function put(items: Writable[], queue = true) {
@@ -111,13 +108,8 @@ export async function setKv(k: string, v: unknown) {
 
 /** Merge server state into the device without re-queueing it. */
 export async function mergeFromServer(p: Partial<ProgressData>) {
-  await put([
-    ...(p.decisions ?? []).map((item) => ({ kind: 'decision' as const, item })),
-    ...(p.rounds ?? []).map((item) => ({ kind: 'round' as const, item })),
-    ...(p.noteReads ?? []).map((item) => ({ kind: 'noteRead' as const, item })),
-    ...(p.gateOverrides ?? []).map((item) => ({ kind: 'gateOverride' as const, item: item as GateOverride & { id: string } })),
-    ...(p.sessions ?? []).map((item) => ({ kind: 'session' as const, item })),
-  ], false);
+  const recs = recordsOf(p);
+  await put(recs.filter((r): r is Writable => r.kind !== 'settings'), false);
   if (p.settings) await putSettings(p.settings, false);
 }
 

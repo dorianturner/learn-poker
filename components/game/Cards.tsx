@@ -36,12 +36,7 @@ export function PCards({ cards, size, label, pad }: { cards: (Card | string)[]; 
   );
 }
 
-/** Text form like "A♠ K♦" for lists. */
-export function cardText(c: Card | string) {
-  const card = typeof c === 'string' ? parseCard(c) : c;
-  return `${RANKS[rankOf(card)]}${SUIT_SYMBOLS[suitOf(card)]}`;
-}
-export const cardsText = (cs: (Card | string)[]) => cs.map(cardText).join(' ');
+export { cardText, cardsText } from '@/lib/poker/cards';
 
 /** Text with ♥ and ♦ coloured red (and shown as text glyphs, not emoji). */
 export function SuitText({ text }: { text: string }) {

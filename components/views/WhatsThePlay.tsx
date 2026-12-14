@@ -1,19 +1,20 @@
 'use client';
 import Link from 'next/link';
 import { useMemo } from 'react';
-import { gameById, stageHref } from '@/content/curriculum';
+import { gameById, stageHref, type GameId } from '@/content/curriculum';
 import { useProgress } from '../ProgressProvider';
 import { GameFrame, type Source } from '../game/GameFrame';
 import { loadGame } from '../game/registry';
 
-/** Decision games a real hand can come from, in street order. Quizzes are left out. */
-export const PLAY_POOL = [
+/** Decision games a real hand can come from, in street order. Quizzes are left out, and so are games not playable yet. */
+const PLAY_GAMES: GameId[] = [
   'open-or-fold', 'defend-or-fold', '3bet-ladder',
   'btn-vs-bb-flop', 'bb-vs-cbet',
   'barrel-or-give-up', 'river-bluff-or-check', 'bluff-catcher',
   '3bet-pot-flop', 'exploit-mode',
   'hu-preflop', 'hu-cbet', 'hu-defend',
 ];
+export const PLAY_POOL: string[] = PLAY_GAMES.filter((g) => gameById(g));
 
 /** Ten real hands drawn from every stage; later stages a little more often. */
 export function WhatsThePlayView() {

@@ -3,6 +3,7 @@
 import * as store from './db';
 import { getSession } from '@/lib/auth-client';
 import type { ProgressData } from '@/lib/progress/types';
+import { recordsOf } from '@/lib/progress/records';
 
 export interface SyncState {
   status: 'idle' | 'syncing' | 'offline' | 'error' | 'guest';
@@ -59,13 +60,14 @@ export async function syncNow(_reason: string, set: (s: SyncState) => void): Pro
       const res = (await r.json()) as { accepted: string[]; changes: Partial<ProgressData>; serverTime: number };
       await store.clearOutbox(res.accepted);
       const c = res.changes;
-      if ((c.decisions?.length ?? 0) + (c.rounds?.length ?? 0) + (c.noteReads?.length ?? 0) + (c.gateOverrides?.length ?? 0) + (c.sessions?.length ?? 0) > 0 || c.settings) {
+      if (recordsOf(c).length > 0) {
         await store.mergeFromServer(c);
         changed = true;
       }
       lastSync = res.serverTime;
       await store.setKv('lastSync', lastSync);
-      if (items.length < BATCH) break;
+      // a full batch the server would not take (kinds it does not know yet) stays queued: stop rather than spin
+      if (items.length < BATCH || res.accepted.length === 0) break;
     }
     set({ status: 'idle', pending: await store.outboxCount(), lastSync, signedIn: true });
   } catch {

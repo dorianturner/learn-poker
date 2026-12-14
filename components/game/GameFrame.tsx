@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { targetText, type GameMeta } from '@/content/curriculum';
 import { meetsTarget, nextStep } from '@/lib/progress/derive';
-import { gradeRound, MISTAKE_EV, pointsFor, type Grade } from '@/lib/scoring';
+import { CLEAN_EV, gradeRound, isCleanEv, MISTAKE_EV, pointsFor, type Grade } from '@/lib/scoring';
 import type { Decision, Mode, Round } from '@/lib/progress/types';
 import { uuid } from '@/lib/store/db';
 import { rng } from '@/lib/poker/cards';
@@ -17,6 +17,8 @@ export interface Item {
   game: string;
   impl: GameImpl<any>; // eslint-disable-line @typescript-eslint/no-explicit-any
   q: unknown;
+  /** a Mistake bank replay: the id of the saved mistake this question replays */
+  replayOf?: string;
 }
 
 export interface Source {
@@ -45,8 +47,8 @@ export interface RoundSummary {
   points: number;
 }
 
-/** A play is good if it was right, or lost almost nothing against the solver. */
-const isGood = (p: Played) => p.verdict.ok ?? (p.verdict.evLost !== null && p.verdict.evLost < 0.1);
+/** A play is good if it was right, or lost under CLEAN_EV against the solver (the same line the feedback uses). */
+const isGood = (p: Played) => p.verdict.ok ?? (p.verdict.evLost !== null && isCleanEv(p.verdict.evLost));
 
 function summarise(played: Played[], scoring: Source['scoring'], points: number): RoundSummary {
   const ev = played.map((p) => p.verdict.evLost).filter((x): x is number => x !== null);
@@ -136,7 +138,12 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
       id: uuid(), roundId: roundId.current, game: p.item.game, spot: p.verdict.spot, hand: p.verdict.hand, action: p.verdict.action,
       evLost: p.verdict.evLost === null ? null : Math.round(p.verdict.evLost * 1000) / 1000,
       correct: p.verdict.ok, ms: Math.round(p.ms), mode, at: at - (ps.length - i),
-      detail: (p.verdict.evLost ?? 0) >= MISTAKE_EV || p.verdict.ok === false ? { q: p.item.impl.serialize ? p.item.impl.serialize(p.item.q) : p.item.q, answer: p.answer } : undefined,
+      // a replay never saves a new mistake: it is linked to the one it replays, which a clean replay resolves
+      ...(p.item.replayOf
+        ? { replayOf: p.item.replayOf }
+        : (p.verdict.evLost ?? 0) >= MISTAKE_EV || p.verdict.ok === false
+          ? { detail: { q: p.item.impl.serialize ? p.item.impl.serialize(p.item.q) : p.item.q, answer: p.answer } }
+          : {}),
     }));
     await recordRound(round, decisions);
   }, [meta.id, mode, recordRound, source.scoring]);
@@ -275,7 +282,7 @@ export function GameFrame({ meta, source, mode, counts, title, extraIntro }: { m
   // ---------- result ----------
   if (phase === 'result' && summary) {
     const mistakes = played
-      .filter((p) => (p.verdict.ok === false) || (p.verdict.evLost ?? 0) >= 0.05 || (p.verdict.pct !== undefined && p.verdict.pct < 90))
+      .filter((p) => (p.verdict.ok === false) || (p.verdict.evLost ?? 0) >= CLEAN_EV || (p.verdict.pct !== undefined && p.verdict.pct < 90))
       .sort((a, b) => (b.verdict.evLost ?? 0) - (a.verdict.evLost ?? 0));
     const good = played.filter(isGood).length;
     const met = counts && played.length > 0 && meetsTarget(meta, { score: summary.score, grade: summary.grade } as Round);

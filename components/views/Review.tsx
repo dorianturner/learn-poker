@@ -6,7 +6,8 @@ import { spotGame, spotLabel } from '@/content/spots';
 import { MISTAKE_EV } from '@/lib/scoring';
 import { useProgress } from '../ProgressProvider';
 import { GameFrame, type Source } from '../game/GameFrame';
-import { LOADERS, loadGame } from '../game/registry';
+import { hasLoader, loadGame } from '../game/registry';
+import { openMistakes } from '@/lib/progress/derive';
 import { SuitText } from '../game/Cards';
 
 export function LeaksView() {
@@ -54,7 +55,7 @@ export function MistakesView() {
   const { data, ready } = useProgress();
   const [playing, setPlaying] = useState(false);
   const saved = useMemo(
-    () => data.decisions.filter((x) => x.detail && x.game in LOADERS && ((x.evLost ?? 0) >= MISTAKE_EV || x.correct === false)).sort((a, b) => b.at - a.at),
+    () => openMistakes(data.decisions, (x) => hasLoader(x.game) && !!gameById(x.game) && ((x.evLost ?? 0) >= MISTAKE_EV || x.correct === false)),
     [data.decisions],
   );
   const replay = useMemo(() => [...saved].sort((a, b) => (b.evLost ?? 0.3) - (a.evLost ?? 0.3)).slice(0, 10), [saved]);
@@ -66,7 +67,7 @@ export function MistakesView() {
         const impl = await loadGame(dcs.game);
         const det = dcs.detail as { q: unknown };
         const q = impl.restore ? await impl.restore(det.q) : det.q;
-        if (q) return { game: dcs.game, impl, q };
+        if (q) return { game: dcs.game, impl, q, replayOf: dcs.id };
       }
       return null;
     },
@@ -75,7 +76,7 @@ export function MistakesView() {
   return (
     <div className="page">
       <h1>Mistake bank</h1>
-      <p className="lede">Every decision that lost 0.3bb or more, and every missed fact, is saved here with its table and answer. Replay the ten costliest as a round.</p>
+      <p className="lede">Every decision that lost 0.3bb or more, and every missed fact, is saved here with its table and answer. Replay the ten costliest as a round: a clean replay clears the mistake.</p>
       {playing && replay.length ? (
         <GameFrame meta={MISTAKE_META} source={source} mode="practice" counts={false} title="Mistake bank replay" />
       ) : (

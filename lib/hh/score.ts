@@ -7,6 +7,9 @@ import { evaluate } from '@/lib/poker/eval';
 import { flopClass } from '@/lib/poker/texture';
 import { loadManifest, loadNode, type Manifest, type SolvedNode } from '@/lib/solutions';
 import { MISTAKE_EV } from '@/lib/scoring';
+import { firstSolved, type Scenario } from '@/content/solved';
+import { gameById } from '@/content/curriculum';
+import type { SavedPostflop } from '@/lib/games/postflop';
 import type { HHHand } from './parse';
 
 export interface ScoredDecision {
@@ -105,15 +108,20 @@ function nearestAction(n: SolvedNode, kind: string, pctOfPot: number | null): nu
   return sized.reduce((b, x) => (Math.abs((x.a.pct ?? 200) - pctOfPot) < Math.abs((b.a.pct ?? 200) - pctOfPot) ? x : b)).i;
 }
 
-const POSTFLOP_MAP: { scenario: string; ip: string[]; oop: string; game: (heroIp: boolean) => string | null }[] = [
-  { scenario: 'btn-bb-srp', ip: ['BTN'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : 'bb-vs-cbet') },
+/**
+ * Postflop matching for imports. Each seat pair lists its preferred scenario first and
+ * stand-ins after it: until HJ and UTG vs BB are solved, the cutoff solve is the closest.
+ * Only solved scenarios are used (content/solved.ts).
+ */
+const POSTFLOP_MAP: { prefs: Scenario[]; ip: string[]; oop: string; game: (heroIp: boolean) => string | null }[] = [
+  { prefs: ['btn-bb-srp'], ip: ['BTN'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : 'bb-vs-cbet') },
   // C-bet or check (btn-vs-bb-flop) covers every opener against the big blind
-  { scenario: 'co-bb-srp', ip: ['CO'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
-  { scenario: 'hj-bb-srp', ip: ['HJ'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
-  { scenario: 'utg-bb-srp', ip: ['UTG'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
+  { prefs: ['co-bb-srp'], ip: ['CO'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
+  { prefs: ['hj-bb-srp', 'co-bb-srp'], ip: ['HJ'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
+  { prefs: ['utg-bb-srp', 'hj-bb-srp', 'co-bb-srp'], ip: ['UTG'], oop: 'BB', game: (ip) => (ip ? 'btn-vs-bb-flop' : null) },
 ];
 /** Heads-up tables: the button (small blind) raised and the big blind called. */
-const HU_POSTFLOP = { scenario: 'hu-srp', ip: ['BTN'], oop: 'BB', game: (ip: boolean) => (ip ? 'hu-cbet' : 'hu-defend') };
+const HU_POSTFLOP = { prefs: ['hu-srp'] as Scenario[], ip: ['BTN'], oop: 'BB', game: (ip: boolean) => (ip ? 'hu-cbet' : 'hu-defend') };
 
 /** The heads-up chart for the hero's decision, from the raises so far (see solve-hu.ts). */
 function huChartFor(seat: string, raises: number, limped: boolean, opened: boolean, threeBet: boolean): string | null {
@@ -233,11 +241,12 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
     const heroIp = (POST[h.heroSeat] ?? 0) > (POST[vSeat] ?? 0);
     const ipSeat = heroIp ? h.heroSeat : vSeat, oopSeat = heroIp ? vSeat : h.heroSeat;
     const map = headsUp ? (buttonLimped ? undefined : HU_POSTFLOP) : POSTFLOP_MAP.find((m) => m.ip.includes(ipSeat) && m.oop === oopSeat);
-    const game = map?.game(heroIp);
+    const scenario = map ? firstSolved(map.prefs) : null;
+    const game = map?.game(heroIp) ?? null;
     const m = await loadManifest();
-    if (map && game && m) {
+    if (map && scenario && game && gameById(game) && m) {
       const flop = h.board.slice(0, 3).map((c) => parseCards(c)[0]);
-      const near = nearestFlop(m, map.scenario, flop);
+      const near = nearestFlop(m, scenario, flop);
       const first = flopActs[0];
       let line: string | null = null;
       let heroAct = heroFlop[0];
@@ -251,7 +260,7 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
           line = pctBet < 54 ? 'x-b0' : 'x-b1';
         }
       }
-      const row = line ? m.spots.find((r) => r[0] === `${map.scenario}/${near.flop}/${line}`) : null;
+      const row = line ? m.spots.find((r) => r[0] === `${scenario}/${near.flop}/${line}`) : null;
       if (row && heroAct) {
         const node = await loadNode(row[1]);
         const heroRange = headsUp
@@ -271,8 +280,8 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
           out.push({
             street: 'flop', text: `Flop ${h.board.slice(0, 3).join(' ')}: ${heroAct.kind}${heroAct.kind === 'bet' ? ` ${heroAct.amount.toFixed(1)}bb` : ''}`, game, spot,
             action: node.actions[ai].label, evLost: lost, correct: null,
-            note: `Matched to the nearest solved spot: ${map.scenario} on ${near.flop} (${near.flopClass}), playing ${mapped} as the hand of the same strength in range (${Math.round(pct * 100)}th percentile). Approximate.`,
-            detail: lost >= MISTAKE_EV ? { q: { file: row[1], key: row[0], spot, heroIdx, offered: node.actions.map((_, i) => i) }, answer: ai } : undefined,
+            note: `Matched to the nearest solved spot: ${scenario}${scenario !== map.prefs[0] ? ` (standing in for ${map.prefs[0]}, not solved yet)` : ''} on ${near.flop} (${near.flopClass}), playing ${mapped} as the hand of the same strength in range (${Math.round(pct * 100)}th percentile). Approximate.`,
+            detail: lost >= MISTAKE_EV ? { q: { v: 2, key: row[0], hand: mapped, spot } satisfies SavedPostflop, answer: ai } : undefined,
           });
         }
       } else unmatched.push('Flop: no solved spot for this line');

@@ -1,4 +1,5 @@
 'use client';
+import { isCleanEv } from '@/lib/scoring';
 import { pick, type Card } from '@/lib/poker/cards';
 import { chartById, strategyFor, HU_META } from '@/lib/poker/preflop';
 import { sampleClass, dealClass } from '@/lib/poker/sample';
@@ -88,7 +89,7 @@ const game: GameImpl<Q> = {
       action: ACTION_TEXT[action] ?? action,
       ok: null,
       evLost,
-      summary: evLost < 0.05 ? `Good: ${ACTION_TEXT[action]}` : `Best: ${ACTION_TEXT[best]}`,
+      summary: isCleanEv(evLost) ? `Good: ${ACTION_TEXT[action]}` : `Best: ${ACTION_TEXT[best]}`,
       rows: q.spot.actions.map((x) => ({ label: ACTION_TEXT[x] ?? x, freq: x === 'fold' ? s.fold : s[x] ?? 0, evLoss: Math.max(0, bestEv - ev[x]), chosen: x === action })),
       why: `${q.hc} here plays ${stratText(chart, q.hc)}. ${q.spot.why}`,
       footnote: `${HU_META.format} ${HU_META.source}`,

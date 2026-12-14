@@ -1,9 +1,15 @@
+import type { GameId } from '@/content/curriculum';
 import type { GameImpl } from './types';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Loader = () => Promise<GameImpl<any>>;
 
-export const LOADERS: Record<string, Loader> = {
+/**
+ * One loader per game in content/curriculum.ts. Keyed by GameId, so adding a game
+ * to the curriculum without a loader (or the other way round) fails type-checking.
+ * What's the play? has no module of its own: it deals from the other games.
+ */
+export const LOADERS: Record<Exclude<GameId, 'whats-the-play'>, Loader> = {
   'hand-ranking-duel': () => import('./games/handRankingDuel').then((m) => m.default),
   'pot-odds-blitz': () => import('./games/potOddsBlitz').then((m) => m.default),
   'outs-counter': () => import('./games/outsCounter').then((m) => m.default),
@@ -22,8 +28,15 @@ export const LOADERS: Record<string, Loader> = {
   'exploit-mode': () => import('./games/exploitMode').then((m) => m.default),
 };
 
+export const hasLoader = (id: string): id is keyof typeof LOADERS => Object.prototype.hasOwnProperty.call(LOADERS, id);
+
 const cache = new Map<string, Promise<GameImpl<any>>>(); // eslint-disable-line @typescript-eslint/no-explicit-any
 export function loadGame(id: string) {
-  if (!cache.has(id)) cache.set(id, LOADERS[id]());
+  if (!hasLoader(id)) return Promise.reject(new Error(`No game module for "${id}"`));
+  if (!cache.has(id)) {
+    const p = LOADERS[id]();
+    p.catch(() => cache.delete(id));
+    cache.set(id, p);
+  }
   return cache.get(id)!;
 }

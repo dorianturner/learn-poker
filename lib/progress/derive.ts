@@ -1,6 +1,6 @@
 // Pure derivations from raw progress: spot state (mastery + spaced repetition),
 // gates, stage status and per-game bests. Used on the device and on the server.
-import { GAMES, STAGES, GameMeta, gameById, gameHref, noteById, noteHref } from '@/content/curriculum';
+import { GAMES, GATE_STAGES, STAGES, GameMeta, gameById, gameHref, noteById, noteHref } from '@/content/curriculum';
 import { CLEAN_EV, Grade, gradeAtLeast, gradeFromEv } from '@/lib/scoring';
 import type { Decision, GateOverride, ProgressData, Round } from './types';
 
@@ -28,8 +28,32 @@ const startOfDay = (t: number) => {
   return d.getTime();
 };
 
-function isClean(d: Decision) {
+export function isClean(d: Decision) {
   return d.evLost !== null ? d.evLost < CLEAN_EV : !!d.correct;
+}
+
+/**
+ * The Mistake bank: saved mistakes that are still open. A mistake is resolved by
+ * a clean replay of it, or by a later clean decision on the same spot and hand.
+ * One entry per spot and hand (the latest), so repeated misses do not pile up.
+ */
+export function openMistakes(decisions: Decision[], isMistake: (d: Decision) => boolean): Decision[] {
+  const resolvedIds = new Set<string>();
+  const lastClean = new Map<string, number>();
+  const sh = (d: Decision) => `${d.spot}|${d.hand}`;
+  for (const d of decisions) {
+    if (!isClean(d)) continue;
+    if (d.replayOf) resolvedIds.add(d.replayOf);
+    lastClean.set(sh(d), Math.max(lastClean.get(sh(d)) ?? 0, d.at));
+  }
+  const latest = new Map<string, Decision>();
+  for (const d of decisions) {
+    if (!d.detail || d.replayOf || !isMistake(d) || resolvedIds.has(d.id)) continue;
+    if ((lastClean.get(sh(d)) ?? -1) > d.at) continue;
+    const cur = latest.get(sh(d));
+    if (!cur || cur.at < d.at) latest.set(sh(d), d);
+  }
+  return [...latest.values()].sort((a, b) => b.at - a.at);
 }
 
 /** Grade for a spot. EV spots: mean loss per decision scaled to a 10-decision round. */
@@ -100,7 +124,7 @@ export interface GateStatus {
 
 export function computeGates(rounds: Round[], overrides: GateOverride[]): GateStatus[] {
   const out: GateStatus[] = [];
-  for (let gate = 1; gate <= 5; gate++) {
+  for (const gate of GATE_STAGES) {
     const stage = STAGES.find((s) => s.n === gate)!;
     const met: string[] = [];
     let passedAt = 0;
@@ -127,9 +151,10 @@ export function stageStatuses(gates: GateStatus[]): Map<number, StageStatus> {
   const m = new Map<number, StageStatus>();
   let current: number | null = null;
   for (const s of STAGES) {
-    // every stage is open from the start; gates only mark a stage as passed
-    if (s.n <= 5 && passed.has(s.n)) m.set(s.n, 'passed');
-    else if (current === null && s.n <= 6) {
+    // every stage is open from the start; gates only mark a stage as passed.
+    // The current stage is the first gated stage not passed yet (stages without games have no gate).
+    if (passed.has(s.n)) m.set(s.n, 'passed');
+    else if (current === null && GATE_STAGES.includes(s.n)) {
       current = s.n;
       m.set(s.n, 'in-progress');
     } else m.set(s.n, 'open');
@@ -139,7 +164,7 @@ export function stageStatuses(gates: GateStatus[]): Map<number, StageStatus> {
 
 export function currentStage(statuses: Map<number, StageStatus>): number {
   for (const [n, st] of statuses) if (st === 'in-progress') return n;
-  return 6;
+  return GATE_STAGES[GATE_STAGES.length - 1];
 }
 
 export interface GameBest {
@@ -199,7 +224,8 @@ export function stageGameIds(): Set<string> {
 }
 
 export function derive(p: ProgressData, now = Date.now()): Derived {
-  const spots = computeSpotStates(p.decisions);
+  // spots of games that no longer exist (or are hidden until their data ships) stay in the raw data but not in views
+  const spots = new Map([...computeSpotStates(p.decisions)].filter(([, s]) => gameById(s.game)));
   const gates = computeGates(p.rounds, p.gateOverrides);
   const statuses = stageStatuses(gates);
   return {
@@ -211,16 +237,28 @@ export function derive(p: ProgressData, now = Date.now()): Derived {
 
 export interface NextStep { kind: 'note' | 'game' | 'stage'; id: string; title: string; href: string }
 
-/**
- * The one thing to do next: in the current stage, the first unread note,
- * then the first game whose gate target is not met yet, else Play.
- */
-export function nextStep(d: Pick<Derived, 'current' | 'notesRead' | 'gates'>, skipGame?: string): NextStep {
-  const s = STAGES.find((x) => x.n === d.current)!;
+/** The next note or unmet game within one stage, or null when the stage has nothing left. */
+function stepIn(sn: number, d: Pick<Derived, 'notesRead' | 'gates'>, skipGame?: string): NextStep | null {
+  const s = STAGES.find((x) => x.n === sn);
+  if (!s) return null;
   const note = s.notes.find((id) => !d.notesRead.has(id));
   if (note) return { kind: 'note', id: note, title: noteById(note)!.title, href: noteHref(note) };
   const met = d.gates.find((g) => g.gate === s.n)?.met ?? [];
   const game = s.games.find((id) => !met.includes(id) && id !== skipGame) ?? s.games.find((id) => !met.includes(id));
   if (game) return { kind: 'game', id: game, title: gameById(game)!.title, href: gameHref(game) };
-  return { kind: 'stage', id: 'whats-the-play', title: "What's the play?", href: '/play' };
+  return null;
+}
+
+/**
+ * The one thing to do next: in the current stage, the first unread note,
+ * then the first game whose gate target is not met yet, else Play.
+ * After finishing a game (skipGame), the next step stays in that game's own
+ * stage while it has anything left, so a heads-up player is sent on through
+ * the Heads-up stage rather than back to Foundations.
+ */
+export function nextStep(d: Pick<Derived, 'current' | 'notesRead' | 'gates'>, skipGame?: string): NextStep {
+  const own = skipGame ? gameById(skipGame)?.stage : undefined;
+  return (own && own > 0 ? stepIn(own, d, skipGame) : null)
+    ?? stepIn(d.current, d, skipGame)
+    ?? { kind: 'stage', id: 'whats-the-play', title: "What's the play?", href: '/play' };
 }

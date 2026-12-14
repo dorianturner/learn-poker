@@ -1,5 +1,7 @@
 // Single source for the learning path: stages, notes, games, pages and gates.
-// The sidebar tree, Practice grid, Learning path page and gate checks all read this.
+// The sidebar tree, Practice grid, Learning path page, gate checks, the game
+// registry, the offline cache and the server's validation all read this.
+import { isSolved, type Scenario } from './solved';
 
 export type GameType = 'sprint' | 'round';
 
@@ -13,11 +15,13 @@ export interface GameMeta {
   /** sprint length in seconds */
   seconds?: number;
   /** what the Learning path gate asks of this game, in Path mode */
-  target: { kind: 'points'; value: number } | { kind: 'grade'; value: 'A' | 'B' | 'C' } | { kind: 'pct'; value: number };
+  target: { readonly kind: 'points'; readonly value: number } | { readonly kind: 'grade'; readonly value: 'A' | 'B' | 'C' } | { readonly kind: 'pct'; readonly value: number };
   /** how the game is scored, for Practice cards */
   scoredBy: string;
   /** postflop games need solver files */
   needsSolutions?: boolean;
+  /** solver scenarios the game deals from; it is listed only once at least one is solved */
+  scenarios?: readonly Scenario[];
 }
 
 export interface NoteMeta {
@@ -42,7 +46,8 @@ export interface Stage {
   pages?: PageMeta[];
 }
 
-export const GAMES: GameMeta[] = [
+/** Every game that exists in code. Use GAMES (the playable ones) everywhere else. */
+export const ALL_GAMES = [
   { id: 'hand-ranking-duel', title: 'Hand ranking duel', stage: 1, type: 'sprint', seconds: 60, line: 'Two holdings, one board: pick the winner.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
   { id: 'pot-odds-blitz', title: 'Pot odds blitz', stage: 1, type: 'sprint', seconds: 45, line: 'Pot and bet: name the equity you need.', target: { kind: 'points', value: 20 }, scoredBy: 'Points' },
   { id: 'outs-counter', title: 'Outs counter', stage: 1, type: 'sprint', seconds: 60, line: 'Hand and flop: count the clean outs.', target: { kind: 'points', value: 12 }, scoredBy: 'Points' },
@@ -51,23 +56,33 @@ export const GAMES: GameMeta[] = [
   { id: 'defend-or-fold', title: 'Defend or fold', stage: 2, type: 'sprint', seconds: 60, line: 'In the big blind against an open: fold, call or 3-bet.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
   { id: '3bet-ladder', title: '3-bet ladder', stage: 2, type: 'round', line: 'Climb a preflop sequence: fold, call, 3-bet or 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
 
-  { id: 'btn-vs-bb-flop', title: 'C-bet or check', stage: 3, type: 'round', line: 'You opened, the big blind called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'bb-vs-cbet', title: 'Defend vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'btn-vs-bb-flop', title: 'C-bet or check', stage: 3, type: 'round', line: 'You opened, the big blind called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp', 'co-bb-srp', 'hj-bb-srp', 'utg-bb-srp'] },
+  { id: 'bb-vs-cbet', title: 'Defend vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
 
-  { id: 'barrel-or-give-up', title: 'Barrel or give up', stage: 4, type: 'round', line: 'Turn after a called c-bet: check, bet 50% or 125%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'river-bluff-or-check', title: 'River bluff or check', stage: 4, type: 'round', line: 'You missed: check, bet 75% or bet 150%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'bluff-catcher', title: 'Bluff-catcher', stage: 4, type: 'round', line: 'Facing a river bet: call or fold.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'barrel-or-give-up', title: 'Barrel or give up', stage: 4, type: 'round', line: 'Turn after a called c-bet: check, bet 50% or 125%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
+  { id: 'river-bluff-or-check', title: 'River bluff or check', stage: 4, type: 'round', line: 'You missed: check, bet 75% or bet 150%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
+  { id: 'bluff-catcher', title: 'Bluff-catcher', stage: 4, type: 'round', line: 'Facing a river bet: call or fold.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
 
-  { id: '3bet-pot-flop', title: '3-bet pot flop', stage: 5, type: 'round', line: 'You 3-bet the button and got called: check, bet 25% or 50%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: '3bet-pot-flop', title: '3-bet pot flop', stage: 5, type: 'round', line: 'You 3-bet the button and got called: check, bet 25% or 50%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-co-3bp'] },
 
-  { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true },
+  { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true, scenarios: ['btn-bb-srp'] },
 
   { id: 'hu-preflop', title: 'Heads-up preflop', stage: 8, type: 'round', line: 'Two players: every preflop decision from the button and the big blind.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
-  { id: 'hu-cbet', title: 'Heads-up c-bet', stage: 8, type: 'round', line: 'You raised the button, the BB called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
-  { id: 'hu-defend', title: 'Heads-up defend', stage: 8, type: 'round', line: 'In the big blind facing the button’s c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
+  { id: 'hu-cbet', title: 'Heads-up c-bet', stage: 8, type: 'round', line: 'You raised the button, the BB called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['hu-srp'] },
+  { id: 'hu-defend', title: 'Heads-up defend', stage: 8, type: 'round', line: 'In the big blind facing the button’s c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['hu-srp'] },
 
   { id: 'whats-the-play', title: "What's the play?", stage: 0, type: 'round', line: 'A real hand from any stage you have unlocked: make the decision.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
-];
+] as const satisfies readonly GameMeta[];
+
+export type GameId = (typeof ALL_GAMES)[number]['id'];
+
+/** A game is playable when it needs no solver data, or at least one of its scenarios is solved. */
+export const isPlayable = (g: GameMeta) => !g.scenarios || g.scenarios.some(isSolved);
+/** The solved scenarios a game may deal from right now. */
+export const solvedScenarios = (g: GameMeta): Scenario[] => (g.scenarios ?? []).filter(isSolved);
+
+/** Playable games: the curriculum, the spots list, routes and gates only see these. */
+export const GAMES: GameMeta[] = (ALL_GAMES as readonly GameMeta[]).filter(isPlayable);
 
 export const NOTES: NoteMeta[] = [
   { id: 'rules-and-hand-rankings', title: 'Rules and hand rankings', stage: 1 },
@@ -125,10 +140,15 @@ export const REVIEW_PAGES: PageMeta[] = [
   { id: 'mistake-bank', title: 'Mistake bank', href: '/review/mistakes' },
 ];
 
-/** Gate n is passed by meeting the target in every game of stage n (gates 1 to 5). Gates mark progress; they never lock anything. */
-export const GATE_STAGE: Record<number, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
+/**
+ * Gate n is passed by meeting the target in every game of stage n. Every stage
+ * with games has a gate (derived, never hard-coded). Gates mark progress; they never lock anything.
+ */
+export const GATE_STAGES: number[] = STAGES.filter((s) => s.games.length > 0).map((s) => s.n);
 
-export const gameById = (id: string) => GAMES.find((g) => g.id === id);
+export const gameById = (id: string): GameMeta | undefined => GAMES.find((g) => g.id === id);
+/** The stage a game belongs to (0 for top-level games, undefined when unknown or not playable). */
+export const stageOfGame = (id: string) => gameById(id)?.stage;
 export const noteById = (id: string) => NOTES.find((n) => n.id === id);
 export const stageByN = (n: number) => STAGES.find((s) => s.n === n);
 
