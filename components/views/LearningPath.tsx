@@ -6,7 +6,7 @@ import { gameBadge, meetsTarget, nextStep, type StageStatus } from '@/lib/progre
 import { Icon } from '../Icon';
 import { useProgress } from '../ProgressProvider';
 
-const STATUS_LABEL: Record<StageStatus, string> = { passed: 'Passed', 'in-progress': 'In progress', open: 'Open', locked: 'Locked' };
+const STATUS_LABEL: Record<StageStatus, string> = { passed: 'Passed', 'in-progress': 'In progress', open: 'Open' };
 
 export function StageBody({ n }: { n: number }) {
   const { d, data } = useProgress();
@@ -60,7 +60,7 @@ export function StageBody({ n }: { n: number }) {
             <b>Gate {gate.gate}{gate.passed ? (gate.overridden ? ': passed by override' : ': passed') : ''}</b>
             <span className="mono">{gate.met.length}/{gate.total}</span>
           </div>
-          <p className="meta" style={{ margin: '4px 0 8px' }}>Hit every target to unlock the next stage.</p>
+          <p className="meta" style={{ margin: '4px 0 8px' }}>Hit every target to pass this stage.</p>
           <ul className="list">
             {s.games.map((id) => {
               const g = gameById(id)!;
@@ -92,12 +92,12 @@ export function StageRows({ expandCurrent = true }: { expandCurrent?: boolean })
     <div className="box">
       <ul className="list">
         {STAGES.map((s) => {
-          const st = ready ? d.statuses.get(s.n)! : s.n === 1 ? 'in-progress' : 'locked';
+          const st = ready ? d.statuses.get(s.n)! : s.n === 1 ? 'in-progress' : 'open';
           const { m, total } = masteredOf(s.n, d);
           const isCurrent = st === 'in-progress';
           return (
             <li key={s.n}>
-              <Link href={stageHref(s.n)} className={`stage-row${st === 'locked' ? ' locked' : ''}`} style={isCurrent ? { background: 'var(--bg-muted)' } : undefined}>
+              <Link href={stageHref(s.n)} className="stage-row" style={isCurrent ? { background: 'var(--bg-muted)' } : undefined}>
                 <span className="n">{s.n}</span>
                 <span>
                   <b style={{ display: 'block' }}>{s.name}</b>
@@ -112,7 +112,7 @@ export function StageRows({ expandCurrent = true }: { expandCurrent?: boolean })
                   ) : null}
                 </span>
                 <span className="status">
-                  <span className={`tag${st === 'locked' ? ' dashed' : st === 'in-progress' ? ' inv' : ''}`}>{STATUS_LABEL[st]}</span>
+                  <span className={`tag${st === 'in-progress' ? ' inv' : ''}`}>{STATUS_LABEL[st]}</span>
                 </span>
               </Link>
               {expandCurrent && isCurrent ? <StageBody n={s.n} /> : null}
@@ -149,11 +149,6 @@ export function StageFolder({ n }: { n: number }) {
   const st = ready ? d.statuses.get(n)! : 'open';
   return (
     <div className="page narrow">
-      {st === 'locked' ? (
-        <div className="notice">
-          <b>Locked.</b> {s.unlockedBy?.text} The notes stay readable, and every game can be played from Practice.
-        </div>
-      ) : null}
       <p className="meta">{s.n <= 6 ? `Stage ${s.n} of 6 · ` : ''}{STATUS_LABEL[st]}</p>
       <h1>{s.name}</h1>
       <p className="lede">{s.focus}</p>

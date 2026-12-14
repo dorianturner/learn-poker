@@ -40,8 +40,6 @@ export interface Stage {
   notes: string[];
   games: string[];
   pages?: PageMeta[];
-  /** what unlocks this stage; undefined = open from the start */
-  unlockedBy?: { gate: number; text: string };
 }
 
 export const GAMES: GameMeta[] = [
@@ -104,11 +102,11 @@ const gamesOf = (s: number) => GAMES.filter((g) => g.stage === s).map((g) => g.i
 
 export const STAGES: Stage[] = [
   { n: 1, id: 'foundations', name: 'Foundations', focus: 'Hand rankings, pot odds, outs and combos until they are instant.', notes: notesOf(1), games: gamesOf(1) },
-  { n: 2, id: 'preflop', name: 'Preflop', focus: 'Open, defend and 3-bet from charts you can paint from memory.', notes: notesOf(2), games: gamesOf(2), unlockedBy: { gate: 1, text: 'Gate 1: reach the target in every Foundations game in Learning path mode.' } },
-  { n: 3, id: 'flop', name: 'Flop', focus: 'Read range and nut advantage, then c-bet and defend by texture.', notes: notesOf(3), games: gamesOf(3), unlockedBy: { gate: 2, text: 'Gate 2: reach the target in every Preflop game in Learning path mode.' } },
-  { n: 4, id: 'turn-and-river', name: 'Turn and river', focus: 'Barrel the right cards, bluff with blockers, catch bluffs at the right price.', notes: notesOf(4), games: gamesOf(4), unlockedBy: { gate: 3, text: 'Gate 3: grade B or better in every Flop game in Learning path mode.' } },
-  { n: 5, id: '3bet-pots', name: '3-bet pots and stack depth', focus: 'Lower SPR, stronger ranges: commit with the right hands.', notes: notesOf(5), games: gamesOf(5), unlockedBy: { gate: 4, text: 'Gate 4: grade B or better in every Turn and river game in Learning path mode.' } },
-  { n: 6, id: 'exploits', name: 'Exploits', focus: 'Beat the low-stakes pool by deviating where it deviates.', notes: notesOf(6), games: gamesOf(6), unlockedBy: { gate: 5, text: 'Gate 5: reach the target in every 3-bet pot game in Learning path mode.' } },
+  { n: 2, id: 'preflop', name: 'Preflop', focus: 'Open, defend and 3-bet from charts you can paint from memory.', notes: notesOf(2), games: gamesOf(2) },
+  { n: 3, id: 'flop', name: 'Flop', focus: 'Read range and nut advantage, then c-bet and defend by texture.', notes: notesOf(3), games: gamesOf(3) },
+  { n: 4, id: 'turn-and-river', name: 'Turn and river', focus: 'Barrel the right cards, bluff with blockers, catch bluffs at the right price.', notes: notesOf(4), games: gamesOf(4) },
+  { n: 5, id: '3bet-pots', name: '3-bet pots and stack depth', focus: 'Lower SPR, stronger ranges: commit with the right hands.', notes: notesOf(5), games: gamesOf(5) },
+  { n: 6, id: 'exploits', name: 'Exploits', focus: 'Beat the low-stakes pool by deviating where it deviates.', notes: notesOf(6), games: gamesOf(6) },
   {
     n: 7, id: 'real-play', name: 'Real play', focus: 'Play, import your hands, review them and keep a session log.', notes: notesOf(7), games: [],
     pages: [
@@ -116,11 +114,9 @@ export const STAGES: Stage[] = [
       { id: 'hand-review', title: 'Hand review', href: '/real/review' },
       { id: 'session-log', title: 'Session log', href: '/real/sessions' },
     ],
-    unlockedBy: { gate: 2, text: 'Unlocks with Gate 2 (Preflop passed) and runs alongside stages 3 to 6.' },
   },
   {
     n: 8, id: 'heads-up', name: 'Heads-up', focus: 'Two players: play almost every hand, defend wide, and use position.', notes: notesOf(8), games: gamesOf(8),
-    unlockedBy: { gate: 2, text: 'Unlocks with Gate 2 (Preflop passed). A side track: it never blocks the other stages.' },
   },
 ];
 
@@ -129,7 +125,7 @@ export const REVIEW_PAGES: PageMeta[] = [
   { id: 'mistake-bank', title: 'Mistake bank', href: '/review/mistakes' },
 ];
 
-/** Gate n is passed by meeting the target in every game of stage n (gates 1 to 5). */
+/** Gate n is passed by meeting the target in every game of stage n (gates 1 to 5). Gates mark progress; they never lock anything. */
 export const GATE_STAGE: Record<number, number> = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
 
 export const gameById = (id: string) => GAMES.find((g) => g.id === id);

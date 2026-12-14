@@ -30,14 +30,3 @@ export function NoteMetaLine({ id, n, m, stageName, minutes }: { id: string; n: 
     </p>
   );
 }
-
-export function LockedNotice({ stage }: { stage: number }) {
-  const { d, ready } = useProgress();
-  if (!ready || d.statuses.get(stage) !== 'locked') return null;
-  const s = stageByN(stage)!;
-  return (
-    <div className="notice" role="note">
-      <b>Locked stage.</b> {s.unlockedBy?.text} You can still read this note, and play its games from Practice.
-    </div>
-  );
-}

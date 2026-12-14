@@ -2,7 +2,6 @@
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { gameById, stageHref } from '@/content/curriculum';
-import { unlockedGameIds } from '@/lib/progress/derive';
 import { useProgress } from '../ProgressProvider';
 import { GameFrame, type Source } from '../game/GameFrame';
 import { loadGame } from '../game/registry';
@@ -16,14 +15,11 @@ export const PLAY_POOL = [
   'hu-preflop', 'hu-cbet', 'hu-defend',
 ];
 
-/** Ten real hands drawn from every unlocked stage; later stages a little more often. */
+/** Ten real hands drawn from every stage; later stages a little more often. */
 export function WhatsThePlayView() {
   const { d, ready } = useProgress();
   const meta = gameById('whats-the-play')!;
-  const pool = useMemo(() => {
-    const open = unlockedGameIds(d.statuses);
-    return PLAY_POOL.filter((g) => open.has(g)).map((g) => ({ g, w: Math.min(gameById(g)!.stage, 3) }));
-  }, [d.statuses]);
+  const pool = useMemo(() => PLAY_POOL.map((g) => ({ g, w: Math.min(gameById(g)!.stage, 3) })), []);
 
   const source: Source = useMemo(() => ({
     kind: 'round', size: 10, scoring: 'mixed',
@@ -45,15 +41,6 @@ export function WhatsThePlayView() {
   }), [pool]);
 
   if (!ready) return <div className="page"><h1>{meta.title}</h1></div>;
-  if (!pool.length) {
-    return (
-      <div className="page narrow">
-        <h1>{meta.title}</h1>
-        <p className="lede">Unlocks after Foundations. Pass the Stage 1 games first.</p>
-        <Link href={stageHref(1)} className="btn primary big">Go to Foundations</Link>
-      </div>
-    );
-  }
   return (
     <div className="page">
       <GameFrame key={pool.map((p) => p.g).join(',')} meta={meta} source={source} mode="practice" counts={false} />

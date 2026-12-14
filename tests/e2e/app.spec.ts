@@ -60,9 +60,9 @@ test('home has one next step, and no Today', async ({ page }) => {
   await expect(page.getByText('Today')).toHaveCount(0);
 });
 
-test("what's the play waits for Foundations", async ({ page }) => {
+test("what's the play is open from the start", async ({ page }) => {
   await page.goto('/play');
-  await expect(page.getByText(/Unlocks after Foundations/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /^Start/ })).toBeVisible();
 });
 
 test('hand histories import, score and show in review', async ({ page }) => {
