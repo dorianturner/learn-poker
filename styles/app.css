@@ -216,6 +216,8 @@ table.t td.num, table.t th.num { text-align: right; }
 .stage.center { align-items: center; justify-content: center; text-align: center; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: center; }
 .actions .btn { min-width: 120px; }
+.actions.stack { flex-direction: column; align-items: stretch; }
+.actions.stack .btn { justify-content: space-between; text-align: left; gap: var(--s3); min-height: 52px; height: auto; padding-top: var(--s2); padding-bottom: var(--s2); }
 .q { font-size: 20px; font-weight: 600; }
 .big { font: 600 32px/1.2 var(--font-mono); }
 .flash { font-size: 13px; min-height: 20px; }

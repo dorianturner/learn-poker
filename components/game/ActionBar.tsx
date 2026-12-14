@@ -35,7 +35,8 @@ export function useKeys(map: Record<string, () => void>, enabled = true) {
   }, [enabled]);
 }
 
-export function ActionBar({ actions, enabled = true, fixed = true }: { actions: ActionDef[]; enabled?: boolean; fixed?: boolean }) {
+/** stack: one full-width row per action, for long sentence-like options. */
+export function ActionBar({ actions, enabled = true, fixed = true, stack = false }: { actions: ActionDef[]; enabled?: boolean; fixed?: boolean; stack?: boolean }) {
   const map: Record<string, () => void> = {};
   for (const a of actions) {
     if (a.disabled) continue;
@@ -46,7 +47,7 @@ export function ActionBar({ actions, enabled = true, fixed = true }: { actions: 
   }
   useKeys(map, enabled);
   return (
-    <div className={`actions${fixed ? ' fixed' : ''}`} role="group" aria-label="Actions">
+    <div className={`actions${fixed ? ' fixed' : ''}${stack ? ' stack' : ''}`} role="group" aria-label="Actions">
       {actions.map((a) => (
         <button
           key={a.label}

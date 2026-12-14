@@ -49,7 +49,7 @@ const game: GameImpl<Q> = {
         </div>
         <p className="q" style={{ textAlign: 'center' }}>Best adjustment?</p>
         <div style={{ display: 'grid', gap: 8, maxWidth: 560, margin: '0 auto', width: '100%' }}>
-          <ActionBar fixed={false} enabled={!locked} actions={q.options.map((o, i) => ({ label: o, key: String(i + 1), onPress: () => submit(o) }))} />
+          <ActionBar fixed={false} stack enabled={!locked} actions={q.options.map((o, i) => ({ label: o, key: String(i + 1), onPress: () => submit(o) }))} />
         </div>
       </>
     );
