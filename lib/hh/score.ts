@@ -116,8 +116,10 @@ const POSTFLOP_MAP: { scenario: string; ip: string[]; oop: string; game: (heroIp
 const HU_POSTFLOP = { scenario: 'hu-srp', ip: ['BTN'], oop: 'BB', game: (ip: boolean) => (ip ? 'hu-cbet' : 'hu-defend') };
 
 /** The heads-up chart for the hero's decision, from the raises so far (see solve-hu.ts). */
-function huChartFor(seat: string, raises: number, limped: boolean, opened: boolean, threeBet: boolean): string | null {
+function huChartFor(seat: string, raises: number, limped: boolean, opened: boolean, threeBet: boolean, facingShove = false): string | null {
   const btn = seat === 'BTN';
+  if (facingShove && !btn && raises === 2 && limped && opened) return 'hu-bb-vs-iso-jam';
+  if (facingShove && !btn && raises === 3 && !limped && threeBet) return 'hu-bb-vs-4bet-jam';
   if (raises === 0) return btn ? 'hu-sb-open' : 'hu-bb-vs-limp';
   if (raises === 1) return btn ? (limped ? 'hu-sb-vs-iso' : null) : limped ? null : 'hu-bb-vs-open';
   if (raises === 2) return btn && !limped && opened ? 'hu-sb-vs-3bet' : !btn && limped && opened ? 'hu-bb-vs-limp-3bet' : null;
@@ -139,20 +141,21 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
   const seatOf = (name: string) => h.players.find((p) => p.name === name)?.position ?? '?';
 
   // ---------- preflop ----------
-  let raises = 0, opener = '', heroOpened = false, heroThreeBet = false, pot = 0;
+  let raises = 0, opener = '', threeBettor = '', heroOpened = false, heroThreeBet = false, pot = 0;
   const headsUp = h.players.length === 2;
-  let buttonLimped = false;
+  let buttonLimped = false, lastRaiseTo = 0;
   const pre = h.actions.filter((a) => a.street === 'preflop');
   for (const a of pre) {
     if (headsUp && a.player === h.hero && a.kind !== 'post') {
       const text = `Preflop: ${a.kind === 'raise' ? `raise to ${a.to.toFixed(1)}bb` : a.kind}`;
-      const chartId = huChartFor(h.heroSeat, raises, buttonLimped, heroOpened, heroThreeBet);
+      const chartId = huChartFor(h.heroSeat, raises, buttonLimped, heroOpened, heroThreeBet, lastRaiseTo >= 50);
       const table = chartId ? (await huEv()).ev[chartId] : undefined;
       if (chartId && table) {
         const labels = Object.keys(table);
         const passive = labels.find((l) => l === 'call' || l === 'check' || l === 'limp') ?? 'call';
         const aggressive = labels.find((l) => !['fold', 'call', 'check', 'limp'].includes(l)) ?? 'raise';
-        const act = a.kind === 'fold' ? 'fold' : a.kind === 'call' || a.kind === 'check' ? passive : aggressive;
+        const shove = a.kind === 'raise' && a.to >= 50 && labels.includes('allin') ? 'allin' : null;
+        const act = a.kind === 'fold' ? 'fold' : a.kind === 'call' || a.kind === 'check' ? passive : shove ?? aggressive;
         const i = HU_EV!.classes.indexOf(hc);
         const evs = labels.map((l) => table[l][i]);
         const lost = Math.max(0, Math.max(...evs) - (table[act]?.[i] ?? Math.max(...evs)));
@@ -183,11 +186,13 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
         game = '3bet-ladder';
         spot = '3bet-ladder:vs-open';
       } else if (raises === 2 && heroOpened) {
-        chartId = `${h.heroSeat.toLowerCase()}-vs-3bet`;
+        const exact = `${h.heroSeat.toLowerCase()}-vs-${threeBettor.toLowerCase()}-3bet`;
+        chartId = chartExists(exact) ? exact : `${h.heroSeat.toLowerCase()}-vs-3bet`;
         game = '3bet-ladder';
         spot = '3bet-ladder:vs-3bet';
       } else if (raises === 3 && heroThreeBet) {
-        chartId = 'vs-4bet';
+        const exact = `${h.heroSeat.toLowerCase()}-vs-${opener.toLowerCase()}-4bet`;
+        chartId = chartExists(exact) ? exact : 'vs-4bet';
         game = '3bet-ladder';
         spot = '3bet-ladder:vs-4bet';
       }
@@ -195,10 +200,14 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
       if (chartId && chartExists(chartId)) {
         const chart = chartById(chartId);
         const s = strategyFor(chart, hc);
-        const act = name === 'raise' && !('raise' in chart.actions) ? Object.keys(chart.actions).find((k) => k !== 'call') ?? name : name === 'raise' ? 'raise' : name;
+        // the chart's key for this action: a raise the chart sizes as a shove is its all-in
+        const keys = Object.keys(chart.actions);
+        const act = name === 'fold' || name === 'call' ? name
+          : keys.includes(name) && !(a.to >= 50 && keys.includes('allin')) ? name
+          : keys.includes('allin') ? 'allin' : keys.find((k) => k !== 'call') ?? name;
         const freq = s[act] ?? 0;
         const max = Math.max(...Object.values(s));
-        if (game === '3bet-ladder') {
+        if (game === '3bet-ladder' && chart.aggregate) {
           const ev = Math.max(0, (max - freq) * scaleFor(Math.max(pot, 1.5)));
           out.push({ street: 'preflop', text, game, spot, action: act, evLost: ev, correct: null, note: `${chart.title}: ${hc} ${Object.entries(s).filter(([, f]) => f > 0.01).map(([k, f]) => `${k} ${Math.round(f * 100)}%`).join(', ')}. EV loss estimated from the chart.` });
         } else {
@@ -206,7 +215,7 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
           out.push({
             street: 'preflop', text, game, spot, action: act, evLost: null, correct: ok,
             note: `${chart.title}: ${hc} ${Object.entries(s).filter(([, f]) => f > 0.01).map(([k, f]) => `${k} ${Math.round(f * 100)}%`).join(', ')}`,
-            detail: ok ? undefined : { q: game === 'open-or-fold' ? { seat: h.heroSeat, hc, cards, spot } : { opener, hc, cards, spot }, answer: act },
+            detail: ok ? undefined : { q: game === 'open-or-fold' ? { seat: h.heroSeat, hc, cards, spot } : game === 'defend-or-fold' ? { opener, hc, cards, spot } : { sid: chartId, hc, cards }, answer: act },
           });
         }
       } else unmatched.push(`${text} (no chart for this preflop line)`);
@@ -217,7 +226,9 @@ export async function scoreHand(h: HHHand): Promise<ReviewedHand> {
     if (headsUp && raises === 0 && a.kind === 'call' && seatOf(a.player) === 'BTN') buttonLimped = true;
     if (a.kind === 'raise') {
       raises++;
+      lastRaiseTo = a.to;
       if (raises === 1) opener = seatOf(a.player);
+      if (raises === 2) threeBettor = seatOf(a.player);
     }
     pot += a.amount;
   }

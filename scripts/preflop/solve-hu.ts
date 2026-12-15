@@ -4,6 +4,8 @@
 // Game: 2 players, 100bb, blinds 0.5/1, no rake, no ante. The small blind is the
 // button: it acts first preflop and last on every later street (in position).
 //   SB: fold, limp (complete to 1bb) or raise to 2.5bb.
+//   Every player who can raise can also shove all-in for 100bb instead; the
+//   other player then folds or calls.
 //   After a limp, BB checks or raises to 4bb; SB folds, calls or 3-bets to 10bb;
 //   BB folds, calls or shoves; SB folds or calls.
 //   After a raise, BB folds, calls or 3-bets to 10bb; SB folds, calls or 4-bets to
@@ -75,14 +77,19 @@ function act(id: string, player: number, entries: [string, Node][]): Act {
 }
 const fold = (invest: [number, number], winner: number): Term => ({ kind: 'term', invest, winner });
 const show = (x: number, pot: PotType): Term => ({ kind: 'term', invest: [x, x], pot });
+/** A shove for 100bb: the other player, who has `has` in, folds or calls. */
+const jam = (id: string, caller: number, has: number): Act =>
+  act(id, caller, [['fold', fold(caller === SB ? [has, STACK] : [STACK, has], caller === SB ? BB : SB)], ['call', show(STACK, 'allin')]]);
 
 const ROOT = act('sb:open', SB, [
   ['fold', fold([0.5, 1], BB)],
   ['limp', act('bb:vs-limp', BB, [
     ['check', show(1, 'srp')],
+    ['allin', jam('sb:vs-limp-shove', SB, 1)],
     ['raise', act('sb:vs-iso', SB, [
       ['fold', fold([1, 4], BB)],
       ['call', show(4, 'srp')],
+      ['allin', jam('bb:vs-iso-shove', BB, 4)],
       ['3bet', act('bb:vs-limp-3bet', BB, [
         ['fold', fold([10, 4], SB)],
         ['call', show(10, '3bp')],
@@ -93,9 +100,11 @@ const ROOT = act('sb:open', SB, [
   ['raise', act('bb:vs-open', BB, [
     ['fold', fold([2.5, 1], SB)],
     ['call', show(2.5, 'srp')],
+    ['allin', jam('sb:vs-3bet-shove', SB, 2.5)],
     ['3bet', act('sb:vs-3bet', SB, [
       ['fold', fold([2.5, 10], BB)],
       ['call', show(10, '3bp')],
+      ['allin', jam('bb:vs-4bet-shove', BB, 10)],
       ['4bet', act('bb:vs-4bet', BB, [
         ['fold', fold([22, 10], SB)],
         ['call', show(22, '4bp')],
@@ -103,6 +112,7 @@ const ROOT = act('sb:open', SB, [
       ])],
     ])],
   ])],
+  ['allin', jam('bb:vs-open-shove', BB, 1)],
 ]);
 
 // ---------- values ----------
@@ -235,14 +245,16 @@ const strat = (id: string, label: string) => {
 };
 
 const SPECS: { id: string; node: string; kind: string; hero: string; title: string; show: string[] }[] = [
-  { id: 'hu-sb-open', node: 'sb:open', kind: 'hu-open', hero: 'SB', title: 'Heads-up: button first in', show: ['raise', 'limp'] },
-  { id: 'hu-bb-vs-limp', node: 'bb:vs-limp', kind: 'hu-vs-limp', hero: 'BB', title: 'Heads-up: BB after a limp', show: ['raise', 'check'] },
-  { id: 'hu-sb-vs-iso', node: 'sb:vs-iso', kind: 'hu-vs-iso', hero: 'SB', title: 'Heads-up: limped, BB raises to 4bb', show: ['3bet', 'call'] },
+  { id: 'hu-sb-open', node: 'sb:open', kind: 'hu-open', hero: 'SB', title: 'Heads-up: button first in', show: ['raise', 'limp', 'allin'] },
+  { id: 'hu-bb-vs-limp', node: 'bb:vs-limp', kind: 'hu-vs-limp', hero: 'BB', title: 'Heads-up: BB after a limp', show: ['raise', 'check', 'allin'] },
+  { id: 'hu-sb-vs-iso', node: 'sb:vs-iso', kind: 'hu-vs-iso', hero: 'SB', title: 'Heads-up: limped, BB raises to 4bb', show: ['3bet', 'call', 'allin'] },
   { id: 'hu-bb-vs-limp-3bet', node: 'bb:vs-limp-3bet', kind: 'hu-vs-3bet', hero: 'BB', title: 'Heads-up: limp-3-bet to 10bb', show: ['allin', 'call'] },
   { id: 'hu-sb-vs-limp-jam', node: 'sb:vs-limp-jam', kind: 'hu-vs-jam', hero: 'SB', title: 'Heads-up: limp-3-bet, BB shoves', show: ['call'] },
-  { id: 'hu-bb-vs-open', node: 'bb:vs-open', kind: 'hu-vs-open', hero: 'BB', title: 'Heads-up: BB vs a 2.5bb open', show: ['3bet', 'call'] },
-  { id: 'hu-sb-vs-3bet', node: 'sb:vs-3bet', kind: 'hu-vs-3bet', hero: 'SB', title: 'Heads-up: button open, BB 3-bets to 10bb', show: ['4bet', 'call'] },
+  { id: 'hu-bb-vs-open', node: 'bb:vs-open', kind: 'hu-vs-open', hero: 'BB', title: 'Heads-up: BB vs a 2.5bb open', show: ['3bet', 'call', 'allin'] },
+  { id: 'hu-sb-vs-3bet', node: 'sb:vs-3bet', kind: 'hu-vs-3bet', hero: 'SB', title: 'Heads-up: button open, BB 3-bets to 10bb', show: ['4bet', 'call', 'allin'] },
   { id: 'hu-bb-vs-4bet', node: 'bb:vs-4bet', kind: 'hu-vs-4bet', hero: 'BB', title: 'Heads-up: BB 3-bet, button 4-bets to 22bb', show: ['5bet', 'call'] },
+  { id: 'hu-bb-vs-4bet-jam', node: 'bb:vs-4bet-shove', kind: 'hu-vs-jam', hero: 'BB', title: 'Heads-up: BB 3-bet, button shoves', show: ['call'] },
+  { id: 'hu-bb-vs-iso-jam', node: 'bb:vs-iso-shove', kind: 'hu-vs-jam', hero: 'BB', title: 'Heads-up: BB raised a limp, button shoves', show: ['call'] },
   { id: 'hu-sb-vs-5bet', node: 'sb:vs-5bet', kind: 'hu-vs-jam', hero: 'SB', title: 'Heads-up: button 4-bet, BB shoves', show: ['call'] },
 ];
 /** Round every action to 5% steps per hand, keeping the total at most 1 (largest remainder). */
@@ -268,7 +280,7 @@ const ev = Object.fromEntries(SPECS.map((s) => {
   return [s.id, Object.fromEntries(a.labels.map((l, j) => [l, v[j].map((x) => Math.round(x * 1000) / 1000)]))];
 }));
 const meta = {
-  format: 'Heads-up NLHE cash, 100bb, blinds 0.5/1, no rake. The button is the small blind. Opens 2.5bb or limp; iso-raise 4bb; 3-bets to 10bb; 4-bets to 22bb; then all-in.',
+  format: 'Heads-up NLHE cash, 100bb, blinds 0.5/1, no rake. The button is the small blind. Opens 2.5bb or limp; iso-raise 4bb; 3-bets to 10bb; 4-bets to 22bb; then all-in. An all-in shove is an option at every raise.',
   source: `Solved by this platform (scripts/preflop/solve-hu.ts, CFR+, ${ITER} iterations) under a model: flops are not played out, each player's share is equity times a realisation factor (the BB, out of position, realises ${OOP_R.srp} of the button's rate in single-raised and limped pots, ${OOP_R['3bp']} in 3-bet pots, ${OOP_R['4bp']} in 4-bet pots). Close to published heads-up charts, not identical to them.`,
   notation: 'postflop-solver range strings; :w is a frequency (5% steps); any hand not listed folds',
   exploitability: `Best-response gain, mbb/hand: SB ${(gains[0] * 1000).toFixed(1)}, BB ${(gains[1] * 1000).toFixed(1)}`,

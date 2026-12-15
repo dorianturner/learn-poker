@@ -109,6 +109,7 @@ function Tree() {
           false,
           <>
             {group(s.n, 'Notes', entries.filter((e) => e.group === 'Notes'))}
+            {[...new Set(entries.map((e) => e.group).filter((g): g is string => !!g && !['Notes', 'Games', 'Pages'].includes(g)))].map((g) => group(s.n, g, entries.filter((e) => e.group === g)))}
             {group(s.n, 'Games', entries.filter((e) => e.group === 'Games'))}
             {group(s.n, 'Pages', entries.filter((e) => e.group === 'Pages'))}
           </>,

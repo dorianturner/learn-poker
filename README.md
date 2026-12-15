@@ -51,7 +51,8 @@ content/curriculum.ts   stages, notes, games, targets and gates: the single sour
                         the tree, the Practice grid and gate checks
 content/notes/*.md      the 24 notes
 content/spots.ts        spot catalogue per game (what Leaks and Today track)
-data/preflop/charts.json  preflop charts (approximate equilibrium, 100bb, 2.5bb opens)
+data/preflop/charts.json  6-max preflop charts, imported from Leakproof (scripts/preflop/import-leakproof.ts)
+data/preflop/solve/       the platform's own 6-max preflop solve, kept as a model reference
 lib/poker/              cards, ranges, 7-card evaluator, textures
 lib/progress/           mastery, spaced repetition, gates, Today: pure functions shared
                         by client and server
@@ -76,7 +77,7 @@ Every decision is written to IndexedDB first, then queued in an outbox and poste
 
 Postflop games read precomputed equilibrium solutions. Nothing is solved in the browser.
 
-- Scenarios: BTN vs BB single-raised pot (40 flops, full flop, turn and river tree), CO vs BB single-raised pot (24 flops, flop decisions) and BTN vs CO 3-bet pot (24 flops, flop decisions). 100bb, no rake, ranges from `data/preflop/charts.json`, sizes as listed on every spot.
+- Scenarios: BTN vs BB single-raised pot (40 flops, full flop, turn and river tree), CO vs BB single-raised pot (24 flops, flop decisions) and BTN vs CO 3-bet pot (24 flops, flop decisions). 100bb, no rake, ranges from the platform's preflop solve at the time (`data/preflop/solve/charts.json`), sizes as listed on every spot.
 - Each flop is solved to about 0.5% of the pot (exploitability is shown on every spot).
 
 To re-solve (needs Rust; about 2 hours on 16 cores, up to 6.5 GB RAM per flop):
@@ -90,7 +91,8 @@ The solver crate uses [postflop-solver](https://github.com/b-inary/postflop-solv
 
 ## Data honesty
 
-- Preflop charts are hand-authored approximations of published equilibrium charts, and every preflop spot says so.
+- 6-max preflop charts come from [Leakproof preflop ranges](https://github.com/a-hanamoto/leakproof-preflop-ranges), game `6max-100bb-norake`, version 1.0.0, licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: converted to this app's chart format (frequencies floored to 4 decimals, an all-in facing an all-in recorded as a call), plus combo-weighted averages for hand-history scoring. The source file is kept at `scripts/preflop/sources/`. These charts carry no EVs, so 6-max preflop games are marked against chart frequency.
+- Heads-up preflop charts and EVs are solved by the platform (`scripts/preflop/solve-hu.ts`).
 - The 3-bet ladder's EV loss is an estimate from chart frequencies, labelled as one.
 - Imported hands are matched to the nearest solved spot by position, pot type and board texture. The review says what each decision was matched to. Turn and river decisions from imports are listed but not scored.
 - Win rates are always shown with a 95% interval.

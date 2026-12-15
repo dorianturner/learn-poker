@@ -14,15 +14,33 @@ export interface Chart {
   title: string;
   /** action -> class -> frequency; "fold" is the remainder */
   actions: Record<string, Range>;
+  /** 6-max charts (imported): the line, sizes and links between decisions */
+  line?: string;
+  pot?: number;
+  toCall?: number;
+  /** chips the hero already has in */
+  invested?: number;
+  /** action -> button label with its size */
+  labels?: Record<string, string>;
+  /** how often the hero's own earlier actions bring each class here (absent: every class) */
+  reach?: Range;
+  /** the villain's last decision and action (its range here) */
+  villainFrom?: { chart: string; action: string } | null;
+  /** the villain's next decision after each of our raises */
+  next?: Record<string, string>;
+  /** an average over several spots (for the hand-history scorer only) */
+  aggregate?: boolean;
 }
 
 export const PREFLOP_META = data.meta;
 
 export const HU_META = hu.meta;
 
-export const CHARTS: Chart[] = [...data.charts, ...hu.charts].map((c) => ({
+type RawChart = Omit<Chart, 'actions' | 'reach'> & { actions: Record<string, string>; reach?: string };
+export const CHARTS: Chart[] = ([...data.charts, ...hu.charts] as unknown as RawChart[]).map((c) => ({
   ...c,
-  actions: Object.fromEntries(Object.entries(c.actions).map(([a, s]) => [a, parseRange(s as string)])),
+  actions: Object.fromEntries(Object.entries(c.actions).map(([a, s]) => [a, parseRange(s)])),
+  reach: c.reach === undefined ? undefined : parseRange(c.reach),
 }));
 
 export const chartById = (id: string) => {
@@ -43,10 +61,10 @@ export function strategyFor(chart: Chart, hc: HandClass): Record<string, number>
   return out;
 }
 
-/** The range that takes an action (e.g. the BB calling range vs a BTN open). */
+/** The hands that reach this chart and take `action` (frequencies times the stored reach, if any). */
 export function actionRange(chart: Chart, action: string): Range {
-  if (action === 'fold') {
-    return Object.fromEntries(ALL_CLASSES.map((hc) => [hc, strategyFor(chart, hc).fold]));
-  }
-  return chart.actions[action];
+  const reach = chart.reach;
+  return Object.fromEntries(
+    ALL_CLASSES.map((hc) => [hc, (reach ? reach[hc] ?? 0 : 1) * (strategyFor(chart, hc)[action] ?? 0)]).filter(([, w]) => (w as number) > 0),
+  );
 }

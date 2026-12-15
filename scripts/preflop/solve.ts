@@ -20,7 +20,8 @@
 // less; suited, connected hands and pairs a little more. 3-way equity is estimated
 // from pairwise equities.
 //
-// Writes data/preflop/charts.json and data/preflop/solve-report.json.
+// Writes data/preflop/solve/ (charts.json, ev.json, solve-report.json): a model
+// reference only. The app's 6-max charts come from scripts/preflop/import-leakproof.ts.
 // Run: npx tsx scripts/preflop/solve.ts [iterations]
 import fs from 'node:fs';
 import { classCombos } from '@/lib/poker/range';
@@ -33,7 +34,7 @@ const STACK = 100;
 type PotType = 'srp' | '3bp' | '4bp' | 'allin';
 const [oS, o3, o4] = (process.env.PF_OOP ?? '0.85,0.8,0.85').split(',').map(Number);
 const OOP_R: Record<PotType, number> = { srp: oS, '3bp': o3, '4bp': o4, allin: 1 };
-const OUT = process.env.PF_OUT ?? 'data/preflop';
+const OUT = process.env.PF_OUT ?? 'data/preflop/solve';
 const G = Number(process.env.PF_G ?? 0.5), L = Number(process.env.PF_L ?? 0.5);
 // G in 3-bet and 4-bet pots: at a low stack-to-pot ratio weak hands realise even less
 const G3 = Number(process.env.PF_G3 ?? 1.5);

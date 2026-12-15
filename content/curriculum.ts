@@ -32,6 +32,8 @@ export interface PageMeta {
   id: string;
   title: string;
   href: string;
+  /** folder in the tree (default: Pages) */
+  group?: string;
 }
 
 export interface Stage {
@@ -51,13 +53,14 @@ export const GAMES: GameMeta[] = [
 
   { id: 'open-or-fold', title: 'Open or fold', stage: 2, type: 'sprint', seconds: 60, line: 'Folded to you: raise or fold.', target: { kind: 'points', value: 30 }, scoredBy: 'Points' },
   { id: 'defend-or-fold', title: 'Defend or fold', stage: 2, type: 'sprint', seconds: 60, line: 'In the big blind against an open: fold, call or 3-bet.', target: { kind: 'points', value: 25 }, scoredBy: 'Points' },
-  { id: '3bet-ladder', title: '3-bet ladder', stage: 2, type: 'round', line: 'Climb a preflop sequence: fold, call, 3-bet or 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
-  { id: 'seat-utg', title: 'UTG preflop', stage: 2, type: 'round', line: 'Every UTG decision: open, and facing a 3-bet from each seat.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
-  { id: 'seat-hj', title: 'HJ preflop', stage: 2, type: 'round', line: 'Every hijack decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
-  { id: 'seat-co', title: 'CO preflop', stage: 2, type: 'round', line: 'Every cutoff decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
-  { id: 'seat-btn', title: 'BTN preflop', stage: 2, type: 'round', line: 'Every button decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
-  { id: 'seat-sb', title: 'SB preflop', stage: 2, type: 'round', line: 'Every small blind decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
-  { id: 'seat-bb', title: 'BB preflop', stage: 2, type: 'round', line: 'Every big blind decision: defend against each seat, then face a 4-bet.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: '3bet-ladder', title: '3-bet ladder', stage: 2, type: 'round', line: 'After the open, from every seat: facing opens, 3-bets, 4-bets and shoves.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy' },
+  { id: 'preflop-any', title: 'Preflop: any seat', stage: 2, type: 'round', line: 'A random seat and spot from the 6-max charts: make the play.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
+  { id: 'seat-utg', title: 'UTG preflop', stage: 2, type: 'round', line: 'Every UTG decision: open, then face 3-bets and shoves.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
+  { id: 'seat-hj', title: 'HJ preflop', stage: 2, type: 'round', line: 'Every hijack decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
+  { id: 'seat-co', title: 'CO preflop', stage: 2, type: 'round', line: 'Every cutoff decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
+  { id: 'seat-btn', title: 'BTN preflop', stage: 2, type: 'round', line: 'Every button decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
+  { id: 'seat-sb', title: 'SB preflop', stage: 2, type: 'round', line: 'Every small blind decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
+  { id: 'seat-bb', title: 'BB preflop', stage: 2, type: 'round', line: 'Every big blind decision: defend against each seat, then face a 4-bet.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
 
   { id: 'btn-vs-bb-flop', title: 'C-bet or check', stage: 3, type: 'round', line: 'You opened, the big blind called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
   { id: 'bb-vs-cbet', title: 'Defend vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
@@ -71,8 +74,8 @@ export const GAMES: GameMeta[] = [
   { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true },
 
   { id: 'hu-preflop', title: 'Heads-up preflop', stage: 8, type: 'round', line: 'Two players: every preflop decision from the button and the big blind.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
-  { id: 'hu-btn', title: 'Heads-up button', stage: 8, type: 'round', line: 'Every decision on the heads-up button: open or limp, then face raises.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
-  { id: 'hu-bb', title: 'Heads-up big blind', stage: 8, type: 'round', line: 'Every decision in the heads-up big blind: limps, raises and 4-bets.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'hu-btn', title: 'Heads-up button', stage: 2, type: 'round', line: 'Every decision on the heads-up button: open or limp, then face raises.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
+  { id: 'hu-bb', title: 'Heads-up big blind', stage: 2, type: 'round', line: 'Every decision in the heads-up big blind: limps, raises and shoves.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
   { id: 'hu-cbet', title: 'Heads-up c-bet', stage: 8, type: 'round', line: 'You raised the button, the BB called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
   { id: 'hu-defend', title: 'Heads-up defend', stage: 8, type: 'round', line: 'In the big blind facing the button’s c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true },
 
@@ -114,7 +117,11 @@ export const STAGES: Stage[] = [
   { n: 1, id: 'foundations', name: 'Foundations', focus: 'Hand rankings, pot odds, outs and combos until they are instant.', notes: notesOf(1), games: gamesOf(1) },
   {
     n: 2, id: 'preflop', name: 'Preflop', focus: 'Open, defend and 3-bet from charts you can paint from memory.', notes: notesOf(2), games: gamesOf(2),
-    pages: [{ id: 'preflop-charts', title: 'Preflop charts', href: '/charts' }],
+    pages: [
+      ...(['utg', 'hj', 'co', 'btn', 'sb', 'bb'] as const).map((k) => ({ id: `chart-${k}`, title: `${k.toUpperCase()} chart`, href: `/charts/${k}`, group: '6-max' })),
+      { id: 'chart-hu-btn', title: 'Button chart', href: '/charts/hu-btn', group: 'Heads-up' },
+      { id: 'chart-hu-bb', title: 'Big blind chart', href: '/charts/hu-bb', group: 'Heads-up' },
+    ],
   },
   { n: 3, id: 'flop', name: 'Flop', focus: 'Read range and nut advantage, then c-bet and defend by texture.', notes: notesOf(3), games: gamesOf(3) },
   { n: 4, id: 'turn-and-river', name: 'Turn and river', focus: 'Barrel the right cards, bluff with blockers, catch bluffs at the right price.', notes: notesOf(4), games: gamesOf(4) },
@@ -130,7 +137,7 @@ export const STAGES: Stage[] = [
   },
   {
     n: 8, id: 'heads-up', name: 'Heads-up', focus: 'Two players: play almost every hand, defend wide, and use position.', notes: notesOf(8), games: gamesOf(8),
-    pages: [{ id: 'hu-charts', title: 'Heads-up charts', href: '/charts?seat=hu-btn' }],
+
   },
 ];
 
@@ -174,7 +181,7 @@ export const TREE_ENTRIES: TreeEntry[] = [
   ...STAGES.flatMap((s) => [
     ...s.notes.map((id) => ({ kind: 'note' as const, id, title: noteById(id)!.title, href: noteHref(id), stage: s.n, group: 'Notes' })),
     ...s.games.map((id) => ({ kind: 'game' as const, id, title: gameById(id)!.title, href: gameHref(id), stage: s.n, group: 'Games' })),
-    ...(s.pages ?? []).map((p) => ({ kind: 'page' as const, id: p.id, title: p.title, href: p.href, stage: s.n, group: 'Pages' })),
+    ...(s.pages ?? []).map((p) => ({ kind: 'page' as const, id: p.id, title: p.title, href: p.href, stage: s.n, group: p.group ?? 'Pages' })),
   ]),
   ...REVIEW_PAGES.map((p) => ({ kind: 'page' as const, id: p.id, title: p.title, href: p.href, stage: 'review' as const })),
 ];

@@ -28,6 +28,21 @@ export function StageBody({ n }: { n: number }) {
             </li>
           ))}
         </ul>
+        {[...new Set((s.pages ?? []).map((p) => p.group).filter((g): g is string => !!g))].map((g) => (
+          <div key={g}>
+            <h4 style={{ marginTop: 'var(--s3)' }}>{g}</h4>
+            <ul className="list">
+              {(s.pages ?? []).filter((p) => p.group === g).map((p) => (
+                <li key={p.id}>
+                  <Link href={p.href} className="row" style={{ paddingLeft: 0 }}>
+                    <Icon name="file-text" />
+                    <span className="label">{p.title}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
       <div>
         <h4>{s.games.length ? 'Play' : 'Pages'}</h4>
@@ -44,7 +59,7 @@ export function StageBody({ n }: { n: number }) {
               </li>
             );
           })}
-          {(s.pages ?? []).map((p) => (
+          {(s.pages ?? []).filter((p) => !p.group).map((p) => (
             <li key={p.id}>
               <Link href={p.href} className="row" style={{ paddingLeft: 0 }}>
                 <Icon name="file-text" />

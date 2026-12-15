@@ -33,4 +33,4 @@ Ranges are wide, so any pair is worth more than at a 6-max table, and top pair i
 
 ## Play it
 
-Heads-up preflop drills every decision from both seats; Heads-up button and Heads-up big blind drill one seat at a time, and the [Heads-up charts](/charts?seat=hu-btn) show both seats' ranges. Heads-up c-bet and Heads-up defend play the flop from each side.
+Heads-up preflop drills every decision from both seats; Heads-up button and Heads-up big blind drill one seat at a time, and the heads-up charts for the [button](/charts/hu-btn) and [big blind](/charts/hu-bb) show both seats' ranges. Heads-up c-bet and Heads-up defend play the flop from each side.

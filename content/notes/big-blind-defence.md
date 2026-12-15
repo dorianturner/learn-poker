@@ -39,4 +39,4 @@ Call. Against a UTG open, J6s has about 31% equity against a much stronger range
 
 ## Play it
 
-Defend or fold puts you in the big blind facing opens from each seat. Fold, call or 3-bet. BB preflop adds the 4-bets you face after 3-betting, and the [Preflop charts](/charts?seat=bb) page shows the full defending range against every seat.
+Defend or fold puts you in the big blind facing opens from each seat. Fold, call or 3-bet. BB preflop adds the 4-bets you face after 3-betting, and the [BB chart](/charts/bb) shows the full defending range against every seat.

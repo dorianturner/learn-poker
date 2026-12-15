@@ -31,4 +31,4 @@ Reverse it: you open **K♦ T♣** from the cutoff and the button 3-bets. KTo is
 
 ## Play it
 
-3-bet ladder walks through preflop sequences with sizes: fold, call or raise at each step. The seat games (UTG preflop to BB preflop) drill one seat at a time, and the [Preflop charts](/charts) page has every 3-bet and 4-bet chart.
+3-bet ladder walks through preflop sequences with sizes: fold, call or raise at each step. The seat games (UTG preflop to BB preflop) drill one seat at a time, and the [6-max charts](/charts) have every 3-bet, 4-bet and shove chart for each seat. Preflop: any seat mixes every spot from every seat.

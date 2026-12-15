@@ -30,7 +30,8 @@ const game: GameImpl<Q> = {
     };
   },
   View({ q, submit, locked }) {
-    const size = q.opener === 'SB' ? '3bb' : '2.5bb';
+    const size = chartFor(q.opener).line?.split(' ').pop() ?? '2.5bb';
+    const labels = chartFor(q.opener).labels ?? {};
     return (
       <>
         <p className="q" style={{ textAlign: 'center' }}>{q.opener} opens to {size}{q.opener === 'SB' ? '' : ', the small blind folds'}. You are in the big blind.</p>
@@ -39,8 +40,8 @@ const game: GameImpl<Q> = {
           enabled={!locked}
           actions={[
             { label: 'Fold', key: '1', alt: ['F'], onPress: () => submit('fold') },
-            { label: 'Call', key: '2', alt: ['C'], onPress: () => submit('call') },
-            { label: '3-bet', key: '3', alt: ['R'], onPress: () => submit('3bet'), primary: true },
+            { label: labels.call ?? 'Call', key: '2', alt: ['C'], onPress: () => submit('call') },
+            { label: labels['3bet'] ?? '3-bet', key: '3', alt: ['R'], onPress: () => submit('3bet'), primary: true },
           ]}
         />
       </>
