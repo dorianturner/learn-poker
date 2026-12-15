@@ -22,16 +22,21 @@ had no branch protection, and agents acted with the owner's admin rights.
 3. **A ruleset on `main` with no bypass actors** requires a PR, two approvals on the latest
    push (stale approvals dismissed), the `check`, `pr-rules` and both review checks, and squash
    merge. When all of that holds, GitHub auto-merges.
-4. **Protected files remain the one human gate.** A PR touching a path in
-   `scripts/check/protected.mjs` also needs the `owner-approved` label, accepted only when the
-   owner added it after the latest push. These files define what "correct" means, so bots don't
-   approve changes to the rules that govern bots.
+4. **Architectural changes are the one human gate.** A PR touching a path in `ARCHITECTURAL`
+   (`scripts/check/protected.mjs`: the architecture doc, decision records, module boundaries,
+   `package.json`, schema and migrations) also needs the `owner-approved` label, accepted only
+   when the owner added it after the latest push. The rest of `PROTECTED` (rules, CI, check
+   scripts, contract tests) is guarded by the bots: the *guard* reviewer applies a stricter bar
+   to those files and blocks any change that loosens a check, and CI runs the check scripts from
+   the base branch, so a PR can't change the rules it is judged by.
 5. Agents never add labels, approve, or merge without auto-merge.
 
 ## Consequences
 
-- Ordinary PRs merge with no human involved; the owner's attention goes to protected changes
-  and the weekly audit of random merged PRs.
+- Ordinary PRs merge with no human involved; the owner's attention goes to architectural
+  changes and the weekly audit of random merged PRs.
+- Bots judge changes to the rules that govern bots. The guard reviewer's stricter bar and the
+  base-branch check scripts are what stop an agent loosening a check; the audit is the backstop.
 - Review quality rests on the two reviewers and on CI. Taste-log entries become `REVIEW.md`
   rules or checks, as before.
 - AI review runs on the owner's Claude subscription; when its usage limit is hit, PRs wait.
