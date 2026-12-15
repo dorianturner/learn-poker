@@ -5,13 +5,13 @@
 import fs from 'node:fs';
 
 const DOCS = ['AGENTS.md', 'docs/ARCHITECTURE.md', 'REVIEW.md'];
-const TOP = /^(app|components|lib|content|data|db|drizzle|scripts|sw|tests|docs|public|styles|\.github)\/|^[\w.-]+\.(ts|tsx|mjs|cjs|json|md)$/;
+const TOP = /^(app|components|lib|content|data|db|drizzle|scripts|sw|tests|docs|public|styles|\.github)\/|^[\w .-]+\.(ts|tsx|mjs|cjs|json|md)$/;
 
 const missing = [];
 for (const doc of DOCS) {
   if (!fs.existsSync(doc)) continue;
   const text = fs.readFileSync(doc, 'utf8');
-  for (const [, raw] of text.matchAll(/`([^`\s]+)`/g)) {
+  for (const [, raw] of text.matchAll(/`([^`\n]+)`/g)) {
     const p = raw.replace(/[),.:;]+$/, '');
     if (!TOP.test(p) || /[*[\]{}<>]/.test(p) || p.startsWith('node_modules/')) continue;
     if (!fs.existsSync(p)) missing.push(`  ${doc}: \`${p}\``);
