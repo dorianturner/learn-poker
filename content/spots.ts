@@ -16,7 +16,7 @@ export const HRD_CATS: [string, string][] = [
 export const POT_SIZES = [25, 33, 50, 66, 75, 100, 125, 150, 200];
 export const OUTS_KINDS: [string, string][] = [['flush', 'Flush draws'], ['straight', 'Straight draws'], ['combo', 'Combo draws'], ['made', 'Improving a made hand'], ['overcards', 'Overcards and backdoors']];
 export const RFI_SEATS = ['UTG', 'HJ', 'CO', 'BTN', 'SB'];
-export const LADDER_KINDS: [string, string][] = [['vs-open', 'Facing an open'], ['vs-3bet', 'Facing a 3-bet'], ['vs-4bet', 'Facing a 4-bet']];
+export const LADDER_KINDS: [string, string][] = [['vs-open', 'Facing an open'], ['vs-3bet', 'Facing a 3-bet'], ['vs-4bet', 'Facing a 4-bet or a shove']];
 export const TENDENCIES: [string, string][] = [
   ['under-bluffs-river', 'Bluffs rivers half as often as equilibrium'],
   ['over-calls-river', 'Calls river bets far too often'],
@@ -24,16 +24,18 @@ export const TENDENCIES: [string, string][] = [
 ];
 
 // Seat games: which kinds of decision each seat faces (checked against lib/poker/situations in tests).
-const GROUP_TEXT: Record<string, string> = { open: 'first in', 'vs-open': 'facing an open', 'vs-3bet': 'facing a 3-bet', 'vs-4bet': 'facing a 4-bet' };
+const GROUP_TEXT: Record<string, string> = { open: 'first in', 'vs-open': 'facing an open', 'vs-3bet': 'facing a 3-bet', 'vs-4bet': 'facing a 4-bet', 'vs-allin': 'facing an all-in' };
+const ALL5 = ['open', 'vs-open', 'vs-3bet', 'vs-4bet', 'vs-allin'];
 export const SEAT_GAME_GROUPS: Record<string, [string, string[]]> = {
-  'seat-utg': ['UTG', ['open', 'vs-3bet']],
-  'seat-hj': ['HJ', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
-  'seat-co': ['CO', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
-  'seat-btn': ['BTN', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
-  'seat-sb': ['SB', ['open', 'vs-open', 'vs-3bet', 'vs-4bet']],
-  'seat-bb': ['BB', ['vs-open', 'vs-4bet']],
-  'hu-btn': ['HU button', ['open', 'vs-3bet', 'vs-4bet']],
-  'hu-bb': ['HU big blind', ['vs-open', 'vs-3bet', 'vs-4bet']],
+  'seat-utg': ['UTG', ['open', 'vs-3bet', 'vs-allin']],
+  'seat-hj': ['HJ', ALL5],
+  'seat-co': ['CO', ALL5],
+  'seat-btn': ['BTN', ALL5],
+  'seat-sb': ['SB', ALL5],
+  'seat-bb': ['BB', ['vs-open', 'vs-4bet', 'vs-allin']],
+  'hu-btn': ['HU button', ['open', 'vs-3bet', 'vs-allin']],
+  'hu-bb': ['HU big blind', ['vs-open', 'vs-3bet', 'vs-allin']],
+  'preflop-any': ['Any seat', ALL5],
 };
 const seatSpots = (game: string) => {
   const [seat, groups] = SEAT_GAME_GROUPS[game];
@@ -55,7 +57,7 @@ const ALL_SPOTS: SpotDef[] = [
   ...list('bluff-catcher', [['75', 'Facing 75% river bet'], ['150', 'Facing 150% river bet']]),
   ...fc('3bet-pot-flop', '3-bet pot flop'),
   ...list('exploit-mode', TENDENCIES),
-  ...list('hu-preflop', [['sb-open', 'HU button first in'], ['bb-vs-limp', 'HU BB vs a limp'], ['bb-vs-open', 'HU BB vs a raise'], ['sb-vs-iso', 'HU button limp, facing a raise'], ['sb-vs-3bet', 'HU button facing a 3-bet'], ['bb-vs-limp-3bet', 'HU BB facing a limp-3-bet'], ['bb-vs-4bet', 'HU BB facing a 4-bet'], ['sb-vs-5bet', 'HU button facing a shove'], ['sb-vs-limp-jam', 'HU button limp-3-bet, facing a shove']]),
+  ...list('hu-preflop', [['sb-open', 'HU button first in'], ['bb-vs-limp', 'HU BB vs a limp'], ['bb-vs-open', 'HU BB vs a raise'], ['sb-vs-iso', 'HU button limp, facing a raise'], ['sb-vs-3bet', 'HU button facing a 3-bet'], ['bb-vs-limp-3bet', 'HU BB facing a limp-3-bet'], ['sb-vs-limp-jam', 'HU button limp-3-bet, facing a shove'], ['bb-vs-4bet-jam', 'HU BB 3-bet, facing a shove']]),
   ...fc('hu-cbet', 'Heads-up c-bet'),
   ...fc('hu-defend', 'Heads-up defend vs c-bet'),
 ];

@@ -4,20 +4,20 @@
 import { chartById, strategyFor } from '@/lib/poker/preflop';
 import { RANKS } from '@/lib/poker/cards';
 import { ALL_CLASSES, classCombos, type HandClass, type Range } from '@/lib/poker/range';
-import { actionShares, foldThrough, lineRange, reachOf, seatName, type Situation } from '@/lib/poker/situations';
+import { actionShares, foldThrough, lineRange, reachOf, replyReach, seatName, type Situation } from '@/lib/poker/situations';
 
 export interface PreflopData {
-  /** chart id -> action -> EV in bb per class (ALL_CLASSES order), from the start of the hand */
+  /** chart id -> action -> EV in bb per class (ALL_CLASSES order), from the start of the hand. Heads-up only. */
   ev: Record<string, Record<string, number[]>>;
   eq: number[];
   pairs: number[];
 }
 
 let cached: Promise<PreflopData> | null = null;
-/** EV and equity tables (about 500 KB): loaded only by the pages that explain hands. */
+/** Equity tables (about 300 KB) and the heads-up EVs: loaded only by the pages that explain hands. */
 export function loadPreflopData(): Promise<PreflopData> {
-  cached ??= Promise.all([import('@/data/preflop/ev.json'), import('@/data/preflop/hu-ev.json'), import('@/data/preflop/equity.json')]).then(([a, b, e]) => ({
-    ev: { ...(a.default.ev as PreflopData['ev']), ...(b.default.ev as PreflopData['ev']) },
+  cached ??= Promise.all([import('@/data/preflop/hu-ev.json'), import('@/data/preflop/equity.json')]).then(([b, e]) => ({
+    ev: b.default.ev as PreflopData['ev'],
     eq: e.default.eq as number[],
     pairs: e.default.pairs as number[],
   }));
@@ -30,12 +30,17 @@ const pct = (x: number) => `${Math.round(x * 100)}%`;
 const bb = (x: number) => `${Math.abs(x) < 0.005 ? '0.00' : x.toFixed(2)}bb`;
 
 export const ACTION_WORD: Record<string, string> = { fold: 'fold', call: 'call', raise: 'raise', limp: 'limp', check: 'check', '3bet': '3-bet', '4bet': '4-bet', '5bet': 'go all-in', allin: 'go all-in' };
+/** third person: "3-bets", "goes all-in" */
+/** an action as the object of "less than": "going all-in", "call" */
+const actionNoun = (a: string) => (a === 'allin' || a === '5bet' ? 'going all-in' : ACTION_WORD[a]);
+export const actionVerb = (a: string) => (a === 'allin' || a === '5bet' ? 'goes all-in' : `${ACTION_WORD[a]}s`);
 export const ACTION_NAME: Record<string, string> = { fold: 'Fold', call: 'Call', raise: 'Raise', limp: 'Limp', check: 'Check', '3bet': '3-bet', '4bet': '4-bet', '5bet': 'All-in', allin: 'All-in' };
 const AGGRO = new Set(['raise', '3bet', '4bet', '5bet', 'allin']);
 
 export function evOf(d: PreflopData, chart: string, hc: HandClass, action: string): number {
   return d.ev[chart]?.[action]?.[IDX.get(hc)!] ?? 0;
 }
+export const hasEv = (d: PreflopData, chart: string) => !!d.ev[chart];
 
 /** All-in equity of a class against a weighted range, with card removal. */
 export function equityVs(d: PreflopData, hc: HandClass, r: Range): number {
@@ -118,7 +123,7 @@ export function familyLine(s: Situation, hc: HandClass): string {
     members = RANKS_DESC.filter((r) => rv(r) < rv(a)).map((r) => a + r + k);
   }
   const tag = (h: HandClass) => {
-    if (s.reach.length && (reach[h] ?? 0) < 0.05) return 'out';
+    if ((reach[h] ?? 0) < 0.05) return 'out';
     const st = strategyFor(chart, h);
     const top = Object.entries(st).sort((x, y) => y[1] - x[1])[0];
     return top[1] >= 0.6 ? top[0] : 'mix';
@@ -138,8 +143,9 @@ export function familyLine(s: Situation, hc: HandClass): string {
 export interface PreflopWhy {
   /** chart frequencies, fold included */
   freqs: Record<string, number>;
-  /** EV of each action in bb, from the start of the hand */
-  evs: Record<string, number>;
+  /** EV of each action in bb from the start of the hand (heads-up only; null for the 6-max charts) */
+  evs: Record<string, number> | null;
+  /** the best play: highest EV, or the chart's most frequent action */
   best: string;
   /** whole-range plan at this spot */
   range: string;
@@ -147,23 +153,25 @@ export interface PreflopWhy {
   /** one line per action: what it costs and gets */
   perAction: Record<string, string>;
   family: string;
-  /** set when two actions earn about the same */
+  /** set when the chart mixes two actions */
   mixed: string | null;
 }
 
 export function explain(d: PreflopData, s: Situation, hc: HandClass): PreflopWhy {
   const chart = chartById(s.id);
   const freqs = strategyFor(chart, hc);
-  const evs = Object.fromEntries(s.actions.map((a) => [a, evOf(d, s.id, hc, a)]));
-  const best = s.actions.reduce((b, a) => (evs[a] > evs[b] ? a : b), s.actions[0]);
-  const reach = reachOf(s);
-  const shares = actionShares(s.id, s.reach.length ? reach : Object.fromEntries(ALL_CLASSES.map((h) => [h, 1])));
+  const evs = hasEv(d, s.id) ? Object.fromEntries(s.actions.map((a) => [a, evOf(d, s.id, hc, a)])) : null;
+  const best = evs
+    ? s.actions.reduce((b, a) => (evs[a] > evs[b] ? a : b), s.actions[0])
+    : s.actions.reduce((b, a) => ((freqs[a] ?? 0) > (freqs[b] ?? 0) ? a : b), s.actions[0]);
+  const shares = actionShares(s.id, reachOf(s));
   const vill = s.villain ? seatName(s.villain) : '';
   const villR = s.villainRange.length ? lineRange(s.villainRange) : null;
+  const src = s.table === 'hu' ? 'the solver' : 'the chart';
 
   // whole range
-  const plan = s.actions.filter((a) => (shares[a] ?? 0) >= 0.005).map((a) => `${ACTION_WORD[a]}s ${pct(shares[a])}`);
-  const who = s.table === 'hu' ? `the ${s.hero}` : s.hero === 'SB' ? 'the small blind' : s.hero === 'BB' ? 'the big blind' : `the ${s.hero}`;
+  const plan = s.actions.filter((a) => (shares[a] ?? 0) >= 0.005).map((a) => `${actionVerb(a)} ${pct(shares[a])}`);
+  const who = s.table === 'hu' ? `the ${s.hero}` : s.hero === 'UTG' ? 'UTG' : `the ${seatName(s.hero)}`;
   let range: string;
   if (s.group === 'open') {
     const ft = foldThrough(s);
@@ -171,11 +179,11 @@ export function explain(d: PreflopData, s: Situation, hc: HandClass): PreflopWhy
       ? `Heads-up the button plays almost every hand: it ${plan.join(', ')}. The big blind folds ${pct(ft)} to a raise.`
       : `First in, ${who} ${plan.join(' and ')} of hands. ${s.behind.length} player${s.behind.length === 1 ? '' : 's'} left to act${s.hero === 'BTN' ? ', and only the blinds, who are out of position after the flop' : ''}; everyone folds about ${pct(ft)} of the time, which wins the 1.5bb blinds at once.`;
   } else {
-    const of = s.reach.length ? `Of the hands that get here, ${who}` : `${who[0].toUpperCase()}${who.slice(1)}`;
-    const posNote = s.heroIP === null ? '' : s.heroIP ? ` You will be in position after the flop.` : ` You will be out of position after the flop, which makes every call worth less.`;
-    const flatNote = s.table === '6max' && s.group === 'vs-open' && s.hero !== 'BB' && (shares.call ?? 0) < 0.03
-      ? ' With players still to act behind you, flatting invites a squeeze and plays a capped range, so this seat 3-bets or folds.'
-      : s.hero === 'BB' && s.group === 'vs-open' && s.table === '6max' ? ' You already have 1bb in and close the action, so the price is good.' : '';
+    const of = s.group === 'vs-open' && s.table === '6max' ? `${who[0].toUpperCase()}${who.slice(1)}` : `Of the hands that get here, ${who}`;
+    const posNote = s.heroIP === null || s.group === 'vs-allin' ? '' : s.heroIP ? ' You will be in position after the flop.' : ' You will be out of position after the flop, which makes every call worth less.';
+    const flatNote = s.table === '6max' && s.group === 'vs-open' && s.hero !== 'BB' && (shares.call ?? 0) < 0.005
+      ? ' With players still to act behind you, a flat call invites a squeeze and plays a capped range, so this seat 3-bets or folds.'
+      : s.hero === 'BB' && s.group === 'vs-open' ? ' You already have 1bb in and close the action, so the price is good.' : '';
     range = `${of} ${plan.join(', ')}.${flatNote}${posNote}`;
   }
 
@@ -183,51 +191,71 @@ export function explain(d: PreflopData, s: Situation, hc: HandClass): PreflopWhy
   const perAction: Record<string, string> = {};
   const vsVill = villR ? equityVs(d, hc, villR) : null;
   for (const a of s.actions) {
-    const diff = evs[a] - evs[best];
-    const gain = evs[a] - (evs.fold ?? evs[a]);
-    const tail = a === best ? (a === 'fold' || Math.abs(gain) < 0.005 ? 'Best play.' : `Best play: ${bb(gain)} more than folding.`) : `Earns ${bb(-diff)} less than ${ACTION_WORD[best]}.`;
+    let tail: string;
+    if (evs) {
+      const diff = evs[a] - evs[best];
+      const gain = evs[a] - (evs.fold ?? evs[a]);
+      tail = a === best ? (a === 'fold' || Math.abs(gain) < 0.005 ? 'Best play.' : `Best play: ${bb(gain)} more than folding.`) : `Earns ${bb(-diff)} less than ${actionNoun(best)}.`;
+    } else {
+      const f = freqs[a] ?? 0;
+      tail = f >= 0.995 ? 'The chart always does this.' : f <= 0.005 ? 'The chart never does this.' : `The chart does this ${pct(f)} of the time.`;
+    }
     let line = '';
     if (a === 'fold') {
-      const sunk = -(evs.fold ?? 0);
+      const sunk = evs ? -(evs.fold ?? 0) : s.invested;
       line = sunk < 0.01 ? 'Folding costs nothing: you have not put anything in.' : `Folding loses the ${bb(sunk)} already in and nothing more.`;
     } else if (a === 'call' || a === 'limp' || a === 'check') {
       if (a === 'check') line = `Checking sees a free flop with ${pct(vsVill ?? 0.5)} equity against the limping range.`;
-      else if (a === 'limp') {
+      else if (a === 'limp' && s.table === '6max') {
+        line = s.hero === 'SB'
+          ? `Limping (completing to 1bb) lets the big blind check and see a flop with any two cards, or raise you while you are out of position. Some published charts do limp a part of the small blind range; these charts raise or fold instead, which wins the pot at once ${pct(foldThrough(s))} of the time.`
+          : `Limping (calling 1bb first in) wins nothing at once, invites the players behind to raise or call cheaply, and gives up the initiative. Raise the hands worth playing and fold the rest.`;
+      } else if (a === 'limp') {
         const iso = actionShares('hu-bb-vs-limp', lineRange([{ chart: 'hu-sb-open', action: 'limp' }]));
         line = `Limping puts in 0.5bb more; the big blind checks ${pct(iso.check ?? 0)} and raises ${pct(iso.raise ?? 0)} of the time against limps, so weak hands still see cheap flops.`;
       } else {
         const need = s.toCall / s.potIfCall;
-        const allIn = s.potIfCall >= 199;
-        line = `Calling ${s.toCall}bb to make a ${s.potIfCall}bb pot needs ${pct(need)} equity; ${hc} has ${pct(vsVill ?? 0.5)} against the ${vill}'s range${allIn ? ', and with no more betting that is all that counts' : s.heroIP ? ', and in position it keeps more of it' : ', but out of position it realises less of that'}.`;
+        const allIn = s.group === 'vs-allin' || s.potIfCall >= 199;
+        line = `Calling ${s.toCall}bb to make ${/^(8|11|18|8\d)(\.|$)/.test(String(s.potIfCall)) ? 'an' : 'a'} ${s.potIfCall}bb pot needs ${pct(need)} equity; ${hc} has ${pct(vsVill ?? 0.5)} against the ${vill}'s range${allIn ? ', and with no more betting that is all that counts' : s.heroIP ? ', and in position it keeps more of it' : ', but out of position it realises less of that'}.`;
       }
     } else if (AGGRO.has(a)) {
-      if (s.group === 'open' && s.table === '6max') {
+      const reply = s.replies[a];
+      const jam = a === 'allin' || a === '5bet';
+      if (jam && !reply) {
+        const win = s.pot;
+        line = `Going all-in risks ${bb(100 - s.invested)} more to win the ${bb(win)} in the pot. The hands you beat fold and the hands that call have you beaten or flipping${villR ? `: ${hc} has ${pct(vsVill ?? 0.5)} against the ${vill}'s whole range, and less against the part that calls` : ''}. A smaller raise gets the same folds for far less.`;
+      } else if (s.group === 'open' && s.table === '6max') {
         const bbDef = lineRange([{ chart: `bb-vs-${s.hero.toLowerCase()}`, action: 'call' }]);
         line = `Raising wins the blinds ${pct(foldThrough(s))} of the time; when the big blind calls, ${hc} has ${pct(equityVs(d, hc, bbDef))} against its calling range.`;
-      } else if (s.response) {
-        const rr = lineRange(s.response.reach);
-        const resp = actionShares(s.response.chart, rr);
-        const rc = chartById(s.response.chart);
+      } else if (reply) {
+        const rr = replyReach(reply);
+        const resp = actionShares(reply.chart, rr);
+        const rc = chartById(reply.chart);
         const cont: Range = Object.fromEntries(ALL_CLASSES.map((h) => [h, (rr[h] ?? 0) * (1 - strategyFor(rc, h).fold)]));
-        const reraise = Object.keys(resp).find((k) => AGGRO.has(k));
-        const parts = [`folds ${pct(resp.fold ?? 0)}`, `calls ${pct(resp.call ?? resp.check ?? 0)}`, reraise && (resp[reraise] ?? 0) > 0.005 ? `${ACTION_WORD[reraise]}s ${pct(resp[reraise])}` : ''].filter(Boolean);
-        line = `${s.sizes[a] ?? ACTION_NAME[a]}: the ${vill} ${parts.join(', ')}; against the hands that continue ${hc} has ${pct(equityVs(d, hc, cont))}.`;
+        const reraise = Object.keys(resp).filter((k) => AGGRO.has(k) && (resp[k] ?? 0) > 0.005);
+        const parts = [`folds ${pct(resp.fold ?? 0)}`, `calls ${pct(resp.call ?? resp.check ?? 0)}`, ...reraise.map((k) => `${actionVerb(k)} ${pct(resp[k])}`)];
+        line = `${s.sizes[a] ?? ACTION_NAME[a]}: the ${vill} ${parts.join(', ')}; against the hands that ${jam ? 'call' : 'continue'} ${hc} has ${pct(equityVs(d, hc, cont))}.`;
         const bl = blocked(d, hc, cont), base = avgBlocked(d, cont);
-        if (bl - base >= 0.04) line += ` Its cards remove ${pct(bl)} of those continuing hands (a typical hand removes ${pct(base)}), so the ${vill} folds more often.`;
+        if (bl - base >= 0.04) line += ` Its cards remove ${pct(bl)} of those hands (a typical hand removes ${pct(base)}), so the ${vill} folds more often.`;
       } else if (villR) {
-        line = `All-in: ${hc} has ${pct(vsVill ?? 0.5)} against the ${vill}'s 4-bet range, and the ${vill} may still fold the 4-bet bluffs.`;
+        line = `${s.sizes[a] ?? ACTION_NAME[a]}: ${hc} has ${pct(vsVill ?? 0.5)} against the ${vill}'s range here, and the ${vill} may still fold its bluffs.`;
       }
     }
     perAction[a] = `${line} ${tail}`.trim();
   }
 
-  // indifference
+  // mixes
   const strong = s.actions.filter((a) => (freqs[a] ?? 0) >= 0.15);
   let mixed: string | null = null;
   if (strong.length > 1) {
-    const gap = Math.max(...strong.map((a) => evs[a])) - Math.min(...strong.map((a) => evs[a]));
-    mixed = `The solver mixes ${strong.map((a) => `${ACTION_WORD[a]} ${pct(freqs[a])}`).join(' and ')}: ${gap < 0.05 ? `they earn within ${bb(gap)} of each other, so either is fine` : `${ACTION_WORD[best]} earns ${bb(gap)} more here, but the mix keeps the range balanced`}.`;
+    const list = strong.map((a) => `${a === 'allin' || a === '5bet' ? 'all-in' : ACTION_WORD[a]} ${pct(freqs[a])}`).join(' and ');
+    if (evs) {
+      const gap = Math.max(...strong.map((a) => evs[a])) - Math.min(...strong.map((a) => evs[a]));
+      mixed = `The solver mixes ${list}: ${gap < 0.05 ? `they earn within ${bb(gap)} of each other, so either is fine` : `${actionNoun(best)[0].toUpperCase()}${actionNoun(best).slice(1)} earns ${bb(gap)} more here, but the mix keeps the range balanced`}.`;
+    } else {
+      mixed = `The chart mixes ${list}: the plays earn about the same, so either counts as right. At the table, split by suit: take the smaller share with one suit (say, spades) and the larger with the rest.`;
+    }
   }
-
+  void src;
   return { freqs, evs, best, range, hand: describeHand(hc), perAction, family: familyLine(s, hc), mixed };
 }

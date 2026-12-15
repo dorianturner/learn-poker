@@ -34,7 +34,7 @@ const game: GameImpl<Q> = {
   View({ q, submit, locked }) {
     return (
       <>
-        <p className="q" style={{ textAlign: 'center' }}>Folded to you in the {q.seat}{q.seat === 'SB' ? ' (raise to 3bb)' : ' (raise to 2.5bb)'}</p>
+        <p className="q" style={{ textAlign: 'center' }}>Folded to you in the {q.seat} ({(chartFor(q.seat).labels?.raise ?? 'Raise').toLowerCase()})</p>
         <HoleCards cards={q.cards} seat={q.seat} />
         <ActionBar
           enabled={!locked}

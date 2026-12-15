@@ -89,7 +89,7 @@ const jobs = scenarios.flatMap((s) =>
     target_pct: 0.5,
     max_iter: 1000,
     max_mem_gb: 6.5,
-    meta: { flop: 'OOP checks to the raiser (no flop donk bets)', ...s.meta, preflop_source: 'Solved preflop charts (data/preflop/charts.json)', rake: 'none' },
+    meta: { flop: 'OOP checks to the raiser (no flop donk bets)', ...s.meta, preflop_source: 'Leakproof 6max-100bb-norake 1.0.0, CC BY 4.0 (data/preflop/charts.json)', rake: 'none' },
   })),
 );
 fs.writeFileSync('scripts/solver/jobs.json', JSON.stringify(jobs, null, 1));
