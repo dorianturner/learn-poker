@@ -154,26 +154,29 @@ const SIX = CHARTS.filter((c) => !c.aggregate && !c.id.startsWith('hu-') && KIND
   .sort((a, b) => SEATS6.indexOf(a.hero as Seat6) - SEATS6.indexOf(b.hero as Seat6) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind) || (a.line ?? '').split(', ').length - (b.line ?? '').split(', ').length || SEATS6.indexOf(a.villain as Seat6) - SEATS6.indexOf(b.villain as Seat6))
   .map(fromChart);
 
-// ---------- heads-up, from the platform's heads-up solve ----------
-// The button is the small blind. Sizes match scripts/preflop/solve-hu.ts: open 2.5bb
-// or limp, iso-raise 4bb, 3-bet 10bb, 4-bet 22bb, then all-in; a shove is an option
-// at every raise. Shoves the solve never makes (first in, over a limp, as a 3-bet)
-// have no reply spot. Since the shove came in, the button jams over a 3-bet
-// instead of 4-betting to 22bb (that 4-bet is only solver noise now), so the
-// 4-bet and 5-bet spots are left out of the games; their charts stay for scoring.
-const hu = (s: Omit<Situation, 'table' | 'behind'>): Situation => ({ ...s, table: 'hu', behind: [] });
-const OPEN: Step = { chart: 'hu-sb-open', action: 'raise' };
-const LIMP: Step = { chart: 'hu-sb-open', action: 'limp' };
-const HU: Situation[] = [
-  hu({ id: 'hu-sb-open', seat: 'HU-BTN', group: 'open', hero: 'button', villain: 'big blind', label: 'First in', line: 'Heads-up. You are on the button (small blind). You act first.', pot: 1.5, toCall: 0.5, potIfCall: 2, invested: 0.5, actions: ['fold', 'limp', 'raise', 'allin'], sizes: { limp: 'Limp 1bb', raise: 'Raise 2.5bb', allin: 'All-in 100bb' }, reach: [], villainRange: [], replies: { raise: { chart: 'hu-bb-vs-open', reach: [] } }, heroIP: true }),
-  hu({ id: 'hu-bb-vs-limp', seat: 'HU-BB', group: 'vs-open', hero: 'big blind', villain: 'button', label: 'vs a limp', line: 'Heads-up. The button limps. You are in the big blind.', pot: 2, toCall: 0, potIfCall: 2, invested: 1, actions: ['check', 'raise', 'allin'], sizes: { raise: 'Raise 4bb', allin: 'All-in 100bb' }, reach: [], villainRange: [LIMP], replies: { raise: { chart: 'hu-sb-vs-iso', reach: [LIMP] } }, heroIP: false }),
-  hu({ id: 'hu-bb-vs-open', seat: 'HU-BB', group: 'vs-open', hero: 'big blind', villain: 'button', label: 'vs a raise', line: 'Heads-up. The button raises to 2.5bb. You are in the big blind.', pot: 3.5, toCall: 1.5, potIfCall: 5, invested: 1, actions: ['fold', 'call', '3bet', 'allin'], sizes: { call: 'Call 1.5bb', '3bet': '3-bet 10bb', allin: 'All-in 100bb' }, reach: [], villainRange: [OPEN], replies: { '3bet': { chart: 'hu-sb-vs-3bet', reach: [OPEN] } }, heroIP: false }),
-  hu({ id: 'hu-sb-vs-iso', seat: 'HU-BTN', group: 'vs-3bet', hero: 'button', villain: 'big blind', label: 'Limp, then a raise', line: 'Heads-up. You limp the button. The big blind raises to 4bb.', pot: 5, toCall: 3, potIfCall: 8, invested: 1, actions: ['fold', 'call', '3bet', 'allin'], sizes: { call: 'Call 3bb', '3bet': '3-bet 10bb', allin: 'All-in 100bb' }, reach: [LIMP], villainRange: [{ chart: 'hu-bb-vs-limp', action: 'raise' }], replies: { '3bet': { chart: 'hu-bb-vs-limp-3bet', reach: [{ chart: 'hu-bb-vs-limp', action: 'raise' }] } }, heroIP: true }),
-  hu({ id: 'hu-sb-vs-3bet', seat: 'HU-BTN', group: 'vs-3bet', hero: 'button', villain: 'big blind', label: 'vs a 3-bet', line: 'Heads-up. You raise the button to 2.5bb. The big blind 3-bets to 10bb.', pot: 12.5, toCall: 7.5, potIfCall: 20, invested: 2.5, actions: ['fold', 'call', '4bet', 'allin'], sizes: { call: 'Call 7.5bb', '4bet': '4-bet 22bb', allin: 'All-in 100bb' }, reach: [OPEN], villainRange: [{ chart: 'hu-bb-vs-open', action: '3bet' }], replies: { '4bet': { chart: 'hu-bb-vs-4bet', reach: [{ chart: 'hu-bb-vs-open', action: '3bet' }] }, allin: { chart: 'hu-bb-vs-4bet-jam', reach: [{ chart: 'hu-bb-vs-open', action: '3bet' }] } }, heroIP: true }),
-  hu({ id: 'hu-bb-vs-limp-3bet', seat: 'HU-BB', group: 'vs-3bet', hero: 'big blind', villain: 'button', label: 'vs a limp-3-bet', line: 'Heads-up. The button limps, you raise to 4bb, the button 3-bets to 10bb.', pot: 14, toCall: 6, potIfCall: 20, invested: 4, actions: ['fold', 'call', 'allin'], sizes: { call: 'Call 6bb', allin: 'All-in 100bb' }, reach: [{ chart: 'hu-bb-vs-limp', action: 'raise' }], villainRange: [LIMP, { chart: 'hu-sb-vs-iso', action: '3bet' }], replies: { allin: { chart: 'hu-sb-vs-limp-jam', reach: [LIMP, { chart: 'hu-sb-vs-iso', action: '3bet' }] } }, heroIP: false }),
-  hu({ id: 'hu-bb-vs-4bet-jam', seat: 'HU-BB', group: 'vs-allin', hero: 'big blind', villain: 'button', label: 'Shove over your 3-bet', line: 'Heads-up. The button opens, you 3-bet to 10bb, the button shoves all-in for 100bb.', pot: 110, toCall: 90, potIfCall: 200, invested: 10, actions: ['fold', 'call'], sizes: { call: 'Call 90bb' }, reach: [{ chart: 'hu-bb-vs-open', action: '3bet' }], villainRange: [OPEN, { chart: 'hu-sb-vs-3bet', action: 'allin' }], replies: {}, heroIP: false }),
-  hu({ id: 'hu-sb-vs-limp-jam', seat: 'HU-BTN', group: 'vs-allin', hero: 'button', villain: 'big blind', label: 'Shove after a limp-3-bet', line: 'Heads-up. You limp, the big blind raises to 4bb, you 3-bet to 10bb, the big blind shoves for 100bb.', pot: 110, toCall: 90, potIfCall: 200, invested: 10, actions: ['fold', 'call'], sizes: { call: 'Call 90bb' }, reach: [LIMP, { chart: 'hu-sb-vs-iso', action: '3bet' }], villainRange: [{ chart: 'hu-bb-vs-limp', action: 'raise' }, { chart: 'hu-bb-vs-limp-3bet', action: 'allin' }], replies: {}, heroIP: true }),
-];
+// ---------- heads-up, from the platform's heads-up solve (data/preflop/hu-charts.json) ----------
+// The solve writes each decision's story, pot, price, sizes, reach and replies.
+// Spots it almost never reaches (under 1 deal in 2,000) are left out of the games.
+const HU_GROUP: Record<string, Group> = { 'hu-open': 'open', 'hu-vs-limp': 'vs-open', 'hu-vs-open': 'vs-open', 'hu-vs-iso': 'vs-3bet', 'hu-vs-3bet': 'vs-3bet', 'hu-vs-4bet': 'vs-4bet', 'hu-vs-jam': 'vs-allin' };
+const HU_ORDER = ['fold', 'check', 'limp', 'call', 'raise', '3bet', '4bet', '5bet', 'allin'];
+export const HU_MIN_FREQUENCY = 0.0005;
+const HU_WORD: Record<string, string> = { SB: 'button', BB: 'big blind' };
+
+function fromHuChart(c: Chart): Situation {
+  const actions = Object.keys(c.labels ?? {}).sort((a, b) => HU_ORDER.indexOf(a) - HU_ORDER.indexOf(b));
+  const toCall = c.toCall ?? 0;
+  const free = actions.includes('check');
+  return {
+    id: c.id, table: 'hu', seat: c.hero === 'SB' ? 'HU-BTN' : 'HU-BB', group: HU_GROUP[c.kind], hero: HU_WORD[c.hero], villain: HU_WORD[c.villain ?? ''] ?? null,
+    label: c.label ?? c.title, line: c.line ?? c.title,
+    pot: c.pot ?? 1.5, toCall: free ? 0 : toCall, potIfCall: (c.pot ?? 1.5) + (free ? 0 : toCall), invested: c.invested ?? 0,
+    actions, sizes: Object.fromEntries(Object.entries(c.labels ?? {}).filter(([k]) => k !== 'fold' && k !== 'check')),
+    reach: [], villainRange: c.villainFrom ? [c.villainFrom] : [],
+    replies: Object.fromEntries(Object.entries(c.next ?? {}).map(([a, id]) => [a, { chart: id, reach: [] }])),
+    heroIP: c.hero === 'SB', behind: [],
+  };
+}
+const HU: Situation[] = CHARTS.filter((c) => c.id.startsWith('hu-') && (c.frequency ?? 1) >= HU_MIN_FREQUENCY).map(fromHuChart);
 
 export const SITUATIONS: Situation[] = [...SIX, ...HU];
 export const situationById = (id: string) => SITUATIONS.find((s) => s.id === id);

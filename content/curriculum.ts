@@ -67,21 +67,21 @@ export const ALL_GAMES = [
   { id: 'seat-sb', title: 'SB preflop', stage: 2, type: 'round', line: 'Every small blind decision: open, face an open, a 3-bet or a 4-bet.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
   { id: 'seat-bb', title: 'BB preflop', stage: 2, type: 'round', line: 'Every big blind decision: defend against each seat, then face a 4-bet.', target: { kind: 'pct', value: 85 }, scoredBy: 'Chart accuracy', drill: true },
 
-  { id: 'btn-vs-bb-flop', title: 'C-bet or check', stage: 3, type: 'round', line: 'You opened, the big blind called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp', 'co-bb-srp', 'hj-bb-srp', 'utg-bb-srp'] },
+  { id: 'btn-vs-bb-flop', title: 'C-bet or check', stage: 3, type: 'round', line: 'You opened, the big blind called and checked: check, or bet small or big.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp', 'co-bb-srp', 'hj-bb-srp', 'utg-bb-srp'] },
   { id: 'bb-vs-cbet', title: 'Defend vs c-bet', stage: 3, type: 'round', line: 'In the big blind facing a c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
 
-  { id: 'barrel-or-give-up', title: 'Barrel or give up', stage: 4, type: 'round', line: 'Turn after a called c-bet: check, bet 50% or 125%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
-  { id: 'river-bluff-or-check', title: 'River bluff or check', stage: 4, type: 'round', line: 'You missed: check, bet 75% or bet 150%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
+  { id: 'barrel-or-give-up', title: 'Barrel or give up', stage: 4, type: 'round', line: 'Turn after a called c-bet: check, or bet small or big.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
+  { id: 'river-bluff-or-check', title: 'River bluff or check', stage: 4, type: 'round', line: 'You missed: check, or bet small or big.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
   { id: 'bluff-catcher', title: 'Bluff-catcher', stage: 4, type: 'round', line: 'Facing a river bet: call or fold.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-bb-srp'] },
 
-  { id: '3bet-pot-flop', title: '3-bet pot flop', stage: 5, type: 'round', line: 'You 3-bet the button and got called: check, bet 25% or 50%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-co-3bp'] },
+  { id: '3bet-pot-flop', title: '3-bet pot flop', stage: 5, type: 'round', line: 'You 3-bet the button and got called: check, or bet small or big.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['btn-co-3bp'] },
 
   { id: 'exploit-mode', title: 'Exploit mode', stage: 6, type: 'round', line: 'River spots against a named pool tendency.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost against the locked strategy', needsSolutions: true, scenarios: ['btn-bb-srp'] },
 
   { id: 'hu-preflop', title: 'Heads-up preflop', stage: 8, type: 'round', line: 'Two players: every preflop decision from the button and the big blind.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },
   { id: 'hu-btn', title: 'Heads-up button', stage: 2, type: 'round', line: 'Every decision on the heads-up button: open or limp, then face raises.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
   { id: 'hu-bb', title: 'Heads-up big blind', stage: 2, type: 'round', line: 'Every decision in the heads-up big blind: limps, raises and shoves.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', drill: true },
-  { id: 'hu-cbet', title: 'Heads-up c-bet', stage: 8, type: 'round', line: 'You raised the button, the BB called and checked: check, bet 33% or 75%.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['hu-srp'] },
+  { id: 'hu-cbet', title: 'Heads-up c-bet', stage: 8, type: 'round', line: 'You raised the button, the BB called and checked: check, or bet small or big.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['hu-srp'] },
   { id: 'hu-defend', title: 'Heads-up defend', stage: 8, type: 'round', line: 'In the big blind facing the button’s c-bet: fold, call or raise.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost', needsSolutions: true, scenarios: ['hu-srp'] },
 
   { id: 'whats-the-play', title: "What's the play?", stage: 0, type: 'round', line: 'A real hand from any stage you have unlocked: make the decision.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost' },

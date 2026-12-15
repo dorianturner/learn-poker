@@ -4,6 +4,19 @@ import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
 import { NOTES, noteById } from '@/content/curriculum';
+import zlib from 'node:zlib';
+import { fillFigures, type FigureData } from '@/lib/content/figures';
+
+let DATA: FigureData | null = null;
+/** The equity table and the postflop solves' settings, read once on the server for {{...}} figures. */
+function figureData(): FigureData {
+  if (!DATA) {
+    const e = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'preflop', 'equity.json'), 'utf8'));
+    const m = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(process.cwd(), 'public', 'solutions', 'manifest.json.gz'))).toString('utf8'));
+    DATA = { eq: { ev: {}, eq: e.eq, pairs: e.pairs }, scenarios: m.scenarios };
+  }
+  return DATA;
+}
 
 export interface NoteSection { id: string; title: string; html: string }
 export interface Note {
@@ -27,7 +40,8 @@ export function loadNote(id: string): Note {
   const meta = noteById(id);
   if (!meta) throw new Error(`Unknown note ${id}`);
   const raw = fs.readFileSync(path.join(DIR, `${id}.md`), 'utf8');
-  const { data, content } = matter(raw);
+  const { data, content: src } = matter(raw);
+  const content = fillFigures(src, figureData());
   const parts = content.split(/^## /m).filter((p) => p.trim());
   const sections: NoteSection[] = parts.map((p) => {
     const nl = p.indexOf('\n');

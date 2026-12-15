@@ -1,11 +1,11 @@
-// Writes scripts/solver/hu-jobs.json: heads-up single-raised pot (button raises
-// 2.5bb, big blind calls), one solve per flop, ranges from the heads-up preflop
+// Writes scripts/solver/hu-jobs.json: heads-up single-raised pot (button raises,
+// big blind calls; sizes from the heads-up solve), one solve per flop, ranges from the heads-up preflop
 // solve (data/preflop/hu-charts.json). Kept apart from solver-jobs.ts so the two
 // job lists can be solved separately.
 // Run: npx tsx scripts/solver-jobs-hu.ts
 //      ./scripts/solver/target/release/batch-solver scripts/solver/hu-jobs.json
 import fs from 'node:fs';
-import { chartById, actionRange } from '../lib/poker/preflop';
+import { chartById, actionRange, sizeOf } from '../lib/poker/preflop';
 import { rangeToString } from '../lib/poker/range';
 
 const CPB = 20;
@@ -23,14 +23,17 @@ const FLOPS = [
   '6d5d4c', '6s3h2c', '5h4c2d', '5c5d9h', '4d4c2h',
 ];
 
+// Pot and stacks follow the heads-up solve's open size: raise to X, the big blind calls.
+const OPEN = sizeOf(chartById('hu-sb-open'), 'raise');
+
 const jobs = FLOPS.map((flop) => ({
   id: `hu-srp/${flop}`,
   scenario: 'hu-srp',
   flop,
   oop_range: rs('hu-bb-vs-open', 'call'),
   ip_range: rs('hu-sb-open', 'raise'),
-  pot: 5 * CPB,
-  stack: 97.5 * CPB,
+  pot: Math.round(2 * OPEN * CPB),
+  stack: Math.round((100 - OPEN) * CPB),
   chips_per_bb: CPB,
   sizes: { flop_ip: '33%, 75%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' },
   exports: { cbet_defence: true, turns: 0, rivers: 0 },
@@ -41,7 +44,7 @@ const jobs = FLOPS.map((flop) => ({
     flop: 'BB checks to the button (no flop donk bets)',
     title: 'Heads-up: button raise, BB call, single-raised pot',
     ip: 'BTN', oop: 'BB',
-    preflop: 'Heads-up, the button (small blind) raises to 2.5bb, the big blind calls',
+    preflop: `Heads-up, the button (small blind) raises to ${OPEN}bb, the big blind calls`,
     preflop_source: 'Solved heads-up preflop charts (data/preflop/hu-charts.json)',
     rake: 'none',
   },

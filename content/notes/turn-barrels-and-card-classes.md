@@ -21,11 +21,11 @@ Sort turn cards into classes:
 
 The turn is also where **equity gained** matters. A hand that picked up a flush draw or straight draw on the turn becomes a good semi-bluff even if it was a give-up on the flop.
 
-Sizes: 50% for range bets on good cards, 125% (an overbet) when you have a strong nut advantage, for example when the turn makes the top end of your range stronger and your opponent's capped.
+Sizes in the solves: {{bet btn-bb-srp turn_ip 0}} for range bets on good cards, {{bet btn-bb-srp turn_ip 1}} (an overbet) when you have a strong nut advantage, for example when the turn makes the top end of your range stronger and your opponent's capped.
 
 ## Worked example
 
-You opened the button, bet 33% on **K♦ 8♠ 3♥** and were called.
+You opened the button, bet {{bet btn-bb-srp flop_ip 0}} on **K♦ 8♠ 3♥** and were called.
 
 - Turn **A♣**: an overcard that hits your range (AK, AA, A8s) far more than the big blind's (it 3-bets most strong aces). **Good** barrel card.
 - Turn **7♥**: a low card that gives the big blind 76s, 97s and 87 straight draws and two-pair chances. **Bad** for your bluffs; bet your strong hands, check your air.
@@ -33,4 +33,4 @@ You opened the button, bet 33% on **K♦ 8♠ 3♥** and were called.
 
 ## Play it
 
-Turn card sort shows flop, line and turn: say good or bad barrel card. Barrel or give up asks for check, 50% or 125% on solved turns.
+Turn card sort shows flop, line and turn: say good or bad barrel card. Barrel or give up asks for check, {{bet btn-bb-srp turn_ip 0}} or {{bet btn-bb-srp turn_ip 1}} on solved turns.

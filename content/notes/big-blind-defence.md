@@ -5,37 +5,39 @@ prerequisites: [pot-odds-and-equity, opening-ranges-by-position]
 ---
 ## The rule
 
-**Defend the big blind wide against late-position opens, because of the price.** Against a 2.5bb button open you need well under 30% equity to call, so most hands with any playability continue.
+**Defend the big blind wide, because of the price.** Against a {{size rfi-btn raise}} button open you need only {{price bb-vs-btn}} equity to call, so most hands with any playability continue.
 
 ## Why
 
-You have already paid 1bb. Facing a 2.5bb open with the small blind folded, the pot is 2.5 + 0.5 + 1 = **4bb** and you must call **1.5bb** more.
+You have already paid 1bb. Facing a {{size rfi-btn raise}} button open with the small blind folded, the pot is **{{pot bb-vs-btn}}** and you must call **{{tocall bb-vs-btn}}** more.
 
-Required equity = 1.5 ÷ (4 + 1.5) = **27%**.
+Required equity = {{tocall bb-vs-btn}} ÷ {{potafter bb-vs-btn}} = **{{price bb-vs-btn}}**.
 
-Almost every hand has at least 27% equity against a wide button range: even 7♣2♦ has about 30%. But you are out of position, so you will not realise all of that equity; you will fold some hands that would have won. Hands that realise poorly (weak offsuit hands) drop out first; suited and connected hands, which make strong draws and disguised hands, stay in.
+Most hands have that against a wide button range: even 7♣2♦ has {{eq 72o rfi-btn raise}}. But you are out of position, so you will not realise all of that equity; you will fold some hands that would have won. Hands that realise poorly (weak offsuit hands) drop out first; suited and connected hands, which make strong draws and disguised hands, stay in. The chart's play with 7♣2♦: **{{play 72o bb-vs-btn}}**.
 
-Against earlier opens you defend less, because the opener's range is stronger, so your equity is lower:
+How wide you defend depends on the opener's range and on the price. Early seats open smaller ({{size rfi-utg raise}} from UTG), which makes the call cheaper ({{price bb-vs-utg}} needed), so the big blind still defends a lot against them:
 
-| Opener | BB defends (call + 3-bet) |
-| --- | --- |
-| UTG | ~23% |
-| HJ | ~29% |
-| CO | ~40% |
-| BTN | ~58% |
-| SB (3bb) | ~57% |
+| Opener | Open | BB defends (call + 3-bet) | of which 3-bets |
+| --- | --- | --- | --- |
+| UTG | {{size rfi-utg raise}} | {{share bb-vs-utg defend}} | {{share bb-vs-utg 3bet}} |
+| HJ | {{size rfi-hj raise}} | {{share bb-vs-hj defend}} | {{share bb-vs-hj 3bet}} |
+| CO | {{size rfi-co raise}} | {{share bb-vs-co defend}} | {{share bb-vs-co 3bet}} |
+| BTN | {{size rfi-btn raise}} | {{share bb-vs-btn defend}} | {{share bb-vs-btn 3bet}} |
+| SB | {{size rfi-sb raise}} | {{share bb-vs-sb defend}} | {{share bb-vs-sb 3bet}} |
 
-Mix in 3-bets with your strongest hands and some suited hands that block the opener's continuing range (A5s, A4s, K9s).
+Mix in 3-bets with your strongest hands and some hands that block the opener's continuing range.
 
 ## Worked example
 
-The button opens to 2.5bb and the small blind folds. You hold **J♦ 6♦** in the big blind.
+The button opens to {{size rfi-btn raise}} and the small blind folds. You hold **J♦ 6♦** in the big blind.
 
-- Price: call 1.5 to win 4, so 27% needed.
-- Equity: J6s has roughly 38% against a 42% button range.
+- Price: call {{tocall bb-vs-btn}} to make a {{potafter bb-vs-btn}} pot, so {{price bb-vs-btn}} needed.
+- Equity: J6s has {{eq J6s rfi-btn raise}} against the button's {{share rfi-btn raise}} opening range.
 - Realisation: suited, so it makes flushes and some straights; realisation is decent.
 
-Call. Against a UTG open, J6s has about 31% equity against a much stronger range and is out of position against a player who often has an overpair: fold.
+The chart: **{{play J6s bb-vs-btn}}**.
+
+Now hold **K♠ 6♣**. Against the button it has {{eq K6o rfi-btn raise}} and the chart says **{{play K6o bb-vs-btn}}**. Against a UTG open it has only {{eq K6o rfi-utg raise}}: UTG's range is full of better kings, and an offsuit hand makes few draws, so the chart says **{{play K6o bb-vs-utg}}**.
 
 ## Play it
 

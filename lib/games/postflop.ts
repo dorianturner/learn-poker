@@ -3,7 +3,7 @@
 // components/game/games/postflop.tsx.
 import { gameById, solvedScenarios } from '@/content/curriculum';
 import { cardsText, pick } from '@/lib/poker/cards';
-import { metaLine, rowByKey, solutions as defaultPort, type Manifest, type SolutionsPort, type SolvedNode, type SpotRow } from '@/lib/solutions';
+import { metaLine, rowByKey, solutions as defaultPort, type Manifest, type ScenarioMeta, type SolutionsPort, type SolvedNode, type SpotRow } from '@/lib/solutions';
 import { why } from '@/lib/explain';
 import { CLEAN_EV, evLoss } from '@/lib/scoring';
 import type { FlopClass, TurnClass } from '@/lib/poker/texture';
@@ -21,6 +21,8 @@ export interface PostflopQ {
   offered: number[];
   meta: string;
   names: Seats;
+  /** the solve this spot comes from: its preflop line, pot, stacks and bet sizes */
+  scenario?: ScenarioMeta;
   villainNote?: string;
 }
 
@@ -35,8 +37,8 @@ export interface PostflopCfg {
   /** filter offered actions (default: all) */
   offer?: (n: SolvedNode) => number[];
   hand?: (eq: number) => boolean;
-  /** text of the action so far */
-  story: (n: SolvedNode) => string;
+  /** text of the action so far, from the node and its scenario's solve settings */
+  story: (n: SolvedNode, sc?: ScenarioMeta) => string;
   speech: (n: SolvedNode) => string;
 }
 
@@ -62,7 +64,7 @@ const offeredOf = (cfg: PostflopCfg, n: SolvedNode) => (cfg.offer ? cfg.offer(n)
 function build(cfg: PostflopCfg, m: Manifest, row: SpotRow, node: SolvedNode, heroIdx: number): PostflopQ {
   return {
     key: row[0], spot: cfg.spotOf(row), heroIdx, node, offered: offeredOf(cfg, node),
-    meta: metaLine(m.scenarios[scenOf(row[0])], node), names: seatsOf(m, row[0], cfg.hero),
+    meta: metaLine(m.scenarios[scenOf(row[0])], node), names: seatsOf(m, row[0], cfg.hero), scenario: m.scenarios[scenOf(row[0])],
   };
 }
 
@@ -175,41 +177,64 @@ export const amount = (n: SolvedNode) => Math.abs(n.bets[1] - n.bets[0]);
 
 const OPEN_SEAT: Record<string, string> = { utg: 'under the gun', hj: 'from the hijack', co: 'from the cutoff', btn: 'on the button' };
 
+/** Preflop sizes of a solve, in order (open, then 3-bet), read from its preflop line ("CO opens to 2.5bb, BTN 3-bets to 7.5bb, ..."). */
+export function preflopSizes(sc?: ScenarioMeta): number[] {
+  return [...(sc?.preflop ?? '').matchAll(/([0-9]+(?:\.[0-9]+)?)bb(?! dead)/g)].map((m) => Number(m[1]));
+}
+const bb = (x: number | undefined) => (x === undefined ? '' : ` to ${x}bb`);
+
+/** The bets made earlier in a node's line, with their sizes from the solve ("33%"). */
+export function lineBets(n: SolvedNode, sc?: ScenarioMeta): string[] {
+  const streets = ['flop', 'turn', 'river'];
+  let si = 0, who: 'oop' | 'ip' = 'oop';
+  const out: string[] = [];
+  for (const t of n.line.split('-')) {
+    if (!t) continue;
+    if (/^[2-9TJQKA][cdhs]$/.test(t) || t === '..') { si++; who = 'oop'; continue; }
+    if (t.startsWith('b')) {
+      const opts = (sc?.sizes[`${streets[si]}_${who}`] ?? '').split(',').map((x) => x.trim()).filter(Boolean);
+      out.push(opts[Number(t.slice(1))] ?? 'a bet');
+    }
+    who = who === 'oop' ? 'ip' : 'oop';
+  }
+  return out;
+}
+
 export const CFG = {
   /** One c-bet game: the opener is drawn from whichever of BTN, CO, HJ and UTG vs BB are solved (see content/curriculum.ts). */
   btnVsBbFlop: {
     game: 'btn-vs-bb-flop', line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('btn-vs-bb-flop'),
-    story: (n) => `You open ${OPEN_SEAT[n.scenario.split('-')[0]] ?? ''} to 2.5bb, the big blind calls. Flop: BB checks to you.`,
+    story: (n, sc) => `You open ${OPEN_SEAT[n.scenario.split('-')[0]] ?? ''}${bb(preflopSizes(sc)[0])}, the big blind calls. Flop: BB checks to you.`,
     speech: () => 'Check',
   },
   huCbet: {
     game: 'hu-cbet', line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('hu-cbet'),
-    story: () => 'Heads-up. You raise the button to 2.5bb, the big blind calls. Flop: BB checks to you.',
+    story: (_n, sc) => `Heads-up. You raise the button${bb(preflopSizes(sc)[0])}, the big blind calls. Flop: BB checks to you.`,
     speech: () => 'Check',
   },
   huDefend: {
     game: 'hu-defend', line: (l) => l === 'x-b0' || l === 'x-b1', hero: 'oop', spotOf: flopSpot('hu-defend'),
-    story: (n) => `Heads-up. The button raises 2.5bb, you call in the big blind and check. The button bets ${amount(n)}bb.`,
+    story: (n, sc) => `Heads-up. The button raises${bb(preflopSizes(sc)[0])}, you call in the big blind and check. The button bets ${amount(n)}bb.`,
     speech: (n) => `Bet ${amount(n)}bb`,
   },
   threeBetPotFlop: {
     game: '3bet-pot-flop', line: (l) => l === 'x', hero: 'ip', spotOf: flopSpot('3bet-pot-flop'),
-    story: () => 'The cutoff opens 2.5bb, you 3-bet to 7.5bb on the button, the cutoff calls. Flop: CO checks to you (BTN).',
+    story: (_n, sc) => `The cutoff opens${bb(preflopSizes(sc)[0])}, you 3-bet${bb(preflopSizes(sc)[1])} on the button, the cutoff calls. Flop: CO checks to you (BTN).`,
     speech: () => 'Check',
   },
   bbVsCbet: {
     game: 'bb-vs-cbet', line: (l) => l === 'x-b0' || l === 'x-b1', hero: 'oop', spotOf: flopSpot('bb-vs-cbet'),
-    story: (n) => `The button opens 2.5bb, you call in the big blind and check. The button bets ${amount(n)}bb.`,
+    story: (n, sc) => `The button opens${bb(preflopSizes(sc)[0])}, you call in the big blind and check. The button bets ${amount(n)}bb.`,
     speech: (n) => `Bet ${amount(n)}bb`,
   },
   barrelOrGiveUp: {
     game: 'barrel-or-give-up', line: (l) => TURN_IP.test(l), hero: 'ip', spotOf: turnSpot('barrel-or-give-up'),
-    story: (n) => `Flop: BB checks, you bet 33%, BB calls. Turn ${n.board[3]}: BB checks.`, speech: () => 'Check',
+    story: (n, sc) => `Flop: BB checks, you bet ${lineBets(n, sc)[0]}, BB calls. Turn ${n.board[3]}: BB checks.`, speech: () => 'Check',
   },
   riverBluff: {
     game: 'river-bluff-or-check', line: (l) => RIVER_IP.test(l), hero: 'ip', spotOf: turnSpot('river-bluff-or-check'),
     hand: (eq) => eq < 0.3,
-    story: (n) => `Flop: you bet 33%, BB calls. Turn ${n.board[3]}: you bet 50%, BB calls. River ${n.board[4]}: BB checks.`, speech: () => 'Check',
+    story: (n, sc) => `Flop: you bet ${lineBets(n, sc)[0]}, BB calls. Turn ${n.board[3]}: you bet ${lineBets(n, sc)[1]}, BB calls. River ${n.board[4]}: BB checks.`, speech: () => 'Check',
   },
   bluffCatcher: {
     game: 'bluff-catcher', line: (l) => RIVER_FACING.test(l), hero: 'oop',

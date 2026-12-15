@@ -14,7 +14,7 @@ export interface Chart {
   title: string;
   /** action -> class -> frequency; "fold" is the remainder */
   actions: Record<string, Range>;
-  /** 6-max charts (imported): the line, sizes and links between decisions */
+  /** the line, sizes and links between decisions (6-max: imported; heads-up: from the solve) */
   line?: string;
   pot?: number;
   toCall?: number;
@@ -28,6 +28,10 @@ export interface Chart {
   villainFrom?: { chart: string; action: string } | null;
   /** the villain's next decision after each of our raises */
   next?: Record<string, string>;
+  /** short name for the spot (heads-up charts) */
+  label?: string;
+  /** share of all deals that reach this decision (heads-up solve) */
+  frequency?: number;
   /** an average over several spots (for the hand-history scorer only) */
   aggregate?: boolean;
 }
@@ -42,6 +46,13 @@ export const CHARTS: Chart[] = ([...data.charts, ...hu.charts] as unknown as Raw
   actions: Object.fromEntries(Object.entries(c.actions).map(([a, s]) => [a, parseRange(s)])),
   reach: c.reach === undefined ? undefined : parseRange(c.reach),
 }));
+
+/** The size in bb of an action, read from the chart's button label ("Raise 2.5bb" -> 2.5). */
+export function sizeOf(chart: Chart, action: string): number {
+  const m = /([0-9]+(?:\.[0-9]+)?)bb/.exec(chart.labels?.[action] ?? '');
+  if (!m) throw new Error(`No size for ${action} in ${chart.id}`);
+  return Number(m[1]);
+}
 
 export const chartById = (id: string) => {
   const c = CHARTS.find((x) => x.id === id);

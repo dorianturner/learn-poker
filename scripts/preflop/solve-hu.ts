@@ -66,12 +66,12 @@ for (const t of Object.keys(SHARE) as PotType[])
 
 // ---------- tree ----------
 type Term = { kind: 'term'; invest: [number, number]; winner?: number; pot?: PotType };
-type Act = { kind: 'act'; id: string; player: number; labels: string[]; children: Node[]; regret: Float64Array; avg: Float64Array; sigma: Float64Array };
+type Act = { kind: 'act'; id: string; player: number; invest: [number, number]; labels: string[]; children: Node[]; regret: Float64Array; avg: Float64Array; sigma: Float64Array };
 type Node = Term | Act;
 const acts: Act[] = [];
-function act(id: string, player: number, entries: [string, Node][]): Act {
+function act(id: string, player: number, invest: [number, number], entries: [string, Node][]): Act {
   const k = entries.length;
-  const a: Act = { kind: 'act', id, player, labels: entries.map((e) => e[0]), children: entries.map((e) => e[1]), regret: new Float64Array(k * n), avg: new Float64Array(k * n), sigma: new Float64Array(k * n).fill(1 / k) };
+  const a: Act = { kind: 'act', id, player, invest, labels: entries.map((e) => e[0]), children: entries.map((e) => e[1]), regret: new Float64Array(k * n), avg: new Float64Array(k * n), sigma: new Float64Array(k * n).fill(1 / k) };
   acts.push(a);
   return a;
 }
@@ -79,36 +79,36 @@ const fold = (invest: [number, number], winner: number): Term => ({ kind: 'term'
 const show = (x: number, pot: PotType): Term => ({ kind: 'term', invest: [x, x], pot });
 /** A shove for 100bb: the other player, who has `has` in, folds or calls. */
 const jam = (id: string, caller: number, has: number): Act =>
-  act(id, caller, [['fold', fold(caller === SB ? [has, STACK] : [STACK, has], caller === SB ? BB : SB)], ['call', show(STACK, 'allin')]]);
+  act(id, caller, caller === SB ? [has, STACK] : [STACK, has], [['fold', fold(caller === SB ? [has, STACK] : [STACK, has], caller === SB ? BB : SB)], ['call', show(STACK, 'allin')]]);
 
-const ROOT = act('sb:open', SB, [
+const ROOT = act('sb:open', SB, [0.5, 1], [
   ['fold', fold([0.5, 1], BB)],
-  ['limp', act('bb:vs-limp', BB, [
+  ['limp', act('bb:vs-limp', BB, [1, 1], [
     ['check', show(1, 'srp')],
     ['allin', jam('sb:vs-limp-shove', SB, 1)],
-    ['raise', act('sb:vs-iso', SB, [
+    ['raise', act('sb:vs-iso', SB, [1, 4], [
       ['fold', fold([1, 4], BB)],
       ['call', show(4, 'srp')],
       ['allin', jam('bb:vs-iso-shove', BB, 4)],
-      ['3bet', act('bb:vs-limp-3bet', BB, [
+      ['3bet', act('bb:vs-limp-3bet', BB, [10, 4], [
         ['fold', fold([10, 4], SB)],
         ['call', show(10, '3bp')],
-        ['allin', act('sb:vs-limp-jam', SB, [['fold', fold([10, STACK], BB)], ['call', show(STACK, 'allin')]])],
+        ['allin', act('sb:vs-limp-jam', SB, [10, STACK], [['fold', fold([10, STACK], BB)], ['call', show(STACK, 'allin')]])],
       ])],
     ])],
   ])],
-  ['raise', act('bb:vs-open', BB, [
+  ['raise', act('bb:vs-open', BB, [2.5, 1], [
     ['fold', fold([2.5, 1], SB)],
     ['call', show(2.5, 'srp')],
     ['allin', jam('sb:vs-3bet-shove', SB, 2.5)],
-    ['3bet', act('sb:vs-3bet', SB, [
+    ['3bet', act('sb:vs-3bet', SB, [2.5, 10], [
       ['fold', fold([2.5, 10], BB)],
       ['call', show(10, '3bp')],
       ['allin', jam('bb:vs-4bet-shove', BB, 10)],
-      ['4bet', act('bb:vs-4bet', BB, [
+      ['4bet', act('bb:vs-4bet', BB, [22, 10], [
         ['fold', fold([22, 10], SB)],
         ['call', show(22, '4bp')],
-        ['5bet', act('sb:vs-5bet', SB, [['fold', fold([22, STACK], BB)], ['call', show(STACK, 'allin')]])],
+        ['5bet', act('sb:vs-5bet', SB, [22, STACK], [['fold', fold([22, STACK], BB)], ['call', show(STACK, 'allin')]])],
       ])],
     ])],
   ])],
@@ -244,19 +244,24 @@ const strat = (id: string, label: string) => {
   return Array.from({ length: n }, (_, i) => a.sigma[j * n + i]);
 };
 
-const SPECS: { id: string; node: string; kind: string; hero: string; title: string; show: string[] }[] = [
-  { id: 'hu-sb-open', node: 'sb:open', kind: 'hu-open', hero: 'SB', title: 'Heads-up: button first in', show: ['raise', 'limp', 'allin'] },
-  { id: 'hu-bb-vs-limp', node: 'bb:vs-limp', kind: 'hu-vs-limp', hero: 'BB', title: 'Heads-up: BB after a limp', show: ['raise', 'check', 'allin'] },
-  { id: 'hu-sb-vs-iso', node: 'sb:vs-iso', kind: 'hu-vs-iso', hero: 'SB', title: 'Heads-up: limped, BB raises to 4bb', show: ['3bet', 'call', 'allin'] },
-  { id: 'hu-bb-vs-limp-3bet', node: 'bb:vs-limp-3bet', kind: 'hu-vs-3bet', hero: 'BB', title: 'Heads-up: limp-3-bet to 10bb', show: ['allin', 'call'] },
-  { id: 'hu-sb-vs-limp-jam', node: 'sb:vs-limp-jam', kind: 'hu-vs-jam', hero: 'SB', title: 'Heads-up: limp-3-bet, BB shoves', show: ['call'] },
-  { id: 'hu-bb-vs-open', node: 'bb:vs-open', kind: 'hu-vs-open', hero: 'BB', title: 'Heads-up: BB vs a 2.5bb open', show: ['3bet', 'call', 'allin'] },
-  { id: 'hu-sb-vs-3bet', node: 'sb:vs-3bet', kind: 'hu-vs-3bet', hero: 'SB', title: 'Heads-up: button open, BB 3-bets to 10bb', show: ['4bet', 'call', 'allin'] },
-  { id: 'hu-bb-vs-4bet', node: 'bb:vs-4bet', kind: 'hu-vs-4bet', hero: 'BB', title: 'Heads-up: BB 3-bet, button 4-bets to 22bb', show: ['5bet', 'call'] },
-  { id: 'hu-bb-vs-4bet-jam', node: 'bb:vs-4bet-shove', kind: 'hu-vs-jam', hero: 'BB', title: 'Heads-up: BB 3-bet, button shoves', show: ['call'] },
-  { id: 'hu-bb-vs-iso-jam', node: 'bb:vs-iso-shove', kind: 'hu-vs-jam', hero: 'BB', title: 'Heads-up: BB raised a limp, button shoves', show: ['call'] },
-  { id: 'hu-sb-vs-5bet', node: 'sb:vs-5bet', kind: 'hu-vs-jam', hero: 'SB', title: 'Heads-up: button 4-bet, BB shoves', show: ['call'] },
+/** The decisions written out as charts: tree node, kind, and a name for the spot (the only hand-written parts). */
+const SPECS: { id: string; node: string; kind: string; title: string; label: string }[] = [
+  { id: 'hu-sb-open', node: 'sb:open', kind: 'hu-open', title: 'Heads-up: button first in', label: 'First in' },
+  { id: 'hu-bb-vs-limp', node: 'bb:vs-limp', kind: 'hu-vs-limp', title: 'Heads-up: BB after a limp', label: 'vs a limp' },
+  { id: 'hu-bb-vs-open', node: 'bb:vs-open', kind: 'hu-vs-open', title: 'Heads-up: BB vs an open', label: 'vs a raise' },
+  { id: 'hu-sb-vs-iso', node: 'sb:vs-iso', kind: 'hu-vs-iso', title: 'Heads-up: limped, BB raises', label: 'Limp, then a raise' },
+  { id: 'hu-sb-vs-3bet', node: 'sb:vs-3bet', kind: 'hu-vs-3bet', title: 'Heads-up: button open, BB 3-bets', label: 'vs a 3-bet' },
+  { id: 'hu-bb-vs-limp-3bet', node: 'bb:vs-limp-3bet', kind: 'hu-vs-3bet', title: 'Heads-up: limp-3-bet', label: 'vs a limp-3-bet' },
+  { id: 'hu-bb-vs-4bet', node: 'bb:vs-4bet', kind: 'hu-vs-4bet', title: 'Heads-up: BB 3-bet, button 4-bets', label: 'vs a 4-bet' },
+  { id: 'hu-sb-vs-5bet', node: 'sb:vs-5bet', kind: 'hu-vs-jam', title: 'Heads-up: button 4-bet, BB shoves', label: 'Shove over your 4-bet' },
+  { id: 'hu-sb-vs-limp-jam', node: 'sb:vs-limp-jam', kind: 'hu-vs-jam', title: 'Heads-up: limp-3-bet, BB shoves', label: 'Shove after a limp-3-bet' },
+  { id: 'hu-bb-vs-4bet-jam', node: 'bb:vs-4bet-shove', kind: 'hu-vs-jam', title: 'Heads-up: BB 3-bet, button shoves', label: 'Shove over your 3-bet' },
+  { id: 'hu-bb-vs-iso-jam', node: 'bb:vs-iso-shove', kind: 'hu-vs-jam', title: 'Heads-up: BB raised a limp, button shoves', label: 'Shove after you raise a limp' },
+  { id: 'hu-sb-vs-limp-shove', node: 'sb:vs-limp-shove', kind: 'hu-vs-jam', title: 'Heads-up: button limps, BB shoves', label: 'Shove after you limp' },
+  { id: 'hu-sb-vs-3bet-shove', node: 'sb:vs-3bet-shove', kind: 'hu-vs-jam', title: 'Heads-up: button opens, BB shoves', label: 'Shove over your open' },
+  { id: 'hu-bb-vs-open-shove', node: 'bb:vs-open-shove', kind: 'hu-vs-jam', title: 'Heads-up: button shoves first in', label: 'Button shoves first in' },
 ];
+
 /** Round every action to 5% steps per hand, keeping the total at most 1 (largest remainder). */
 function rounded(nodeId: string, labels: string[]): Record<string, number[]> {
   const a = node(nodeId);
@@ -271,9 +276,76 @@ function rounded(nodeId: string, labels: string[]): Record<string, number[]> {
   }
   return out;
 }
+// ---------- structure: how each decision is reached, from the tree ----------
+const SEAT_WORD = ['button', 'big blind'];
+interface Path { player: number; label: string; to: number }
+interface Where { reach: Float64Array; opp: Float64Array; path: Path[]; villainFrom: { node: string; label: string } | null; next: Record<string, string> }
+const WHERE = new Map<string, Where>();
+(function walk(node: Node, reach: Pair, path: Path[], last: ({ node: string; label: string } | null)[]) {
+  if (node.kind === 'term') return;
+  const p = node.player;
+  const next: Record<string, string> = {};
+  node.labels.forEach((l, j) => { const c = node.children[j]; if (c.kind === 'act') next[l] = c.id; });
+  WHERE.set(node.id, { reach: reach[p], opp: reach[1 - p], path, villainFrom: last[1 - p], next });
+  node.labels.forEach((l, j) => {
+    const r: Pair = [reach[0], reach[1]];
+    r[p] = Float64Array.from(reach[p], (x, i) => x * node.sigma[j * n + i]);
+    const c = node.children[j];
+    const to = c.invest[p];
+    const lastNext = [...last];
+    lastNext[p] = { node: node.id, label: l };
+    walk(c, r, [...path, { player: p, label: l, to }], lastNext);
+  });
+})(ROOT, ones(), [], [null, null]);
+
+const specOf = (nodeId: string) => SPECS.find((x) => x.node === nodeId);
+const fmt = (x: number) => `${+x.toFixed(2)}bb`;
+const VERB: Record<string, [string, string]> = { limp: ['limp', 'limps'], raise: ['raise to', 'raises to'], '3bet': ['3-bet to', '3-bets to'], '4bet': ['4-bet to', '4-bets to'], '5bet': ['shove all-in for', 'shoves all-in for'], allin: ['shove all-in for', 'shoves all-in for'], call: ['call', 'calls'], check: ['check', 'checks'] };
+function story(path: Path[], hero: number): string {
+  const parts = path.map((s) => {
+    const me = s.player === hero;
+    const [mine, theirs] = VERB[s.label] ?? [s.label, `${s.label}s`];
+    const amount = s.label === 'limp' || s.label === 'call' || s.label === 'check' ? '' : ` ${fmt(s.to)}`;
+    return `${me ? 'you' : `the ${SEAT_WORD[s.player]}`} ${me ? mine : theirs}${amount}`;
+  });
+  const where = `You are ${hero === SB ? 'on the button (small blind)' : 'in the big blind'}.`;
+  if (!parts.length) return `Heads-up. ${where} You act first.`;
+  const t = parts.join(', ');
+  return `Heads-up. ${t[0].toUpperCase()}${t.slice(1)}.${path.every((s) => s.player !== hero) ? ` ${where}` : ''}`;
+}
+function sizeLabel(a: Act, l: string): string {
+  const p = a.player, toCall = Math.max(...a.invest) - a.invest[p];
+  const c = a.children[a.labels.indexOf(l)];
+  const to = c.invest[p];
+  if (l === 'fold') return 'Fold';
+  if (l === 'check') return 'Check';
+  if (l === 'limp') return `Limp ${fmt(to)}`;
+  if (l === 'call') return `Call ${fmt(toCall)}`;
+  if (l === 'allin' || to >= STACK) return `All-in ${fmt(STACK)}`;
+  return `${l === 'raise' ? 'Raise' : l === '3bet' ? '3-bet' : l === '4bet' ? '4-bet' : l} ${fmt(to)}`;
+}
+const share = (r: Float64Array) => mass(r);
+
 const charts = SPECS.map((s) => {
-  const r = rounded(s.node, s.show);
-  return { id: s.id, kind: s.kind, hero: s.hero, villain: s.hero === 'SB' ? 'BB' : 'SB', title: s.title, actions: Object.fromEntries(s.show.map((l) => [l, rangeStr(r[l])])) };
+  const a = node(s.node), w = WHERE.get(s.node)!;
+  const p = a.player;
+  const labels = a.labels.filter((l) => l !== 'fold');
+  const r = rounded(s.node, labels);
+  const toCall = Math.max(...a.invest) - a.invest[p];
+  const reach = CL.map((_, i) => w.reach[i]);
+  const vf = w.villainFrom ? { chart: specOf(w.villainFrom.node)?.id ?? '', action: w.villainFrom.label } : undefined;
+  return {
+    id: s.id, kind: s.kind, hero: p === SB ? 'SB' : 'BB', villain: p === SB ? 'BB' : 'SB', title: s.title, label: s.label,
+    line: story(w.path, p),
+    pot: a.invest[0] + a.invest[1], toCall, invested: a.invest[p],
+    labels: Object.fromEntries(a.labels.map((l) => [l, sizeLabel(a, l)])),
+    ...(w.path.some((x) => x.player === p) ? { reach: CL.map((hc, i) => (reach[i] >= 0.9995 ? hc : reach[i] >= 0.0005 ? `${hc}:${+reach[i].toFixed(3)}` : null)).filter(Boolean).join(',') } : {}),
+    ...(vf && vf.chart ? { villainFrom: vf } : {}),
+    next: Object.fromEntries(Object.entries(w.next).map(([l, id]) => [l, specOf(id)?.id]).filter(([, id]) => id)),
+    /** share of all deals that reach this decision (both players' lines) */
+    frequency: +(share(w.reach) * share(w.opp)).toFixed(5),
+    actions: Object.fromEntries(labels.map((l) => [l, rangeStr(r[l])])),
+  };
 });
 const ev = Object.fromEntries(SPECS.map((s) => {
   const a = node(s.node), v = NODE_EV.get(s.node)!;
@@ -289,4 +361,4 @@ const meta = {
 fs.writeFileSync('data/preflop/hu-charts.json', JSON.stringify({ meta, charts }, null, 1) + '\n');
 fs.writeFileSync('data/preflop/hu-ev.json', JSON.stringify({ note: 'Heads-up: EV in bb of each action for each hand class (order: classes) at each chart spot, from that decision on.', classes: CL, ev }) + '\n');
 console.log(`EV per hand: SB ${base[0].toFixed(3)}bb, BB ${base[1].toFixed(3)}bb`);
-for (const c of charts) console.log(c.id, Object.entries(c.actions).map(([a, r]) => `${a}: ${(r as string).split(',').filter(Boolean).length} classes`).join(' · '));
+for (const c of charts) console.log(c.id.padEnd(20), `freq ${(100 * c.frequency).toFixed(2)}%`.padEnd(14), Object.entries(c.actions).map(([a, r]) => `${a}: ${(r as string).split(',').filter(Boolean).length}`).join(' · '));

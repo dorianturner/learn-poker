@@ -29,4 +29,4 @@ You hold **Q♦ J♦**: queen high with no showdown value. Your opponent's calli
 
 ## Play it
 
-River bluff or check gives you weak hands on solved rivers: check, bet 75% or bet 150%.
+River bluff or check gives you weak hands on solved rivers: check, bet {{bet btn-bb-srp river_ip 0}} or bet {{bet btn-bb-srp river_ip 1}}.

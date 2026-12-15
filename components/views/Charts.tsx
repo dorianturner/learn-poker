@@ -8,6 +8,7 @@ import { PREFLOP_META } from '@/lib/poker/preflop';
 import { GROUPS, GROUP_LABEL, SEAT_KEYS, SEAT_LABEL, actionShares, reachOf, seatSlug, situationById, situationsFor, type SeatKey, type Situation } from '@/lib/poker/situations';
 import { ALL_CLASSES, type HandClass } from '@/lib/poker/range';
 import { SEAT_IDEAS, seatGameId } from '@/content/preflop-seats';
+import { fillFigures } from '@/lib/content/figures';
 import { gameHref } from '@/content/curriculum';
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -92,7 +93,7 @@ function SeatInner({ seat }: { seat: SeatKey }) {
       </div>
 
       <ul className="seat-ideas">
-        {ideas.points.map((p, i) => <li key={i}>{p}</li>)}
+        {ideas.points.map((p, i) => <li key={i}>{fillFigures(p)}</li>)}
       </ul>
 
       <div className="spot-table" role="list">

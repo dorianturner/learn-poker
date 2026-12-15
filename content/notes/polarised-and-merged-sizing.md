@@ -28,4 +28,4 @@ River on **Q♠ 9♦ 4♣ 2♥ 2♦**, you bet flop and turn and the big blind c
 
 ## Play it
 
-Barrel or give up offers 50% and 125%; River bluff or check offers 75% and 150%. Notice which hands use which size in the solved answers.
+Barrel or give up offers {{bet btn-bb-srp turn_ip 0}} and {{bet btn-bb-srp turn_ip 1}}; River bluff or check offers {{bet btn-bb-srp river_ip 0}} and {{bet btn-bb-srp river_ip 1}}. Notice which hands use which size in the solved answers.

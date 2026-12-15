@@ -212,7 +212,7 @@ export function explain(d: PreflopData, s: Situation, hc: HandClass): PreflopWhy
           : `Limping (calling 1bb first in) wins nothing at once, invites the players behind to raise or call cheaply, and gives up the initiative. Raise the hands worth playing and fold the rest.`;
       } else if (a === 'limp') {
         const iso = actionShares('hu-bb-vs-limp', lineRange([{ chart: 'hu-sb-open', action: 'limp' }]));
-        line = `Limping puts in 0.5bb more; the big blind checks ${pct(iso.check ?? 0)} and raises ${pct(iso.raise ?? 0)} of the time against limps, so weak hands still see cheap flops.`;
+        line = `Limping puts in ${bb(s.toCall)} more; the big blind checks ${pct(iso.check ?? 0)} and raises ${pct(iso.raise ?? 0)} of the time against limps, so weak hands still see cheap flops.`;
       } else {
         const need = s.toCall / s.potIfCall;
         const allIn = s.group === 'vs-allin' || s.potIfCall >= 199;

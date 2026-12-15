@@ -1,7 +1,7 @@
 // Writes scripts/solver/jobs.json: one solve per (scenario, flop), with ranges
 // taken from the preflop charts. Run: npx tsx scripts/solver-jobs.ts
 import fs from 'node:fs';
-import { chartById, actionRange } from '../lib/poker/preflop';
+import { chartById, actionRange, sizeOf } from '../lib/poker/preflop';
 import { rangeToString } from '../lib/poker/range';
 
 const CPB = 20; // chips per big blind in the solver
@@ -37,21 +37,26 @@ const rs = (chart: string, action: string) => rangeToString(actionRange(chartByI
 
 const SRP_ROOT = { flop_ip: '33%, 75%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' };
 const ROOT_ONLY = { cbet_defence: false, turns: 0, rivers: 0 };
+// Pots and stacks follow the preflop charts' sizes: an open to X with the big blind
+// calling and the small blind folding makes 2X + 0.5.
+const STACK = 100;
+const openTo = (seat: string) => sizeOf(chartById(`rfi-${seat.toLowerCase()}`), 'raise');
 const vsBb = (seat: string, flops: string[]) => ({
   scenario: `${seat.toLowerCase()}-bb-srp`, flops,
   oop: rs(`bb-vs-${seat.toLowerCase()}`, 'call'), ip: rs(`rfi-${seat.toLowerCase()}`, 'raise'),
-  pot: 5.5, stack: 97.5, sizes: SRP_ROOT, exports: ROOT_ONLY,
-  meta: { title: `${seat} open, BB call, single-raised pot`, ip: seat, oop: 'BB', preflop: `${seat} 2.5bb, BB calls; SB folds (0.5bb dead)` },
+  pot: 2 * openTo(seat) + 0.5, stack: STACK - openTo(seat), sizes: SRP_ROOT, exports: ROOT_ONLY,
+  meta: { title: `${seat} open, BB call, single-raised pot`, ip: seat, oop: 'BB', preflop: `${seat} opens to ${openTo(seat)}bb, BB calls; SB folds (0.5bb dead)` },
 });
+const threeBetTo = sizeOf(chartById('btn-vs-co'), '3bet');
 
 const scenarios = [
   {
     scenario: 'btn-bb-srp', flops: [...FLOPS, ...FLOPS_EXTRA],
     oop: rs('bb-vs-btn', 'call'), ip: rs('rfi-btn', 'raise'),
-    pot: 5.5, stack: 97.5,
+    pot: 2 * openTo('BTN') + 0.5, stack: STACK - openTo('BTN'),
     sizes: { flop_ip: '33%, 75%', flop_oop_raise: '3x', turn_ip: '50%, 125%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%, 150%', river_oop: '75%', river_oop_raise: '2.5x' },
     exports: { cbet_defence: true, turns: 3, rivers: 2 },
-    meta: { title: 'BTN open, BB call, single-raised pot', ip: 'BTN', oop: 'BB', preflop: 'BTN 2.5bb, BB calls; SB folds (0.5bb dead)' },
+    meta: { title: 'BTN open, BB call, single-raised pot', ip: 'BTN', oop: 'BB', preflop: `BTN opens to ${openTo('BTN')}bb, BB calls; SB folds (0.5bb dead)` },
   },
   vsBb('CO', FLOPS),
   vsBb('HJ', FLOPS),
@@ -59,18 +64,18 @@ const scenarios = [
   {
     scenario: 'sb-bb-srp', flops: FLOPS,
     oop: rs('rfi-sb', 'raise'), ip: rs('bb-vs-sb', 'call'),
-    pot: 6, stack: 97,
+    pot: 2 * openTo('SB'), stack: STACK - openTo('SB'),
     sizes: { flop_oop: '33%, 75%', flop_ip_raise: '3x', flop_ip: '50%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '66%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' },
     exports: { cbet_defence: false, turns: 0, rivers: 0, oop_root: true },
-    meta: { title: 'SB open, BB call, single-raised pot', ip: 'BB', oop: 'SB', preflop: 'Folded to the SB, SB raises to 3bb, BB calls', flop: 'SB acts first and may bet' },
+    meta: { title: 'SB open, BB call, single-raised pot', ip: 'BB', oop: 'SB', preflop: `Folded to the SB, SB raises to ${openTo('SB')}bb, BB calls`, flop: 'SB acts first and may bet' },
   },
   {
     scenario: 'btn-co-3bp', flops: FLOPS,
     oop: rs('co-vs-btn-3bet', 'call'), ip: rs('btn-vs-co', '3bet'),
-    pot: 16.5, stack: 92.5,
+    pot: 2 * threeBetTo + 1.5, stack: STACK - threeBetTo,
     sizes: { flop_ip: '25%, 50%', flop_oop_raise: '3x', turn_ip: '66%', turn_oop: '50%', turn_oop_raise: '3x', river_ip: '75%', river_oop: '75%', river_oop_raise: '2.5x' },
     exports: ROOT_ONLY,
-    meta: { title: 'CO open, BTN 3-bet, CO call, 3-bet pot', ip: 'BTN', oop: 'CO', preflop: 'CO 2.5bb, BTN 3-bets to 7.5bb, blinds fold, CO calls' },
+    meta: { title: 'CO open, BTN 3-bet, CO call, 3-bet pot', ip: 'BTN', oop: 'CO', preflop: `CO opens to ${openTo('CO')}bb, BTN 3-bets to ${threeBetTo}bb, blinds fold, CO calls` },
   },
 ];
 
