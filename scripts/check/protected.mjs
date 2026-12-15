@@ -1,6 +1,5 @@
-// Protected paths: files that define what "correct" means. Used by pr-rules.mjs in CI.
-// The local agent hook asks only about ARCHITECTURAL, below.
-// Keep in sync with .github/CODEOWNERS.
+// Protected paths: files that define what "correct" means. Agents must not change them to make
+// a check pass; the AI reviewers hold changes to them to a stricter bar.
 export const PROTECTED = [
   /^\.github\//,
   /^\.claude\//,
@@ -17,8 +16,9 @@ export const PROTECTED = [
   /^drizzle\//,
   /^tests\/unit\/(contracts|server-contracts)\.test\.ts$/,
 ];
-// The subset that records architectural decisions. The local hook (.claude/hooks/protect.mjs)
-// asks the owner before an agent edits these; the rest of PROTECTED is gated in CI only.
+// The subset that records architectural decisions: the only paths that need the owner.
+// pr-rules.mjs requires the `owner-approved` label for them, and the local hook
+// (.claude/hooks/protect.mjs) asks before an agent edits them. Keep in sync with .github/CODEOWNERS.
 export const ARCHITECTURAL = [
   /^docs\/ARCHITECTURE\.md$/,
   /^docs\/decisions\//,
