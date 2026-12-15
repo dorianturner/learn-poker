@@ -101,8 +101,8 @@ const HU_GROUP: Record<string, string> = { open: 'sb-open', 'vs-open': 'bb-vs-op
 
 /** As the preflop raiser (betting first in position, or after a check). */
 const ATTACK: Record<FlopClass, Heuristic> = {
-  'a-high-dry': H('Ace-high dry flop, as the raiser', 'Bet almost every hand.', 'You hold more aces and strong hands (range advantage) and few turn cards change who is ahead, so betting wins often and costs little. Both sizes work.'),
-  'a-high-wet': H('Ace-high flop with draws, as the raiser', 'Bet often; check some weak hands that have no draw.', 'You keep the range advantage, but draws give the caller equity, so your bets need a reason: value, protection or a draw.'),
+  'a-high-dry': H('Ace-high dry flop, as the raiser', 'Bet most of your range, often big; check some weak hands to protect your checks.', 'You hold more aces and strong hands (range advantage) and few turn cards change who is ahead, so betting wins often. Checking some hands keeps the caller from attacking every check.'),
+  'a-high-wet': H('Ace-high flop with draws, as the raiser', 'Check about half; bet value, protection and your best draws.', 'You keep the range advantage, but draws give the caller equity, so your bets need a reason: value, protection or a draw.'),
   'high-dry': H('King or queen-high dry flop, as the raiser', 'Bet small with most of your range.', 'The raiser has most of the high cards and overpairs; a small bet is enough because the caller has few strong hands.'),
   'high-wet': H('King or queen-high flop with draws', 'Bet less often; when you bet, bet bigger.', 'The caller has many draws and pairs. Big bets charge draws and protect top pair; weak hands check.'),
   middle: H('Middle flop (T–8 high)', 'Check about half the time; when you bet, bet big.', 'These cards hit the caller’s suited connectors and small pairs, so your range advantage shrinks. Bet overpairs, strong top pairs and good draws.'),
@@ -110,7 +110,7 @@ const ATTACK: Record<FlopClass, Heuristic> = {
   paired: H('Paired flop, as the raiser', 'Bet small, often.', 'Few hands connect with a paired board, so the caller has to give up a lot; a small bet does the work.'),
   monotone: H('Monotone flop, as the raiser', 'Check more, and bet small when you bet.', 'Three of a suit means anyone can already have a flush or a draw; nobody has a big edge, so pots stay small.'),
 };
-const THREE_BET_POT = H('Flop in a 3-bet pot, as the 3-bettor', 'Bet most flops; check more only on low, connected boards.', 'Your 3-bet range is much stronger than a calling range (overpairs, AK, AQ), and the pot is already big compared to the stacks.');
+const THREE_BET_POT = H('Flop in a 3-bet pot, as the 3-bettor', 'Bet most dry flops; check about half on wet, middle and low boards.', 'Your 3-bet range is much stronger than a calling range (overpairs, AK, AQ), and the pot is already big compared to the stacks.');
 
 /** Defending against a c-bet. */
 const DEFENCE: Record<FlopClass, Heuristic> = {
