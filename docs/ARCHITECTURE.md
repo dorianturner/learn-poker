@@ -5,8 +5,8 @@
 
 This file says how the code is shaped and which rules hold it in shape. Every rule names what
 enforces it. A rule that nothing enforces belongs in `REVIEW.md` (the AI reviewer checks it) or
-nowhere. The product spec (`Poker training platform project specification.md`) is the original
-design brief and is **not** kept current; see `docs/decisions/0001-guardrails-and-living-docs.md`.
+nowhere. There is no product spec: what the product is lives in `content/curriculum.ts`, and why
+in the decision records; see `docs/decisions/0002-retire-product-spec.md`.
 
 ## Shape
 
