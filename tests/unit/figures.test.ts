@@ -4,7 +4,8 @@
 import fs from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { allNoteIds, loadNote } from '@/lib/notes';
-import { compactRange, fillFigures, figure, play } from '@/lib/content/figures';
+import { compactRange, fillFigures, figure, mix, play } from '@/lib/content/figures';
+import zlibSync from 'node:zlib';
 import { SEAT_IDEAS } from '@/content/preflop-seats';
 import { actionShares, chartReach, SITUATIONS } from '@/lib/poker/situations';
 import { chartById } from '@/lib/poker/preflop';
@@ -108,5 +109,57 @@ describe('rules of thumb', () => {
     expect(heuristicFor('seat-bb:vs-open', { seat: 'BB', group: 'vs-open', villain: 'BTN' })!.title).toMatch(/button/);
     expect(heuristicFor('hu-bb:vs-3bet', { chart: 'hu-bb-vs-limp-3bet', group: 'vs-3bet' })!.title).toMatch(/limp-raise/);
     expect(heuristicFor('seat-btn:vs-3bet', { heroIP: true, group: 'vs-3bet' })!.title).toMatch(/in position/);
+  });
+});
+
+describe('claims the heuristics notes make about the solves', () => {
+  const m = JSON.parse(zlibSync.gunzipSync(fs.readFileSync('public/solutions/manifest.json.gz')).toString('utf8'));
+  const mx = (s: string, line: string, cls: string, i: number) => mix(m.spots, [s, line, cls, String(i)]);
+  const TURN = 'x-b0-c-*-x', RIVER = 'x-b0-c-*-x-b0-c-*-x';
+  it('flop', () => {
+    const check = (c: string) => mx('ip-srp', 'x', c, 0);
+    // paired: bet small very often; dry high flops: rarely checked; monotone, low and middle: checked more than half
+    expect(mx('ip-srp', 'x', 'paired', 1)).toBeGreaterThan(0.5);
+    expect(mx('ip-srp', 'x', 'paired', 2)).toBeLessThan(0.15);
+    expect(check('high-dry')).toBeLessThan(0.35);
+    expect(mx('ip-srp', 'x', 'high-dry', 1)).toBeGreaterThan(mx('ip-srp', 'x', 'high-dry', 2));
+    expect(check('a-high-dry')).toBeLessThan(0.4);
+    expect(mx('ip-srp', 'x', 'a-high-dry', 2)).toBeGreaterThan(mx('ip-srp', 'x', 'a-high-dry', 1));
+    for (const c of ['monotone', 'low', 'middle']) expect(check(c), c).toBeGreaterThan(0.5);
+    expect(mx('ip-srp', 'x', 'middle', 2)).toBeGreaterThan(mx('ip-srp', 'x', 'middle', 1));
+    // defenders fold more than MDF; raise low and paired flops, not monotone ones; raise less against the big bet
+    expect(mx('ip-srp', 'x-b0', 'any', 0)).toBeGreaterThan(0.25);
+    expect(mx('ip-srp', 'x-b1', 'any', 0)).toBeGreaterThan(0.43);
+    expect(mx('ip-srp', 'x-b0', 'monotone', 2)).toBeLessThan(Math.min(mx('ip-srp', 'x-b0', 'low', 2), mx('ip-srp', 'x-b0', 'paired', 2)) / 3);
+    expect(mx('ip-srp', 'x-b1', 'any', 2)).toBeLessThan(mx('ip-srp', 'x-b0', 'any', 2));
+  });
+  it('turn and river', () => {
+    const check = (c: string) => mx('btn-bb-srp', TURN, c, 0);
+    expect(check('any')).toBeLessThan(0.5);
+    for (const c of ['overcard', 'straightening', 'flush-completing', 'brick']) expect(check('pairs-board'), c).toBeGreaterThan(check(c));
+    for (const c of ['straightening', 'flush-completing']) expect(Math.abs(check(c) - check('brick')), c).toBeLessThan(0.08);
+    // river bluff-catching: close to MDF (43% and 60% folds)
+    expect(Math.abs(mx('btn-bb-srp', `${RIVER}-b0`, 'any', 0) - 0.43)).toBeLessThan(0.08);
+    expect(Math.abs(mx('btn-bb-srp', `${RIVER}-b1`, 'any', 0) - 0.6)).toBeLessThan(0.08);
+  });
+  it('3-bet pots and heads-up', () => {
+    expect(mx('btn-co-3bp', 'x', 'any', 0)).toBeLessThan(0.4);
+    for (const c of ['high-dry', 'a-high-dry']) expect(mx('btn-co-3bp', 'x', c, 0), c).toBeLessThan(0.25);
+    for (const c of ['middle', 'low']) expect(mx('btn-co-3bp', 'x', c, 0), c).toBeGreaterThan(0.45);
+    expect(mx('hu-srp', 'x', 'a-high-dry', 1)).toBeGreaterThan(0.5);
+    for (const c of ['low', 'middle']) expect(mx('hu-srp', 'x', c, 0), c).toBeGreaterThan(0.5);
+    expect(mx('hu-srp', 'x-b1', 'any', 0)).toBeGreaterThan(mx('hu-srp', 'x-b0', 'any', 0));
+  });
+  it('preflop', () => {
+    expect(play('K9o', 'rfi-co')).toBe('raise');
+    expect(play('K8o', 'rfi-co')).toBe('fold');
+    expect(play('76s', 'rfi-co')).toBe('fold');
+    expect(play('K9o', 'co-vs-btn-3bet')).toBe('fold');
+    expect(play('A5s', 'btn-vs-utg')).toMatch(/3-bet/);
+    expect(share('btn-vs-bb-3bet', 'fold')).toBeGreaterThan(share('co-vs-btn-3bet', 'fold'));
+    expect(share('bb-vs-utg', 'fold')).toBeLessThan(share('bb-vs-btn', 'fold'));
+    expect(play('J4o', 'hu-sb-open')).toBe('limp');
+    expect(play('K5o', 'hu-sb-open')).toBe('raise');
+    expect(share('hu-sb-vs-3bet', 'allin')).toBeGreaterThan(share('hu-sb-vs-3bet', '4bet'));
   });
 });

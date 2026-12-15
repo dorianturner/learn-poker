@@ -5,18 +5,18 @@ prerequisites: []
 ---
 ## The rule
 
-**Move up with 30–40 buy-ins for the next stake; move down if you drop below 20 buy-ins for your current one.**
+**Move up a stake when you have 30–40 buy-ins for it. Move down if you drop below 20 buy-ins for the stake you play.** A **buy-in** is the 100 big blinds you sit down with.
 
 ## Why
 
-Even a winning player has long losing stretches. Cash-game results swing by roughly **80–100bb per 100 hands** (the standard deviation) at 6-max, while a good win rate at NL25 is around **3–8bb per 100**. Over 10,000 hands, a 5bb/100 winner has a meaningful chance of being down, and runs of 20 buy-ins lost happen to winning players.
+Even a winning player has long losing runs. A good win rate at NL25 is around **3–8 big blinds per 100 hands**, but the luck in any 100 hands is worth about **80–100 big blinds** either way. So luck easily hides skill: over 10,000 hands a solid winner can still be down, and losing 20 buy-ins in a row happens to good players.
 
-A **buy-in** is 100bb: £25 at NL25. A bankroll of 30–40 buy-ins means you can survive those runs without going broke or playing scared. Moving down at 20 protects the bankroll before a bad run becomes a disaster; it is a rule, not a judgement on your skill.
+At NL25 a buy-in is £25. A bankroll of 30–40 buy-ins lets you ride out those runs without going broke or playing scared. Moving down at 20 protects the bankroll before a bad run becomes a disaster. It is a rule, not a verdict on your skill.
 
 Two practical points:
 
 - **Your bankroll is money you can lose without changing your life.** Rent and bills are not bankroll.
-- **Judge your play by decisions, not results.** Results over a few thousand hands are mostly noise; this course scores every decision so you can see what is actually improving. The session log shows your results with a confidence interval for the same reason.
+- **Judge your play by decisions, not results.** Results over a few thousand hands are mostly luck, so this course marks every decision instead, to show what is really improving. For the same reason, the session log shows your results with a range of likely true win rates, not just one number.
 
 ## Worked example
 

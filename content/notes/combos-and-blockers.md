@@ -5,32 +5,32 @@ prerequisites: [rules-and-hand-rankings]
 ---
 ## The rule
 
-**Pairs have 6 combos, suited hands 4, offsuit hands 12.** Every card you can see, in your hand or on the board, removes combos from your opponent's range: that is a **blocker**.
+**A pair can be dealt 6 ways, a suited hand 4 ways, an offsuit hand 12 ways.** Every card you can see, in your hand or on the table, cuts the ways your opponent can hold certain hands. A card that does that is a **blocker**.
 
 ## Why
 
-A **combo** is one exact two-card holding, such as A♠K♦. There are 1,326 two-card combos in a deck.
+A **combo** is one exact two-card hand, such as A♠ K♦. There are 1,326 possible two-card hands in a deck.
 
-- A pocket pair such as QQ: choose 2 of the 4 queens = **6** combos.
-- A suited hand such as AKs: one per suit = **4** combos.
-- An offsuit hand such as AKo: 4 aces × 4 kings, minus the 4 suited = **12** combos.
+- **A pair**, such as two queens: pick 2 of the 4 queens. That is **6** ways.
+- **A suited hand**, such as ace-king of the same suit (AKs): one per suit, **4** ways.
+- **An offsuit hand**, such as ace-king of different suits (AKo): 4 aces × 4 kings = 16, minus the 4 suited ones = **12** ways.
 
-So AK as a whole is 16 combos, nearly three times as many as any one pair.
+So ace-king of any kind can be dealt 16 ways: almost three times as often as any one pair.
 
-When cards are visible, count only the combos left. For a pair with *n* of the rank left in the deck, combos = *n* × (*n* − 1) ÷ 2. For two different ranks with *a* and *b* left, combos = *a* × *b*, minus any suited ones you are excluding or plus only the suited ones you want.
+Once you can see some cards, count only what is left. For a pair, if *n* cards of that rank are unseen, there are *n* × (*n* − 1) ÷ 2 combos. For two different ranks with *a* and *b* unseen, there are *a* × *b*.
 
-Blockers matter most when ranges are narrow. If you hold the A♠ on a board with three spades, your opponent cannot have the nut flush. If you hold a king on a K-high board, your opponent has fewer combos of top pair, so a bluff is more likely to get folds.
+Blockers matter most when your opponent's possible hands are few. If you hold the A♠ and three spades are on the table, your opponent cannot have the best possible flush. If you hold a king on a king-high board, your opponent has fewer ways to hold a king, so a bluff is more likely to work.
 
 ## Worked example
 
-The flop is **K♠ 8♦ 3♣** and you hold **K♥ Q♥**. How many combos of **KK** (a set of kings) can your opponent have?
+The flop is **K♠ 8♦ 3♣** and you hold **K♥ Q♥**. How many ways can your opponent have three kings (a pair of kings in their hand)?
 
-Two kings are visible (K♠ on the board, K♥ in your hand), so 2 are left. Combos = 2 × 1 ÷ 2 = **1**.
+Two kings are already visible (one on the table, one in your hand), so 2 are left. Combos = 2 × 1 ÷ 2 = **1**.
 
-How many combos of **AK**? Aces: 4 left. Kings: 2 left. Combos = 4 × 2 = **8**, down from 16.
+How many ways can they have ace-king? 4 aces are left and 2 kings: 4 × 2 = **8**, down from 16.
 
-And **88**? Three eights left: 3 × 2 ÷ 2 = **3** combos. Your king blocks top pair heavily, but the sets are 1 + 3 + 3 = 7 combos of KK, 88 and 33.
+And a pair of eights? Three eights are left: 3 × 2 ÷ 2 = **3**. So your king cuts down their kings a lot, but they still have 1 + 3 + 3 = 7 ways to hold three of a kind (kings, eights or threes).
 
 ## Play it
 
-Combo counter names a hand class and shows the cards that are gone. Type how many combos are left.
+Practise this in Hand review: when a hand is close, count your opponent's combos before you look at the answer.

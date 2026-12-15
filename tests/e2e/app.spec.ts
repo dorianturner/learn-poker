@@ -54,7 +54,7 @@ test('a postflop round gives solver feedback and a grade', async ({ page }) => {
 
 test('home has one next step, and no Today', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('link', { name: /Read next/ })).toHaveAttribute('href', '/n/rules-and-hand-rankings');
+  await expect(page.getByRole('link', { name: /Read next/ })).toHaveAttribute('href', '/n/poker-words');
   await expect(page.getByText('Today')).toHaveCount(0);
 });
 

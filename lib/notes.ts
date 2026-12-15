@@ -13,7 +13,7 @@ function figureData(): FigureData {
   if (!DATA) {
     const e = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'data', 'preflop', 'equity.json'), 'utf8'));
     const m = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(process.cwd(), 'public', 'solutions', 'manifest.json.gz'))).toString('utf8'));
-    DATA = { eq: { ev: {}, eq: e.eq, pairs: e.pairs }, scenarios: m.scenarios };
+    DATA = { eq: { ev: {}, eq: e.eq, pairs: e.pairs }, scenarios: m.scenarios, spots: m.spots };
   }
   return DATA;
 }

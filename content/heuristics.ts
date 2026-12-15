@@ -128,8 +128,8 @@ const DEFENCE_BIG = 'Against a big bet, fold more and raise less: a big bet is a
 const TURN: Record<TurnClass, Heuristic> = {
   overcard: H('Turn overcard', 'Keep betting: an overcard to the flop helps the raiser’s range more than the caller’s.', 'The raiser has more of the big cards. Bet with hands that improved or have equity, and as bluffs with hands that block the caller’s strong hands.'),
   'pairs-board': H('Turn pairs the board', 'Barrel less, and smaller.', 'The pair rarely changes who is ahead, so value hands keep betting and bluffs give up.'),
-  'flush-completing': H('Turn completes a flush', 'Slow down without a flush or a flush card.', 'The caller holds many draws. Bet your flushes, and bluff with the ace or king of the suit, which block the best flushes.'),
-  straightening: H('Turn completes straights', 'Slow down; bet strong hands and good blockers.', 'Connected cards are the caller’s part of the deck.'),
+  'flush-completing': H('Turn completes a flush', 'Keep betting about as often, but with flushes and the high cards of the suit.', 'The caller holds many draws. Bet your flushes, and bluff with the ace or king of the suit, which block the best flushes.'),
+  straightening: H('Turn completes straights', 'Keep betting about as often, but with straights, strong hands and blockers; give up bare air.', 'Connected cards are the caller’s part of the deck, so the hands that bet change even when the frequency does not.'),
   brick: H('Blank turn', 'Keep the pressure on: barrel value and the best draws, often bigger.', 'Nothing changed, so the range edge you had on the flop still holds, and draws need charging.'),
 };
 

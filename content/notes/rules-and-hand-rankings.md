@@ -1,19 +1,21 @@
 ---
 stage: 1
 games: [hand-ranking-duel]
-prerequisites: []
+prerequisites: [poker-words]
 ---
 ## The rule
 
-Your hand is the **best five cards from seven**: your two hole cards plus the five on the board. Hands rank in a fixed order, and when two hands share a rank, **kickers break the tie**.
+Your hand is the **best five cards you can make from seven**: your two cards plus the five on the table. Hands rank in a fixed order. When two hands are the same kind, the **kicker** (the next-highest card) decides.
 
 ## Why
 
-No-Limit Hold'em deals each player two private cards, then five shared cards in three steps: the **flop** (three cards), the **turn** (one) and the **river** (one). There is a betting round before the flop and after each step. At showdown, each player makes the best five-card hand from any mix of their two cards and the five on the board, and may use both, one or neither of their own cards.
+In No-Limit Hold'em each player gets two private cards. Then five shared cards are dealt face up in three steps: the **flop** (three cards), the **turn** (one) and the **river** (one). There is a round of betting before the flop and after each step.
 
-The ranks, strongest first:
+If more than one player is left at the end, everyone shows their cards: the **showdown**. Each player makes the best five-card hand they can from their two cards and the five on the table. You can use both your cards, one of them, or neither.
 
-| Rank | Example | Combos in a deck |
+The hands, strongest first:
+
+| Hand | Example | How many ways to make it |
 | --- | --- | --- |
 | Straight flush | 9♠ 8♠ 7♠ 6♠ 5♠ | 40 |
 | Four of a kind | Q Q Q Q 7 | 624 |
@@ -25,21 +27,21 @@ The ranks, strongest first:
 | One pair | K K 8 6 2 | 1,098,240 |
 | High card | A Q 9 6 3 | 1,302,540 |
 
-The order follows rarity: the rarer a hand, the higher it ranks. Aces play high or low: A-2-3-4-5 is the lowest straight and 10-J-Q-K-A the highest. Suits never break ties.
+The rarer a hand, the higher it ranks. An ace can be high or low: A-2-3-4-5 is the lowest straight and 10-J-Q-K-A the highest. Suits never break a tie.
 
-Ties are broken card by card. Two pair compares the top pair, then the second pair, then the fifth card. One pair compares the pair, then up to three kickers. A flush compares its highest card, then the next, down all five. If the best five cards are identical, the pot is **split**.
+To break a tie, compare card by card. Two pair: the top pair first, then the second pair, then the last card. One pair: the pair, then each of the other three cards in turn. A flush: the highest card, then the next, down all five. If the best five cards are exactly the same, the players **split** the pot.
 
 ## Worked example
 
 The board is **K♠ K♦ 9♣ 5♥ 2♠**. You hold **A♣ Q♦**; your opponent holds **Q♣ J♠**.
 
-- You: K K A Q 9, a pair of kings with ace, queen, nine kickers.
-- Opponent: K K Q J 9, a pair of kings with queen, jack, nine.
+- Your best five: K K A Q 9. A pair of kings (from the board) with ace, queen and nine.
+- Theirs: K K Q J 9. The same pair of kings with queen, jack and nine.
 
-Both have the board's pair of kings, so compare kickers: your ace beats their queen. You win.
+You both have the board's kings, so look at the next card: your ace beats their queen. You win.
 
-Change the board to **K♠ K♦ A♥ Q♥ J♣**. Now both players' best five cards are K K A Q J straight off the board (your A♣ Q♦ add nothing better). The pot is split.
+Now change the board to **K♠ K♦ A♥ Q♥ J♣**. Both players' best five cards are K K A Q J, all from the board; neither hand improves on it. The pot is split.
 
 ## Play it
 
-Hand ranking duel shows two holdings on one board. Pick the winner, or Split, before the clock runs out.
+Hand ranking duel shows two hands on one board. Pick the winner, or Split.

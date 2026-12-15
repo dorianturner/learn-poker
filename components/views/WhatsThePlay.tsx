@@ -17,7 +17,7 @@ const PLAY_GAMES: GameId[] = [
 ];
 export const PLAY_POOL: string[] = PLAY_GAMES.filter((g) => gameById(g));
 
-/** Ten real hands drawn from every stage; later stages a little more often. */
+/** Real hands drawn from every stage; later stages a little more often. */
 export function WhatsThePlayView() {
   const { d, ready } = useProgress();
   const meta = gameById('whats-the-play')!;

@@ -5,32 +5,30 @@ prerequisites: [c-bet-sizing, mdf-and-defending]
 ---
 ## The rule
 
-**Barrel turn cards that help your range or complete nothing for your opponent; give up your bluffs on bricks that change nothing.** Keep betting with value and with draws that picked up equity.
+**After your flop bet is called, keep betting most turns. Slow down when the turn pairs the board.** Let the card decide which hands bet: strong hands, draws that got better, and hands holding the cards the turn completes.
 
 ## Why
 
-After a flop c-bet is called, the caller's range is stronger than before: it has folded its worst hands. The turn card decides who it helps.
+When your flop bet is called, your opponent's hands are stronger than before: they have folded their worst. The turn card decides who it helps. Sort turn cards into kinds (the numbers are from the button vs big blind solve, after the button bet {{bet btn-bb-srp flop_ip 0}} on the flop and was called):
 
-Sort turn cards into classes:
+- **Overcards** (a card higher than everything on the board, such as an ace or king on a queen-high flop) help the raiser, who has more high cards. The button checks only {{mix btn-bb-srp x-b0-c-*-x overcard 0}} of them.
+- **Cards that complete straights** (a 6 on 9-8-4) help the caller, who plays many middling connected hands. The button still bets about as often (it checks {{mix btn-bb-srp x-b0-c-*-x straightening 0}}), but with different hands: the straights it made and hands holding the straight cards, not hands with nothing.
+- **Cards that complete flushes** help whoever has more flush draws. The button checks {{mix btn-bb-srp x-b0-c-*-x flush-completing 0}}, about as often as other turns, and bets its flushes and its high cards of that suit.
+- **Cards that pair the board** are the turn the button checks most: {{mix btn-bb-srp x-b0-c-*-x pairs-board 0}} of the time. The pair rarely changes who is ahead, so bluffs give up.
+- **Blanks** (a 2 on K-8-4 of different suits) change nothing. Strong hands keep betting; hands with nothing mostly give up, because your opponent now holds pairs that will not fold to a blank. The button checks {{mix btn-bb-srp x-b0-c-*-x brick 0}}.
 
-- **Overcards to the board** (an A or K on a Q-high board): help the preflop raiser, who has more big cards. Good barrel cards.
-- **Cards that pair the top card**: mostly good for the raiser, whose range holds more top pairs.
-- **Low cards that connect** (a 6 on 9-8-4): complete straights and two pair for the caller, who defended many middling suited and connected hands. Bad barrel cards.
-- **Flush-completing cards**: help whoever holds more flush draws; when the caller has more of them, the raiser slows down.
-- **Bricks** (a 2 on K-8-4 rainbow): change nothing. The bettor's value hands keep betting; air with no equity mostly gives up, because the caller's range is now made of pairs that will not fold to a brick.
+The turn is also when a hand can **gain** a draw. A hand that picked up a flush draw or straight draw becomes a good bet, even if it would have checked on the flop.
 
-The turn is also where **equity gained** matters. A hand that picked up a flush draw or straight draw on the turn becomes a good semi-bluff even if it was a give-up on the flop.
-
-Sizes in the solves: {{bet btn-bb-srp turn_ip 0}} for range bets on good cards, {{bet btn-bb-srp turn_ip 1}} (an overbet) when you have a strong nut advantage, for example when the turn makes the top end of your range stronger and your opponent's capped.
+The solve's turn sizes are {{bet btn-bb-srp turn_ip 0}} for most bets and {{bet btn-bb-srp turn_ip 1}} (bigger than the pot) when you hold many more of the best hands, for example when the turn makes your strongest hands stronger and your opponent cannot have them.
 
 ## Worked example
 
-You opened the button, bet {{bet btn-bb-srp flop_ip 0}} on **K♦ 8♠ 3♥** and were called.
+You raised on the button, bet {{bet btn-bb-srp flop_ip 0}} on **K♦ 8♠ 3♥** and were called.
 
-- Turn **A♣**: an overcard that hits your range (AK, AA, A8s) far more than the big blind's (it 3-bets most strong aces). **Good** barrel card.
-- Turn **7♥**: a low card that gives the big blind 76s, 97s and 87 straight draws and two-pair chances. **Bad** for your bluffs; bet your strong hands, check your air.
-- Turn **2♠**: a brick. Keep betting top pair and better; give up air without any draw.
+- **Turn A♣:** a card higher than the board that helps you far more than the big blind (you have ace-king, aces and ace-eight suited; the big blind re-raised most of its strong aces). **Keep betting.**
+- **Turn 7♥:** gives the big blind straight draws with 7-6 and 9-6, and two pairs with 8-7 and 7-3. Bet your strong hands and your new draws; check hands with nothing.
+- **Turn 2♠:** a blank. Keep betting a king or better; give up hands with no pair and no draw.
 
 ## Play it
 
-Turn card sort shows flop, line and turn: say good or bad barrel card. Barrel or give up asks for check, {{bet btn-bb-srp turn_ip 0}} or {{bet btn-bb-srp turn_ip 1}} on solved turns.
+Barrel or give up asks you to check, bet {{bet btn-bb-srp turn_ip 0}} or bet {{bet btn-bb-srp turn_ip 1}} on solved turns.

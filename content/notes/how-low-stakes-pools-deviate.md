@@ -5,31 +5,31 @@ prerequisites: [bluff-catching, polarised-and-merged-sizing]
 ---
 ## The rule
 
-**Low-stakes pools under-bluff rivers and over-call small bets. Value-bet thinner, and fold more to big bets and raises.**
+**At low stakes, players bluff the river too rarely and call small bets too often. So bet for value with more hands, and fold more often to big bets and raises.**
 
 ## Why
 
-Equilibrium strategy is a defence: it cannot be beaten, but it does not take the most from players who make predictable mistakes. At NL25, the pool (all the players you meet, taken together) makes a few mistakes so consistently that you should change your strategy against them by default:
+The solver's strategy is a safe default: nobody can beat it. But it does not win the most from players who make the same mistakes again and again. At low stakes such as NL25 (25p/25c blinds), the **pool** (all the players you meet, taken together) makes a few mistakes so often that you should adjust for them from the start:
 
-| Pool tendency | Why it happens | Your adjustment |
+| What the pool does | Why | What you do |
 | --- | --- | --- |
-| Bluffs rivers too rarely, especially with big bets and raises | Bluffing feels risky; giving up is easy | Fold more bluff-catchers to big river bets; fold most one-pair hands to river raises |
-| Calls small bets too often | "It's only a small bet" | Value-bet thinner and smaller-to-medium with medium hands; bluff less into small-bet calls |
-| Folds too often to 3-bets preflop | Plays fit-or-fold | 3-bet more, especially in position |
-| C-bets flop and gives up turn | One-and-done betting | Float flops in position; bet when checked to on the turn |
-| Rarely check-raises as a bluff | Check-raises are usually value | Fold more marginal hands to check-raises |
+| Bluffs the river too rarely, especially with big bets and raises | Bluffing feels risky; giving up is easy | Fold more of your medium hands to big river bets; fold most one-pair hands to river raises |
+| Calls small bets too often | "It's only a small bet" | Bet small-to-medium with medium hands for value; bluff less when they will call a small bet |
+| Folds too often to re-raises before the flop | Plays only hands that hit the flop | Re-raise more, especially when you will act last |
+| Bets the flop, then gives up on the turn | One bet and done | Call flop bets when you act last, and bet when they check the turn |
+| Rarely check-raises as a bluff | Check-raises are usually strong hands | Fold more medium hands to check-raises |
 
-These are pool averages. Individual players differ, and a regular who knows this pattern may do the opposite. Use HUD stats (next note) to tell them apart.
+These are averages. Each player is different, and a good regular may do the opposite. Use HUD statistics (next note) to tell players apart.
 
-The equilibrium answer is still your baseline: you deviate from it on purpose, in the direction of the mistake, and by an amount that matches how big the mistake is.
+The solver's play stays your starting point. Change it on purpose, in the direction of the mistake, and by about as much as the mistake.
 
 ## Worked example
 
-River, pot **20bb**. A player you have no reads on bets **20bb** (pot) into you, and you hold a bluff-catcher.
+On the river the pot is **20bb**. A player you know nothing about bets **20bb** (the size of the pot), and your hand beats only bluffs.
 
-- Equilibrium: you need 33% bluffs to call; a balanced player would have them, so you call with your better bluff-catchers.
-- Low-stakes pool: a pot-sized river bet is bluffed perhaps half as often as equilibrium, around 15–20%. Each call loses about (0.67 × 20) − (0.17 × 40) ≈ 6.6bb on average. **Fold** all but the best bluff-catchers.
+- **Against a perfect player:** you need 33% bluffs to call. A perfect player has them, so you call with your better hands of this kind.
+- **Against the low-stakes pool:** a pot-sized river bet is a bluff perhaps half as often, say 17% of the time. Then a call wins 40bb 17% of the time and loses 20bb 83% of the time: 0.17 × 40 − 0.83 × 20 ≈ **−10bb** on average. **Fold** all but your very best hands of this kind.
 
 ## Play it
 
-Exploit mode replays solved river spots with the villain locked to a named tendency, for example "Bluffs rivers half as often as equilibrium". Your EV is computed against that locked strategy.
+Exploit mode replays solved river spots against a player with a named habit, such as "bluffs rivers half as often as the solve". Your result is worked out against that habit.

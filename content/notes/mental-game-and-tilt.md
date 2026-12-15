@@ -23,7 +23,7 @@ Write yours down. When one fires, notice it, and take the action you agreed in a
 
 A **stop-loss** is a fixed loss (for example 3 buy-ins) at which you stop for the day, decided before you sit down, not in the moment. It does not change your expected win rate; it stops the worst sessions from getting worse while you are tilted.
 
-The Session log asks for a **tilt rating from 1 to 5** after every session. Over time, compare your results and your Today scores on high-tilt days against calm ones.
+The Session log asks for a **tilt rating from 1 to 5** after every session. Over time, compare your results and your game scores on high-tilt days against calm ones.
 
 ## Worked example
 

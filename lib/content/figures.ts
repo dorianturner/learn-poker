@@ -16,16 +16,22 @@
 //   {{bet SCENARIO STREET_WHO N}}       the Nth bet size of a postflop solve ("bet btn-bb-srp flop_ip 0" -> "33%")
 //   {{spot-pot SCENARIO}} {{spot-stack SCENARIO}}  pot and stacks on the flop of a postflop solve
 //   {{spr SCENARIO}}                    stack-to-pot ratio on that flop ("5.6")
+//   {{geo SCENARIO N}}                  the pot fraction that gets the flop stack in over N equal bets ("65%")
+//   {{mix SCENS LINE CLASS I}}          how often the solve takes its Ith action (0 = check or fold) at LINE,
+//                                      averaged over every solved flop of CLASS ("58%"). SCENS is a comma list
+//                                      of scenarios, or ip-srp (UTG, HJ, CO and BTN against the BB). LINE writes
+//                                      dealt cards as * ("x-b0-c-*-x"); on such lines CLASS is the turn class.
+//                                      CLASS may be "any".
 //                                      (postflop figures need the solve manifest: server only)
 import { chartById, sizeOf, strategyFor, actionRange } from '@/lib/poker/preflop';
 import { actionShares, chartReach } from '@/lib/poker/situations';
 import { ALL_CLASSES } from '@/lib/poker/range';
 import { RANKS } from '@/lib/poker/cards';
 import type { PreflopData } from '@/lib/explain/preflop';
-import type { ScenarioMeta } from '@/lib/solutions';
+import type { ScenarioMeta, SpotRow } from '@/lib/solutions';
 
 /** What the server passes in: the equity table and the postflop solves' settings. */
-export interface FigureData { eq?: PreflopData; scenarios?: Record<string, ScenarioMeta> }
+export interface FigureData { eq?: PreflopData; scenarios?: Record<string, ScenarioMeta>; spots?: SpotRow[] }
 import { ACTION_WORD, equityVs } from '@/lib/explain/preflop';
 
 const pct = (x: number, dp = 0) => `${(x * 100).toFixed(dp)}%`;
@@ -76,7 +82,7 @@ export function play(h: string, chart: string): string {
 }
 
 export function figure(token: string, data: FigureData = {}): string {
-  const { eq, scenarios } = data;
+  const { eq, scenarios, spots } = data;
   const sc = () => {
     const x = scenarios?.[args[0]];
     if (!x) throw new Error(`figures: no solved scenario ${args[0]}`);
@@ -115,8 +121,26 @@ export function figure(token: string, data: FigureData = {}): string {
     case 'spot-pot': return bb(sc().pot_bb);
     case 'spot-stack': return bb(sc().stack_bb);
     case 'spr': return (sc().stack_bb / sc().pot_bb).toFixed(1);
+    case 'mix': return pct(mix(spots, args));
+    case 'geo': return pct((Math.pow(1 + 2 * (sc().stack_bb / sc().pot_bb), 1 / Number(args[1])) - 1) / 2);
     default: throw new Error(`figures: unknown {{${token}}}`);
   }
+}
+
+const SCEN_ALIAS: Record<string, string[]> = { 'ip-srp': ['utg-bb-srp', 'hj-bb-srp', 'co-bb-srp', 'btn-bb-srp'] };
+
+/** The average frequency of one action over the solved spots of a line and board class. */
+export function mix(spots: SpotRow[] | undefined, [scens, line, cls, idx]: string[]): number {
+  if (!spots) throw new Error('figures: {{mix}} needs the solve manifest');
+  const want = new Set(scens.split(',').flatMap((x) => SCEN_ALIAS[x] ?? [x]));
+  const dealt = line.includes('*');
+  const rows = spots.filter((r) => {
+    const [sc, , l] = r[0].split('/');
+    return want.has(sc) && l.replace(/[2-9TJQKA][cdhs]/g, '*') === line && (cls === 'any' || (dealt ? r[3] : r[2]) === cls);
+  });
+  const i = Number(idx);
+  if (!rows.length || !(i >= 0) || rows.some((r) => r[5].length !== rows[0][5].length || i >= r[5].length)) throw new Error(`figures: no spots for {{mix ${scens} ${line} ${cls} ${idx}}}`);
+  return rows.reduce((a, r) => a + r[5][i], 0) / rows.length;
 }
 
 /** Replace every {{...}} in a text. Unknown tokens throw, so a bad note fails the build. */

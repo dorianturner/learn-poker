@@ -5,41 +5,41 @@ prerequisites: [how-low-stakes-pools-deviate]
 ---
 ## The rule
 
-**VPIP, PFR, 3-bet and fold-to-c-bet each map to a concrete adjustment.** Read the gaps between them, not just the numbers.
+**A few statistics about an opponent each point to a clear change in your play.** Look at the gaps between them, not just the numbers.
 
 ## Why
 
-A HUD (heads-up display) summarises how an opponent has played so far. It is allowed on most sites as long as it uses only hands you played or watched; check your site's rules. It is never real-time advice, and this course does not provide one.
+A **HUD** (heads-up display) is software that shows, next to each opponent, how they have played so far. Most sites allow one as long as it only uses hands you played or watched; check your site's rules. It summarises the past. It never gives advice during a hand, and this course never does either.
 
-The four stats that matter most:
+The four statistics that matter most:
 
-| Stat | Meaning | Typical regular (6-max) |
+| Statistic | What it measures | Typical regular at a 6-player table |
 | --- | --- | --- |
-| **VPIP** | % of hands where they put money in voluntarily | 22–27% |
-| **PFR** | % of hands where they raised preflop | 18–23% |
-| **3-bet** | % of chances where they 3-bet | 6–9% |
-| **Fold to c-bet** | % of times they fold to a flop c-bet | 40–50% |
+| **VPIP** | How often they put money in before the flop by choice | 22–27% |
+| **PFR** | How often they raise before the flop | 18–23% |
+| **3-bet** | How often they re-raise when they get the chance | 6–9% |
+| **Fold to c-bet** | How often they fold to a bet on the flop from the raiser | 40–50% |
 
 How to read them:
 
-- **VPIP much higher than PFR** (say 40/10): a loose-passive player who calls too much. Value-bet thinner and bigger; bluff less.
-- **Very low VPIP and PFR** (12/10): a nit. Steal their blinds; fold to their 3-bets and big bets.
-- **High 3-bet** (12%+): 3-betting light. 4-bet some bluffs, call more in position.
-- **High fold to c-bet** (60%+): c-bet any two cards with a small size.
-- **Low fold to c-bet** (30%): c-bet mostly for value; give up air.
+- **VPIP much higher than PFR** (say 40 and 10): they call a lot and rarely raise. Bet more of your good hands, and bigger; bluff less.
+- **Both very low** (12 and 10): a very tight player. Raise their blinds often; fold to their re-raises and big bets.
+- **High 3-bet** (12% or more): they re-raise with weak hands. Re-raise them back with some bluffs, and call more when you will act last.
+- **High fold to c-bet** (60% or more): bet small on the flop with any two cards.
+- **Low fold to c-bet** (30%): bet the flop mostly with good hands; give up hands with nothing.
 
-Stats need a sample. VPIP and PFR settle after about 100 hands; 3-bet and fold-to-c-bet need several hundred because the situations are rarer.
+The numbers need enough hands to mean anything. VPIP and PFR settle after about 100 hands; 3-bet and fold to c-bet need several hundred, because those spots come up less often.
 
 ## Worked example
 
-HUD line: **VPIP 45 · PFR 8 · 3-bet 2 · Fold to c-bet 28** over 300 hands.
+The HUD shows **VPIP 45 · PFR 8 · 3-bet 2 · Fold to c-bet 28** over 300 hands.
 
-This player calls preflop almost half the time, rarely raises and rarely folds to c-bets. Against them:
+This player plays almost half their hands, rarely raises, and rarely folds to a flop bet. Against them:
 
-- Raise bigger preflop for value (they call anyway).
-- C-bet for value with top pair and better; check back air.
-- On the river, bet your medium hands for value; their calling range is full of weaker pairs.
+- Raise bigger with your good hands before the flop: they call anyway.
+- Bet the flop with top pair or better; check hands with nothing.
+- On the river, bet your medium hands for value: they call with many weaker pairs.
 
 ## Play it
 
-Profile the player shows a HUD line and four adjustments. Pick the one that makes the most money.
+Exploit mode deals spots against players with named habits like these.

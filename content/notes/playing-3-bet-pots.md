@@ -5,27 +5,27 @@ prerequisites: [spr-and-commitment, range-and-nut-advantage]
 ---
 ## The rule
 
-**In 3-bet pots ranges are stronger and the SPR is lower, so the 3-bettor c-bets more often and smaller.**
+**In re-raised (3-bet) pots both players' hands are stronger and the stacks are small next to the pot, so the re-raiser bets the flop more often and uses smaller sizes.**
 
 ## Why
 
-When you 3-bet and get called, both ranges are narrower: yours is value hands plus a few suited bluffs; the caller's is pairs, suited broadways and strong aces that did not 4-bet.
+When you re-raise and get called, both players have fewer, stronger hands. Yours are good hands plus a few suited bluffs. The caller's are pairs, suited high cards and strong aces that did not re-raise again.
 
-Two things change compared with single-raised pots:
+Two things change compared with a pot that was raised once:
 
-1. **Range advantage is larger on high boards.** The 3-bettor has all the AA, KK, QQ and AK; the caller usually 4-bets those or has fewer of them.
-2. **The SPR is around 5**, so the pot grows quickly. A small c-bet of 25–33% still sets up a stack-off by the river, while keeping your weaker hands in the betting range.
+1. **On high boards, the re-raiser is even further ahead.** It has all the aces, kings, queens and ace-kings; the caller usually re-raises again with those, or has fewer of them.
+2. **The SPR is about {{spr btn-co-3bp}}**, so the pot grows fast. A bet of a quarter to a third of the pot still sets up an all-in by the river, while letting your weaker hands bet too.
 
-So the standard plan is a **small c-bet with a large part of the range** on most boards, using {{bet btn-co-3bp flop_ip 1}} on boards where the caller's range connects (middling connected boards) or where you hold the nut advantage and want to grow the pot faster.
+The solve offers {{bet btn-co-3bp flop_ip 0}} and {{bet btn-co-3bp flop_ip 1}}. It bets most flops, and checks more on middling, connected boards that hit the caller's hands.
 
 ## Worked example
 
-You 3-bet the cutoff from the button and they call. Pot {{spot-pot btn-co-3bp}}, stacks {{spot-stack btn-co-3bp}}.
+You re-raise the cutoff from the button and they call. The pot is {{spot-pot btn-co-3bp}} and the stacks are {{spot-stack btn-co-3bp}}.
 
-**A♠ 8♦ 4♣.** You have every AK and AQ and most of the overpairs. The cutoff has few aces (it 4-bets AK, folds weak aces). Bet **{{bet btn-co-3bp flop_ip 0}}** with most of your range.
+**A♠ 8♦ 4♣.** You have every ace-king and ace-queen and most of the high pairs. The cutoff has few aces (it re-raises ace-king and folds weak aces). Bet with almost everything: the solve checks only {{mix btn-co-3bp x a-high-dry 0}} of dry ace-high flops, and bets the bigger {{bet btn-co-3bp flop_ip 1}} more than the smaller {{bet btn-co-3bp flop_ip 0}} ({{mix btn-co-3bp x a-high-dry 2}} against {{mix btn-co-3bp x a-high-dry 1}}).
 
-**8♥ 7♥ 5♣.** The cutoff flats 87s, 76s, 65s, 99–55 often; you have overpairs but no straights. Bet less often; when you bet, use **{{bet btn-co-3bp flop_ip 1}}** with overpairs and strong draws, and check many of your ace-high hands.
+**8♥ 7♥ 5♣.** The cutoff calls re-raises with 8-7, 7-6 and 6-5 suited and pairs from fives to nines; you have high pairs but no straights. Bet less often (the solve checks {{mix btn-co-3bp x middle 0}} of middle flops). When you bet, use **{{bet btn-co-3bp flop_ip 1}}** with high pairs and strong draws, and check many of your ace-high hands.
 
 ## Play it
 
-3-bet pot flop puts you on the button as the 3-bettor: check, bet {{bet btn-co-3bp flop_ip 0}} or bet {{bet btn-co-3bp flop_ip 1}}, scored against solved strategies.
+3-bet pot flop puts you on the button as the re-raiser: check, bet {{bet btn-co-3bp flop_ip 0}} or bet {{bet btn-co-3bp flop_ip 1}}, marked against the solve.
