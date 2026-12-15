@@ -1,4 +1,16 @@
 {
+  "app/api/account/route.ts": {
+    "swallowed-catch": 1
+  },
+  "app/api/progress/route.ts": {
+    "swallowed-catch": 1
+  },
+  "app/api/sync/route.ts": {
+    "swallowed-catch": 2
+  },
+  "app/n/[id]/page.tsx": {
+    "non-null": 1
+  },
   "auth.ts": {
     "any": 1,
     "eslint-disable": 1
@@ -6,38 +18,84 @@
   "components/Account.tsx": {
     "eslint-disable": 1
   },
+  "components/ProgressProvider.tsx": {
+    "swallowed-catch": 8
+  },
+  "components/SwRegister.tsx": {
+    "swallowed-catch": 1
+  },
   "components/game/GameFrame.tsx": {
     "any": 1,
     "eslint-disable": 1
+  },
+  "components/game/games/seatPreflop.tsx": {
+    "non-null": 1
   },
   "components/game/registry.ts": {
     "any": 2,
     "eslint-disable": 2
   },
+  "components/views/LearningPath.tsx": {
+    "non-null": 1
+  },
+  "components/views/RealPlay.tsx": {
+    "non-null": 1
+  },
+  "components/views/WhatsThePlay.tsx": {
+    "non-null": 1
+  },
+  "content/curriculum.ts": {
+    "non-null": 2
+  },
   "db/index.ts": {
     "double-cast": 3
   },
+  "lib/content/figures.ts": {
+    "non-null": 4
+  },
   "lib/hh/score.ts": {
-    "double-cast": 1
+    "double-cast": 1,
+    "non-null": 2
   },
   "lib/poker/preflop.ts": {
     "double-cast": 1
   },
+  "lib/progress/derive.ts": {
+    "non-null": 2
+  },
   "lib/server/progress.ts": {
-    "double-cast": 6
+    "double-cast": 6,
+    "non-null": 2
   },
   "lib/store/db.ts": {
     "any": 1,
     "eslint-disable": 1
   },
+  "lib/store/sync.ts": {
+    "swallowed-catch": 1
+  },
+  "lib/theme.ts": {
+    "swallowed-catch": 1
+  },
+  "scripts/preflop/solve.ts": {
+    "non-null": 2
+  },
+  "sw/sw.ts": {
+    "non-null": 1,
+    "swallowed-catch": 1
+  },
   "tests/e2e/app.spec.ts": {
     "skipped-test": 1
   },
   "tests/unit/contracts.test.ts": {
+    "conditional-skip": 3,
     "double-cast": 1
   },
   "tests/unit/server-contracts.test.ts": {
     "double-cast": 2
+  },
+  "tests/unit/solutions.test.ts": {
+    "conditional-skip": 1
   },
   "tests/unit/sync.test.ts": {
     "double-cast": 1
