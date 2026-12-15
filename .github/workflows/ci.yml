@@ -27,12 +27,27 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run build
+      # On a PR, run the guardrail scripts again as the base branch has them, so a PR can't
+      # loosen the rules it is judged by (docs/decisions/0003-autonomous-merging.md).
+      - name: Guardrails from the base branch
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags --depth=1 origin ${{ github.event.pull_request.base.sha }}
+          mkdir -p "$RUNNER_TEMP/base"
+          git archive ${{ github.event.pull_request.base.sha }} scripts/check | tar -x -C "$RUNNER_TEMP/base"
+          node "$RUNNER_TEMP/base/scripts/check/escape-hatches.mjs"
+          node "$RUNNER_TEMP/base/scripts/check/doc-paths.mjs"
 
-  # Title, size, protected files. Only on pull requests.
+  # Title, size, architectural files. Only on pull requests. Runs pr-rules as the base
+  # branch has it, so a PR can't change the rules it is judged by.
   pr-rules:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,8 +55,40 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - run: node scripts/check/pr-rules.mjs
+      - run: |
+          mkdir -p "$RUNNER_TEMP/base"
+          git archive "$BASE_SHA" scripts/check | tar -x -C "$RUNNER_TEMP/base"
+          node "$RUNNER_TEMP/base/scripts/check/pr-rules.mjs"
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          EVENT_ACTION: ${{ github.event.action }}
+          OWNER: ${{ github.repository_owner }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # A push makes owner labels stale: remove them, so the owner re-adds them after reading
+  # the new commits.
+  strip-labels:
+    if: >-
+      github.event_name == 'pull_request' && github.event.action == 'synchronize' &&
+      (contains(github.event.pull_request.labels.*.name, 'owner-approved') ||
+       contains(github.event.pull_request.labels.*.name, 'large-ok'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - if: contains(github.event.pull_request.labels.*.name, 'owner-approved')
+        run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/owner-approved"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+      - if: contains(github.event.pull_request.labels.*.name, 'large-ok')
+        run: gh api -X DELETE "repos/$REPO/issues/$PR/labels/large-ok"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}

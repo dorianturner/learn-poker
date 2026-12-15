@@ -67,7 +67,7 @@ Arrows point the way imports may go. Nothing points up.
 | Sync API behaviour | `tests/unit/server-contracts.test.ts` (protected) |
 | No new `any`, `@ts-ignore`, double casts, skipped or focused tests | `scripts/check/escape-hatches.mjs` (ratchet; baseline in `scripts/check/escape-hatches.baseline.json`) |
 | Docs name only files that exist | `scripts/check/doc-paths.mjs` |
-| PR title type, 400-line cap, protected files need `owner-approved` | `scripts/check/pr-rules.mjs` (CI) |
+| PR title type, 400-line cap, architectural files need the owner's `owner-approved` (since the last push) | `scripts/check/pr-rules.mjs` (CI, run from the base branch) |
 
 ## Patterns to copy
 

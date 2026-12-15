@@ -2,15 +2,21 @@
 // Pull request rules, run by CI on every PR (see .github/workflows/ci.yml).
 //   1. Title starts with a type: feat, fix, refactor, test, chore, docs, perf.
 //   2. At most 400 changed lines of code, unless the PR has the `large-ok` label.
-//   3. Changes to protected paths need the `owner-approved` label, which only the
-//      owner adds, after reading the change. Agents never add it.
+//   3. Changes to architectural paths (ARCHITECTURAL in protected.mjs) need the
+//      `owner-approved` label, which only the owner adds, after reading the change.
+//      Other protected paths are judged by the AI reviewers (docs/decisions/0003).
 //   4. A `refactor:` PR must not change the contract tests: if they need changing,
 //      behaviour changed and it is not a refactor.
 //
+// Owner labels (`owner-approved`, `large-ok`) count only when the owner added them since the
+// last push: CI strips them on every push, a run triggered by a push ignores them, and
+// otherwise the PR's timeline must show the owner as whoever added each label last.
+//
 // Env: PR_TITLE, PR_LABELS (comma-separated), BASE_SHA (the PR's base commit).
-// Locally: PR_TITLE="fix: x" BASE_SHA=origin/main node scripts/check/pr-rules.mjs
+// In CI also: PR_NUMBER, EVENT_ACTION, OWNER, GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_API_URL.
+// Locally (labels taken on trust): PR_TITLE="fix: x" BASE_SHA=origin/main node scripts/check/pr-rules.mjs
 import { execFileSync } from 'node:child_process';
-import { CONTRACT_TESTS, PROTECTED } from './protected.mjs';
+import { ARCHITECTURAL, CONTRACT_TESTS } from './protected.mjs';
 
 const MAX_LINES = 400;
 const TYPES = ['feat', 'fix', 'refactor', 'test', 'chore', 'docs', 'perf'];
@@ -29,16 +35,55 @@ const NOT_CODE = [
   /\.baseline\.json$/,
 ];
 
+const OWNER_LABELS = ['owner-approved', 'large-ok'];
+
 const title = process.env.PR_TITLE ?? '';
-const labels = (process.env.PR_LABELS ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 const base = process.env.BASE_SHA;
 if (!base) {
   console.error('BASE_SHA is not set.');
   process.exit(2);
 }
+const labels = await verifiedLabels((process.env.PR_LABELS ?? '').split(',').map((s) => s.trim()).filter(Boolean));
+
+async function verifiedLabels(raw) {
+  const { PR_NUMBER: pr, EVENT_ACTION: action, OWNER: owner, GITHUB_TOKEN: token, GITHUB_REPOSITORY: repo } = process.env;
+  if (!pr) {
+    if (process.env.CI) {
+      console.error('PR_NUMBER is not set: in CI, owner labels must be checked against the PR timeline.');
+      process.exit(2);
+    }
+    return raw;
+  }
+  // A push makes any owner label stale; the strip-labels job removes it.
+  if (action === 'synchronize') return raw.filter((l) => !OWNER_LABELS.includes(l));
+  if (!raw.some((l) => OWNER_LABELS.includes(l))) return raw;
+  if (!owner || !token || !repo) {
+    console.error('OWNER, GITHUB_TOKEN and GITHUB_REPOSITORY are needed to check owner labels.');
+    process.exit(2);
+  }
+  const api = process.env.GITHUB_API_URL ?? 'https://api.github.com';
+  const lastAdder = {};
+  for (let page = 1; ; page++) {
+    const res = await fetch(`${api}/repos/${repo}/issues/${pr}/timeline?per_page=100&page=${page}`, {
+      headers: { authorization: `Bearer ${token}`, accept: 'application/vnd.github+json' },
+    });
+    if (!res.ok) {
+      console.error(`Reading the PR timeline failed: ${res.status} ${await res.text()}`);
+      process.exit(2);
+    }
+    const events = await res.json();
+    for (const e of events) if (e.event === 'labeled') lastAdder[e.label?.name] = e.actor?.login;
+    if (events.length < 100) break;
+  }
+  return raw.filter((l) => {
+    if (!OWNER_LABELS.includes(l) || lastAdder[l] === owner) return true;
+    console.log(`Ignoring \`${l}\`: added by ${lastAdder[l] ?? 'unknown'}, not the owner (${owner}).`);
+    return false;
+  });
+}
 
 // --no-renames: a rename is reported as a deletion plus an addition, so the old path is matched
-// against PROTECTED too (with renames on, numstat prints `dir/{old => new}`, which matches nothing).
+// against the gated patterns too (with renames on, numstat prints `dir/{old => new}`, which matches nothing).
 // -z: paths are printed verbatim, NUL-terminated, so spaces, tabs and quotes can't break parsing.
 const numstat = execFileSync('git', ['diff', '--numstat', '--no-renames', '-z', `${base}...HEAD`], { encoding: 'utf8' })
   .split('\0')
@@ -63,10 +108,10 @@ if (codeLines > MAX_LINES && !labels.includes('large-ok')) {
   );
 }
 
-const touched = numstat.map((f) => f.file).filter((f) => PROTECTED.some((re) => re.test(f)));
+const touched = numstat.map((f) => f.file).filter((f) => ARCHITECTURAL.some((re) => re.test(f)));
 if (touched.length && !labels.includes('owner-approved')) {
   errors.push(
-    'Protected files changed. The owner must read them and add the `owner-approved` label:\n' +
+    'Architectural files changed. The owner must read them and add the `owner-approved` label:\n' +
       touched.map((f) => `    ${f}`).join('\n'),
   );
 }
@@ -78,7 +123,7 @@ if (type === 'refactor') {
   }
 }
 
-console.log(`PR: type=${type ?? 'none'}, ${codeLines} changed lines of code, protected files: ${touched.length}, labels: ${labels.join(', ') || 'none'}`);
+console.log(`PR: type=${type ?? 'none'}, ${codeLines} changed lines of code, architectural files: ${touched.length}, labels: ${labels.join(', ') || 'none'}`);
 if (errors.length) {
   console.error('\n' + errors.map((e) => `- ${e}`).join('\n'));
   process.exit(1);

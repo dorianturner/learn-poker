@@ -43,9 +43,11 @@ Read `docs/ARCHITECTURE.md` before changing structure, and `REVIEW.md` for what 
 3. **Plan first for anything non-trivial**: new module, new dependency, schema change, a change
    across more than one area of `lib/`. Write the plan (goal, approach, files, how you'll verify,
    what gets deleted) and wait for approval before coding.
-4. **Protected files** (listed in `.github/CODEOWNERS`) define what "correct" means. Don't change
-   them to make your change pass. If one genuinely needs changing, say so in the PR; the owner
-   adds the `owner-approved` label. Never add that label yourself.
+4. **Protected files** (`PROTECTED` in `scripts/check/protected.mjs`) define what "correct"
+   means. Don't change them to make your change pass; if one genuinely needs changing, say why
+   in the PR, and review holds it to a stricter bar. The architectural subset
+   (`ARCHITECTURAL`, also in `.github/CODEOWNERS`) needs the owner's `owner-approved` label.
+   Never add a label yourself.
 5. **Respect the boundaries.** `npm run check:boundaries` tells you how to fix a violation; follow
    its message rather than restructuring around it.
 6. **Tests:** test behaviour through public functions (engines, `derive`, parsers, API routes),
