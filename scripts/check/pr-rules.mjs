@@ -37,12 +37,15 @@ if (!base) {
   process.exit(2);
 }
 
-const numstat = execFileSync('git', ['diff', '--numstat', `${base}...HEAD`], { encoding: 'utf8' })
-  .split('\n')
+// --no-renames: a rename is reported as a deletion plus an addition, so the old path is matched
+// against PROTECTED too (with renames on, numstat prints `dir/{old => new}`, which matches nothing).
+// -z: paths are printed verbatim, NUL-terminated, so spaces, tabs and quotes can't break parsing.
+const numstat = execFileSync('git', ['diff', '--numstat', '--no-renames', '-z', `${base}...HEAD`], { encoding: 'utf8' })
+  .split('\0')
   .filter(Boolean)
-  .map((l) => {
-    const [a, d, file] = l.split('\t');
-    return { file, lines: (Number(a) || 0) + (Number(d) || 0) };
+  .map((rec) => {
+    const [a, d, ...rest] = rec.split('\t');
+    return { file: rest.join('\t'), lines: (Number(a) || 0) + (Number(d) || 0) };
   });
 
 const errors = [];
