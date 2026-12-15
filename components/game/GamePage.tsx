@@ -5,6 +5,7 @@ import { Suspense, useEffect, useMemo, useState } from 'react';
 import { gameById } from '@/content/curriculum';
 import { spotLabel } from '@/content/spots';
 import type { Mode } from '@/lib/progress/types';
+import { SESSION_SIZE } from '@/lib/progress/derive';
 import { GameFrame, type Source } from './GameFrame';
 import { loadGame } from './registry';
 import type { GameImpl } from './types';
@@ -27,12 +28,9 @@ function Inner({ id }: { id: string }) {
 
   const source: Source | null = useMemo(() => {
     if (!impl) return null;
-    const kind = meta.type;
     return {
-      kind,
-      size: kind === 'sprint' ? 1000 : impl.roundSize ?? 10,
-      seconds: meta.seconds,
-      scoring: kind === 'sprint' ? 'points' : meta.target.kind === 'pct' ? 'pct' : 'grade',
+      size: SESSION_SIZE,
+      scoring: meta.target.kind === 'pct' ? 'pct' : 'grade',
       next: async (index, rand) => {
         const q = await impl.make({ rand, spot, mode, index });
         return q === null ? null : { game: id, impl, q };

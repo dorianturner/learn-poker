@@ -106,7 +106,7 @@ export function makeSeatGame(o: SeatGameOpts): GameImpl<Q> {
           spot: o.spotOf(s), hand, action: name(action), ok: null, evLost,
           summary: good ? `Good: ${name(action)}` : `Best: ${name(w.best)}`,
           rows: s.actions.map((x) => ({ label: name(x), freq: w.freqs[x] ?? 0, evLoss: Math.max(0, bestEv - evs[x]), chosen: x === action })),
-          why: whyOf(good), footnote,
+          why: whyOf(good), footnote, heuristic: { heroIP: s.heroIP ?? undefined, group: s.group, seat: s.seat, villain: s.villain ?? undefined, chart: s.id },
         };
       }
       // 6-max: marked against the chart
@@ -117,7 +117,7 @@ export function makeSeatGame(o: SeatGameOpts): GameImpl<Q> {
         pct: Math.round((100 * (w.freqs[action] ?? 0)) / (top || 1)),
         summary: ok ? `Good: ${name(action)}` : `Chart: ${name(w.best)}`,
         rows: s.actions.map((x) => ({ label: name(x), freq: w.freqs[x] ?? 0, evLoss: null, chosen: x === action })),
-        why: whyOf(ok), footnote,
+        why: whyOf(ok), footnote, heuristic: { heroIP: s.heroIP ?? undefined, group: s.group, seat: s.seat, villain: s.villain ?? undefined, chart: s.id },
       };
     },
     Feedback({ q }) {

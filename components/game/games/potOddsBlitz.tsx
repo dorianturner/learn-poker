@@ -23,6 +23,7 @@ const game: GameImpl<Q> = {
     return {
       spot: q.spot, hand: `${q.bet}bb into ${q.pot}bb`, action: `${a}%`, ok: a === q.answer, evLost: null,
       summary: `${q.bet} ÷ (${q.pot} + ${q.bet} + ${q.bet}) = ${q.answer}%`,
+      why: `You call ${q.bet}bb to win the ${q.pot}bb pot plus their ${q.bet}bb bet, so the pot after your call is ${+(q.pot + 2 * q.bet).toFixed(2)}bb and your ${q.bet}bb is ${q.answer}% of it. You need to win at least that often for the call to break even.`,
     };
   },
   View({ q, submit, locked }) {

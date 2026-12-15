@@ -43,4 +43,4 @@ If you think your hand wins at least one time in four against their betting rang
 
 ## Play it
 
-Pot odds blitz shows a pot and a bet. Pick the equity you need from four choices, as fast as you can.
+Pot odds shows a pot and a bet. Pick the equity you need from four choices; after each answer you see the sum and the common sizes to remember.

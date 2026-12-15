@@ -150,7 +150,9 @@ export async function recompute(db: DB, userId: string, spots: Set<string>) {
   const rs = (await db.select().from(S.rounds).where(and(eq(S.rounds.userId, userId), eq(S.rounds.mode, 'path')))).map(toRound);
   const gRows = await db.select().from(S.gates).where(eq(S.gates.userId, userId));
   const overrides: GateOverride[] = gRows.filter((g) => g.overrideAt).map((g) => ({ gate: g.stage, on: g.overridden, at: g.overrideAt!.getTime() }));
-  for (const g of computeGates(rs, overrides)) {
+  // gates look at each game's last few Path decisions
+  const pathDs = (await db.select().from(S.decisions).where(and(eq(S.decisions.userId, userId), eq(S.decisions.mode, 'path')))).map(toDecision);
+  for (const g of computeGates(rs, overrides, pathDs)) {
     const cur = gRows.find((r) => r.stage === g.gate);
     const passedAt = g.passedAt ? new Date(g.passedAt) : null;
     if ((cur?.passedAt?.getTime() ?? null) !== (passedAt?.getTime() ?? null)) {

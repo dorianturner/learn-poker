@@ -1,7 +1,7 @@
 // Pure derivations from raw progress: spot state (mastery + spaced repetition),
 // gates, stage status and per-game bests. Used on the device and on the server.
 import { GAMES, GATE_STAGES, STAGES, GameMeta, gameById, gameHref, gateGames, noteById, noteHref } from '@/content/curriculum';
-import { CLEAN_EV, Grade, gradeAtLeast, gradeFromEv } from '@/lib/scoring';
+import { CLEAN_EV, Grade, gradeAtLeast, gradeFromEv, gradeRound } from '@/lib/scoring';
 import type { Decision, GateOverride, ProgressData, Round } from './types';
 
 export const DAY = 86_400_000;
@@ -105,10 +105,59 @@ export function computeSpotStates(decisions: Decision[]): Map<string, SpotState>
   return out;
 }
 
-/** Does a Path round meet a game's gate target? */
-export function meetsTarget(g: GameMeta, r: Round): boolean {
+/** Questions in one session of any game. */
+export const SESSION_SIZE = 5;
+/** How many recent decisions a game's standing (and its gate) looks at: the last four sessions. */
+export const WINDOW = 20;
+
+/** A game's level over its last WINDOW Path decisions. */
+export interface Standing {
+  /** decisions counted, up to WINDOW */
+  n: number;
+  /** % of good plays (pct games) */
+  score: number | null;
+  /** grade from EV lost (grade games) */
+  grade: Grade | null;
+  /** n reached WINDOW and the level meets the game's target */
+  met: boolean;
+}
+
+function levelOf(g: GameMeta, recent: Decision[]): Standing {
   const t = g.target;
-  if (t.kind === 'points' || t.kind === 'pct') return (r.score ?? -1) >= t.value;
+  if (t.kind === 'grade') {
+    const ev = recent.filter((d) => d.evLost !== null).map((d) => d.evLost as number);
+    const grade = ev.length ? gradeRound(ev) : null;
+    return { n: recent.length, score: null, grade, met: ev.length >= WINDOW && !!grade && gradeAtLeast(grade, t.value) };
+  }
+  const score = recent.length ? Math.round((100 * recent.filter(isClean).length) / recent.length) : null;
+  return { n: recent.length, score, grade: null, met: recent.length >= WINDOW && (score ?? -1) >= t.value };
+}
+
+const gameDecisions = (g: GameMeta, ds: Decision[]) =>
+  ds.filter((d) => d.game === g.id && d.mode === 'path' && !d.replayOf).sort((a, b) => a.at - b.at);
+
+/** Where a game stands now: its last WINDOW Path decisions against its target. */
+export function standing(g: GameMeta, ds: Decision[]): Standing {
+  return levelOf(g, gameDecisions(g, ds).slice(-WINDOW));
+}
+
+/** When a game's standing first met its target, or null. */
+export function firstMetAt(g: GameMeta, ds: Decision[]): number | null {
+  const all = gameDecisions(g, ds);
+  for (let i = WINDOW; i <= all.length; i++) if (levelOf(g, all.slice(i - WINDOW, i)).met) return all[i - 1].at;
+  return null;
+}
+
+/**
+ * Rounds played before sessions (10 hands, or timed sprints) passed a gate on
+ * their own. They still count, so nobody loses a passed stage; 5-hand sessions
+ * never do, the gate looks at the last WINDOW decisions instead.
+ */
+export function legacyMeets(g: GameMeta, r: Round): boolean {
+  if (r.n < 10) return false;
+  const t = g.target;
+  if (g.legacyPoints !== undefined) return (r.score ?? -1) >= g.legacyPoints;
+  if (t.kind === 'pct') return (r.score ?? -1) >= t.value;
   return r.grade !== null && gradeAtLeast(r.grade as Grade, t.value);
 }
 
@@ -122,7 +171,7 @@ export interface GateStatus {
   passedAt: number | null;
 }
 
-export function computeGates(rounds: Round[], overrides: GateOverride[]): GateStatus[] {
+export function computeGates(rounds: Round[], overrides: GateOverride[], decisions: Decision[] = []): GateStatus[] {
   const out: GateStatus[] = [];
   for (const gate of GATE_STAGES) {
     const stage = STAGES.find((s) => s.n === gate)!;
@@ -131,10 +180,12 @@ export function computeGates(rounds: Round[], overrides: GateOverride[]): GateSt
     const games = gateGames(stage);
     for (const gid of games) {
       const g = gameById(gid)!;
-      const hit = rounds.filter((r) => r.game === gid && r.mode === 'path' && meetsTarget(g, r)).sort((a, b) => a.at - b.at)[0];
-      if (hit) {
+      const legacy = rounds.filter((r) => r.game === gid && r.mode === 'path' && legacyMeets(g, r)).sort((a, b) => a.at - b.at)[0]?.at ?? null;
+      const rolling = firstMetAt(g, decisions);
+      const at = legacy !== null && rolling !== null ? Math.min(legacy, rolling) : legacy ?? rolling;
+      if (at !== null) {
         met.push(gid);
-        passedAt = Math.max(passedAt, hit.at);
+        passedAt = Math.max(passedAt, at);
       }
     }
     const ov = [...overrides].filter((o) => o.gate === gate).sort((a, b) => b.at - a.at)[0];
@@ -197,8 +248,7 @@ export function gameBests(rounds: Round[]): Map<string, GameBest> {
 export function gameBadge(g: GameMeta, b?: GameBest): string {
   if (!b) return 'new';
   if (g.target.kind === 'grade') return b.bestGrade ?? '–';
-  if (g.target.kind === 'pct') return b.bestScore !== null ? `${Math.round(b.bestScore)}%` : '–';
-  return b.bestScore !== null ? String(b.bestScore) : '–';
+  return b.bestScore !== null ? `${Math.round(b.bestScore)}%` : '–';
 }
 
 export interface Derived {
@@ -227,7 +277,7 @@ export function stageGameIds(): Set<string> {
 export function derive(p: ProgressData, now = Date.now()): Derived {
   // spots of games that no longer exist (or are hidden until their data ships) stay in the raw data but not in views
   const spots = new Map([...computeSpotStates(p.decisions)].filter(([, s]) => gameById(s.game)));
-  const gates = computeGates(p.rounds, p.gateOverrides);
+  const gates = computeGates(p.rounds, p.gateOverrides, p.decisions);
   const statuses = stageStatuses(gates);
   return {
     spots, gates, statuses, current: currentStage(statuses), bests: gameBests(p.rounds),

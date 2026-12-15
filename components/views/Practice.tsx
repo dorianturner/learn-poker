@@ -51,7 +51,7 @@ export function PracticeView() {
           return (
             <div key={g.id} className="card-tile">
               <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
-                <span className="meta">Stage {s.n} · {g.type === 'sprint' ? 'Sprint' : 'Round'}</span>
+                <span className="meta">Stage {s.n} · 5 questions</span>
               </div>
               <h3 style={{ display: 'flex', gap: 8, alignItems: 'center' }}><Icon name="file-code" />{g.title}</h3>
               <p className="meta" style={{ margin: 0 }}>{g.line}</p>

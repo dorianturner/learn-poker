@@ -1,4 +1,5 @@
 'use client';
+import { SESSION_SIZE } from '@/lib/progress/derive';
 import Link from 'next/link';
 import { useMemo } from 'react';
 import { gameById, stageHref, type GameId } from '@/content/curriculum';
@@ -23,7 +24,7 @@ export function WhatsThePlayView() {
   const pool = useMemo(() => PLAY_POOL.map((g) => ({ g, w: Math.min(gameById(g)!.stage, 3) })), []);
 
   const source: Source = useMemo(() => ({
-    kind: 'round', size: 10, scoring: 'mixed',
+    size: SESSION_SIZE, scoring: 'mixed',
     next: async (index, rand) => {
       const total = pool.reduce((a, p) => a + p.w, 0);
       for (let attempt = 0; attempt < 8; attempt++) {

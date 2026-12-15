@@ -24,14 +24,14 @@ Decide your commitment plan on the flop: at low SPR with top pair, do not bet-fo
 
 ## Worked example
 
-You 3-bet to 7.5bb from the button and the cutoff calls. Pot: 7.5 + 7.5 + 0.5 + 1 = **16.5bb**. Stacks: 100 − 7.5 = **92.5bb**.
+You 3-bet to {{size btn-vs-co 3bet}} from the button and the cutoff calls. Pot: both 3-bets plus the blinds = **{{spot-pot btn-co-3bp}}**. Stacks: **{{spot-stack btn-co-3bp}}**.
 
-SPR = 92.5 ÷ 16.5 ≈ **5.6**.
+SPR = {{spot-stack btn-co-3bp}} ÷ {{spot-pot btn-co-3bp}} ≈ **{{spr btn-co-3bp}}**.
 
-You flop **A♦ K♠ on K♥ 7♣ 3♦** (top pair, top kicker). At SPR 5.6, two bets and a call get the stacks in, and you beat many hands that will continue. Plan to get it in.
+You flop **A♦ K♠ on K♥ 7♣ 3♦** (top pair, top kicker). At SPR {{spr btn-co-3bp}}, two bets and a call get the stacks in, and you beat many hands that will continue. Plan to get it in.
 
-In a single-raised pot (5.5bb pot, 97.5bb stacks, SPR ≈ **17.7**), the same hand plays for value but not necessarily for stacks if the big blind check-raises the turn and river.
+In a single-raised pot ({{spot-pot btn-bb-srp}} pot, {{spot-stack btn-bb-srp}} stacks, SPR ≈ **{{spr btn-bb-srp}}**), the same hand plays for value but not necessarily for stacks if the big blind check-raises the turn and river.
 
 ## Play it
 
-SPR sprint shows pots and stacks: pick the SPR band and whether top pair stacks off.
+3-bet pot flop puts you in the low-SPR pot: bet sizes there are set with stacks in mind.

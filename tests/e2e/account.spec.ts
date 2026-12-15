@@ -5,7 +5,7 @@ test('guest progress merges on sign-in, syncs, exports and deletes', async ({ pa
   test.setTimeout(180_000);
   await page.goto('/g/btn-vs-bb-flop?mode=practice');
   await page.getByRole('button', { name: /^Start/ }).click();
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 5; i++) {
     await page.getByRole('group', { name: 'Actions' }).getByRole('button').first().click();
     await page.getByRole('region', { name: 'Feedback' }).getByRole('button', { name: /Next|See result/ }).click();
   }
@@ -16,7 +16,7 @@ test('guest progress merges on sign-in, syncs, exports and deletes', async ({ pa
   await expect(page.locator('.account-btn')).toBeVisible({ timeout: 30_000 });
 
   // the guest decisions reach the server
-  await expect.poll(async () => (await (await page.request.get('/api/progress')).json()).progress?.decisions?.length ?? 0, { timeout: 30_000 }).toBeGreaterThanOrEqual(10);
+  await expect.poll(async () => (await (await page.request.get('/api/progress')).json()).progress?.decisions?.length ?? 0, { timeout: 30_000 }).toBeGreaterThanOrEqual(5);
 
   // a second "device" (fresh storage, same account) pulls them down
   await page.evaluate(() => indexedDB.deleteDatabase('poker-training'));

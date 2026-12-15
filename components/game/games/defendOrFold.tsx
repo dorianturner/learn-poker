@@ -4,7 +4,9 @@ import { chartById, strategyFor } from '@/lib/poker/preflop';
 import { sampleClass, dealClass, edgeClasses } from '@/lib/poker/sample';
 import { ActionBar } from '../ActionBar';
 import { cardsText } from '../Cards';
-import { HoleCards, isAcceptable, stratText } from './preflopCommon';
+import { HoleCards, freqRows, isAcceptable, stratText } from './preflopCommon';
+import { situationById } from '@/lib/poker/situations';
+import { familyLine } from '@/lib/explain/preflop';
 import type { GameImpl } from '../types';
 
 interface Q { opener: string; hc: string; cards: Card[]; spot: string }
@@ -27,6 +29,8 @@ const game: GameImpl<Q> = {
     return {
       spot: q.spot, hand: `BB vs ${q.opener} ${q.hc} (${cardsText(q.cards)})`, action, ok: isAcceptable(chart, q.hc, action), evLost: null,
       summary: `${q.hc} vs ${q.opener}: ${stratText(chart, q.hc)}`,
+      rows: freqRows(chart, q.hc, ['fold', 'call', '3bet'], action),
+      why: familyLine(situationById(chart.id)!, q.hc),
     };
   },
   View({ q, submit, locked }) {

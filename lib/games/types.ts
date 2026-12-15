@@ -23,26 +23,28 @@ export interface Verdict {
   spot: string;
   hand: string;
   action: string; // label of what the player did
-  /** sprint facts: right or wrong */
+  /** fact games: right or wrong (null for EV-graded decisions) */
   ok: boolean | null;
   /** rounds: bb lost; null for facts */
   evLost: number | null;
   /** a pct-scored decision (Paint the range, Range bet guess) */
   pct?: number;
-  /** short line shown after a sprint answer, or the heading of round feedback */
+  /** the heading of the feedback */
   summary: string;
   rows?: FreqRow[];
   why?: string;
   /** extra lines (solve metadata etc.) */
   footnote?: string;
+  /** facts that pick the rule-of-thumb card for this spot (content/heuristics.ts) */
+  heuristic?: { heroIP?: boolean; group?: string; bigBet?: boolean; seat?: string; villain?: string; chart?: string };
+  /** what the solve does in this kind of spot overall, shown under the rule of thumb */
+  stat?: string;
 }
 
 export interface GameEngine<Q = unknown> {
   /** the next question, or null when there is nothing to deal */
   make: (ctx: MakeCtx) => Promise<Q | null> | Q | null;
   judge: (q: Q, answer: unknown) => Verdict;
-  /** decisions per round (default 10) */
-  roundSize?: number;
   /** spots that have data available (postflop games depend on solved files) */
   available?: () => Promise<string[]>;
   /** compact, stable form saved with a mistake (default: the question itself) */

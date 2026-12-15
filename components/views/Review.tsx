@@ -49,7 +49,7 @@ export function LeaksView() {
   );
 }
 
-const MISTAKE_META: GameMeta = { id: 'mistake-bank', title: 'Mistake bank', stage: 0, type: 'round', line: 'Replay your costliest saved mistakes.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost and points' };
+const MISTAKE_META: GameMeta = { id: 'mistake-bank', title: 'Mistake bank', stage: 0, line: 'Replay your costliest saved mistakes.', target: { kind: 'grade', value: 'B' }, scoredBy: 'EV lost and points' };
 
 export function MistakesView() {
   const { data, ready } = useProgress();
@@ -60,7 +60,7 @@ export function MistakesView() {
   );
   const replay = useMemo(() => [...saved].sort((a, b) => (b.evLost ?? 0.3) - (a.evLost ?? 0.3)).slice(0, 10), [saved]);
   const source: Source = useMemo(() => ({
-    kind: 'round', size: replay.length, scoring: 'mixed',
+    size: replay.length, scoring: 'mixed',
     next: async (i) => {
       for (let k = i; k < replay.length; k++) {
         const dcs = replay[k];

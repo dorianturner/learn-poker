@@ -5,7 +5,9 @@ import { RFI_SEATS } from '@/content/spots';
 import { sampleClass, dealClass, edgeClasses } from '@/lib/poker/sample';
 import { ActionBar } from '../ActionBar';
 import { cardsText } from '../Cards';
-import { HoleCards, isAcceptable, stratText } from './preflopCommon';
+import { HoleCards, freqRows, isAcceptable, stratText } from './preflopCommon';
+import { situationById } from '@/lib/poker/situations';
+import { familyLine } from '@/lib/explain/preflop';
 import type { GameImpl } from '../types';
 import type { Card } from '@/lib/poker/cards';
 
@@ -29,6 +31,8 @@ const game: GameImpl<Q> = {
     return {
       spot: q.spot, hand: `${q.seat} ${q.hc} (${cardsText(q.cards)})`, action, ok: isAcceptable(chart, q.hc, action), evLost: null,
       summary: `${q.hc} from ${q.seat}: ${stratText(chart, q.hc)}`,
+      rows: freqRows(chart, q.hc, ['fold', 'raise'], action),
+      why: familyLine(situationById(chart.id)!, q.hc),
     };
   },
   View({ q, submit, locked }) {

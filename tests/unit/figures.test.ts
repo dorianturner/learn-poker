@@ -93,3 +93,20 @@ describe('postflop stories read the solve', () => {
     expect(lineBets(n, sc)).toEqual([flop, turn]);
   });
 });
+
+describe('rules of thumb', () => {
+  it('every spot of every game has a card, with its figures filled', async () => {
+    const { heuristicFor } = await import('@/content/heuristics');
+    for (const sp of SPOTS) {
+      const h = heuristicFor(sp.id);
+      expect(h, sp.id).not.toBeNull();
+      expect(`${h!.rule} ${h!.why}`, sp.id).not.toMatch(/\{\{|NaN|undefined/);
+    }
+  });
+  it('preflop situations pick the card for their seat and spot', async () => {
+    const { heuristicFor } = await import('@/content/heuristics');
+    expect(heuristicFor('seat-bb:vs-open', { seat: 'BB', group: 'vs-open', villain: 'BTN' })!.title).toMatch(/button/);
+    expect(heuristicFor('hu-bb:vs-3bet', { chart: 'hu-bb-vs-limp-3bet', group: 'vs-3bet' })!.title).toMatch(/limp-raise/);
+    expect(heuristicFor('seat-btn:vs-3bet', { heroIP: true, group: 'vs-3bet' })!.title).toMatch(/in position/);
+  });
+});

@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { GAMES, STAGES, gameById, gateGames, gameHref, noteById, noteHref, stageHref, targetText } from '@/content/curriculum';
 import { spotsOfStage } from '@/content/spots';
-import { gameBadge, meetsTarget, nextStep, type StageStatus } from '@/lib/progress/derive';
+import { gameBadge, nextStep, standing, type StageStatus } from '@/lib/progress/derive';
 import { Icon } from '../Icon';
 import { useProgress } from '../ProgressProvider';
 
@@ -80,11 +80,12 @@ export function StageBody({ n }: { n: number }) {
             {gateGames(s).map((id) => {
               const g = gameById(id)!;
               const met = gate.met.includes(id);
-              const best = data.rounds.filter((r) => r.game === id && r.mode === 'path').some((r) => meetsTarget(g, r));
+              const st = standing(g, data.decisions);
+              const now = st.n ? (g.target.kind === 'grade' ? st.grade : `${st.score}%`) : null;
               return (
-                <li key={id} style={{ display: 'flex', justifyContent: 'space-between', padding: '4px 0', fontSize: 13 }}>
+                <li key={id} style={{ display: 'flex', justifyContent: 'space-between', gap: 8, padding: '4px 0', fontSize: 13 }}>
                   <span>{g.title}</span>
-                  <span className="mono">{met || best ? '✓ ' : ''}{targetText(g)}</span>
+                  <span className="mono">{met ? '✓ ' : now ? `${now} · ` : ''}{targetText(g)}</span>
                 </li>
               );
             })}

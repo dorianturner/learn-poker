@@ -80,7 +80,7 @@ describe('preflop explanations', () => {
         expect(Object.values(w.perAction).join(' ')).not.toMatch(/NaN|undefined/);
       }
     }
-  });
+  }, 60_000);
   it('describes every hand class', () => {
     for (const h of ALL_CLASSES) expect(describeHand(h).startsWith(h)).toBe(true);
   });

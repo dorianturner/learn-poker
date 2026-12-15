@@ -22,33 +22,31 @@ test('search finds a note and opens it with Enter', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Pot odds');
 });
 
-test('a sprint runs to its result and is saved across reloads', async ({ page }) => {
-  await page.clock.install();
-  await page.goto('/g/pot-odds-blitz?mode=practice');
+test('a session is five questions, each with a rule of thumb, and is saved across reloads', async ({ page }) => {
+  await page.goto('/g/pot-odds-blitz');
   await page.getByRole('button', { name: /^Start/ }).click();
-  await page.clock.runFor(3500);
   for (let i = 0; i < 5; i++) {
-    await page.keyboard.press(String((i % 3) + 1));
-    await page.clock.runFor(400);
+    await page.getByRole('group', { name: 'Actions' }).getByRole('button').first().click();
+    const feedback = page.getByRole('region', { name: 'Feedback' });
+    await expect(feedback).toContainText('Rule of thumb');
+    await feedback.getByRole('button', { name: /Next|See result/ }).click();
   }
-  await page.clock.runFor(50_000);
-  await expect(page.getByRole('button', { name: /Play again/ })).toBeVisible();
+  await expect(page.getByText(/Your last 5 decisions/)).toBeVisible();
   await page.reload();
   await page.goto('/progress');
-  const main = page.locator('main');
-  await expect(main.getByText('Pot odds blitz').first()).toBeVisible();
-  await expect(main.getByText(/Practice/).first()).toBeVisible();
+  await expect(page.locator('main').getByText('Pot odds').first()).toBeVisible();
 });
 
 test('a postflop round gives solver feedback and a grade', async ({ page }) => {
   await page.goto('/g/btn-vs-bb-flop?mode=practice');
   await page.getByRole('button', { name: /^Start/ }).click();
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < 5; i++) {
     const action = page.getByRole('group', { name: 'Actions' }).getByRole('button').first();
     await action.click();
     const feedback = page.getByRole('region', { name: 'Feedback' });
     await expect(feedback).toContainText(/bb/);
     await expect(feedback).toContainText(/Solved:/);
+    await expect(feedback).toContainText('Rule of thumb');
     await feedback.getByRole('button', { name: /Next|See result/ }).click();
   }
   await expect(page.getByText(/grade/i).first()).toBeVisible();

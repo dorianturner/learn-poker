@@ -218,8 +218,6 @@ table.t td.num, table.t th.num { text-align: right; }
 .hud > div:first-child { border-left: 0; }
 .hud b { display: block; font: 600 20px/1.2 var(--font-mono); }
 .hud span { font-size: 12px; color: var(--fg-muted); }
-.timer { height: 6px; background: var(--bg-muted); border-bottom: 1px solid var(--rule); }
-.timer > i { display: block; height: 100%; background: var(--fg); }
 .stage { min-height: 460px; padding: var(--s6); display: flex; flex-direction: column; gap: var(--s4); position: relative; }
 .stage.center { align-items: center; justify-content: center; text-align: center; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s2); justify-content: center; }
@@ -228,8 +226,6 @@ table.t td.num, table.t th.num { text-align: right; }
 .actions.stack .btn { justify-content: space-between; text-align: left; gap: var(--s3); min-height: 52px; height: auto; padding-top: var(--s2); padding-bottom: var(--s2); }
 .q { font-size: 20px; font-weight: 600; }
 .big { font: 600 32px/1.2 var(--font-mono); }
-.flash { font-size: 13px; min-height: 20px; }
-.count-in { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--bg); font: 600 64px var(--font-mono); z-index: 5; }
 .result-head { display: flex; align-items: baseline; gap: var(--s4); }
 .result-score { font: 600 64px/1 var(--font-mono); }
 .mistakes { width: 100%; text-align: left; }
@@ -398,3 +394,10 @@ details.explain > div { display: grid; gap: var(--s2); padding-bottom: var(--s2)
 .icon-btn:hover { background: var(--bg-muted); }
 .theme-btn { flex: none; }
 .topbar .theme-btn { margin-left: var(--s2); }
+
+/* rule of thumb after every answer, and the long-term standing on the result screen */
+.rule-card { border: 1px solid var(--rule); border-left: 3px solid var(--fg); background: var(--bg-muted); padding: var(--s3) var(--s4); display: grid; gap: 6px; font-size: 14px; }
+.rule-kicker { font: 600 11px var(--font-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--fg-muted, inherit); opacity: .75; }
+.rule-line { font-size: 15px; }
+.standing { display: grid; justify-items: center; gap: 4px; margin: var(--s2) 0 var(--s4); }
+.standing b { font-size: 28px; }

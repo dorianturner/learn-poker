@@ -6,7 +6,7 @@ import { cardsText, pick } from '@/lib/poker/cards';
 import { metaLine, rowByKey, solutions as defaultPort, type Manifest, type ScenarioMeta, type SolutionsPort, type SolvedNode, type SpotRow } from '@/lib/solutions';
 import { why } from '@/lib/explain';
 import { CLEAN_EV, evLoss } from '@/lib/scoring';
-import type { FlopClass, TurnClass } from '@/lib/poker/texture';
+import { FLOP_CLASS_LABEL, TURN_CLASS_LABEL, type FlopClass, type TurnClass } from '@/lib/poker/texture';
 import type { FreqRow, GameEngine, MakeCtx, Verdict } from './types';
 
 export interface Seats { hero: string; vill: string; stack: number }
@@ -24,6 +24,8 @@ export interface PostflopQ {
   /** the solve this spot comes from: its preflop line, pot, stacks and bet sizes */
   scenario?: ScenarioMeta;
   villainNote?: string;
+  /** what the solve does across every spot of this kind, e.g. "On paired flops the solve checks 40%, bets 33% 60%" */
+  stat?: string;
 }
 
 /** What a saved postflop mistake holds: only stable ids, resolved through the current manifest on replay. */
@@ -61,8 +63,25 @@ export function rowsFor(cfg: PostflopCfg, m: Manifest): SpotRow[] {
 
 const offeredOf = (cfg: PostflopCfg, n: SolvedNode) => (cfg.offer ? cfg.offer(n) : n.actions.map((_, i) => i));
 
+const shapeOf = (key: string) => `${scenOf(key)}/${lineOf(key).replace(/[2-9TJQKA][cdhs]/g, '*')}`;
+
+/** The solve's average play over every spot like this one: same scenario, same line, same board class. */
+export function classStat(m: Manifest, row: SpotRow, node: SolvedNode): string | undefined {
+  const turn = row[3] !== null && lineOf(row[0]).split('-').some((t) => /^[2-9TJQKA][cdhs]$/.test(t));
+  const cls = turn ? row[3]! : row[2];
+  const shape = shapeOf(row[0]);
+  const same = m.spots.filter((r) => (turn ? r[3] : r[2]) === cls && shapeOf(r[0]) === shape && r[5].length === node.actions.length);
+  if (same.length < 2) return undefined;
+  const avg = node.actions.map((_, i) => same.reduce((a, r) => a + r[5][i], 0) / same.length);
+  const fl = FLOP_CLASS_LABEL[cls as FlopClass] ?? cls;
+  const label = turn ? `${TURN_CLASS_LABEL[cls as TurnClass].toLowerCase()} turns` : `${/^[A-Z][a-z]/.test(fl) ? fl[0].toLowerCase() + fl.slice(1) : fl} flops`;
+  const parts = node.actions.map((a, i) => `${a.label.toLowerCase()} ${Math.round(avg[i] * 100)}%`);
+  return `In this solve, on ${label} (${same.length} solved), the whole range plays: ${parts.join(', ')}.`;
+}
+
 function build(cfg: PostflopCfg, m: Manifest, row: SpotRow, node: SolvedNode, heroIdx: number): PostflopQ {
   return {
+    stat: classStat(m, row, node),
     key: row[0], spot: cfg.spotOf(row), heroIdx, node, offered: offeredOf(cfg, node),
     meta: metaLine(m.scenarios[scenOf(row[0])], node), names: seatsOf(m, row[0], cfg.hero), scenario: m.scenarios[scenOf(row[0])],
   };
@@ -124,6 +143,7 @@ export function judgePostflop(q: PostflopQ, a: unknown): Verdict {
     spot: q.spot, hand: `${hand} on ${cardsText(n.board)}`, action: n.actions[chosen].label, ok: null, evLost: lost,
     summary: lost < CLEAN_EV ? `${n.actions[chosen].label}: good` : `Best: ${n.actions[best].label}`,
     rows, why: why(n, q.heroIdx, chosen, hand, q.names.vill), footnote: q.meta,
+    stat: q.stat, heuristic: { bigBet: /(^|-)b1$/.test(lineOf(q.key)) },
   };
 }
 

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { computeGates, computeSpotStates, DAY, dueSpots, stageStatuses, currentStage } from '@/lib/progress/derive';
+import { computeGates, computeSpotStates, DAY, dueSpots, stageStatuses, currentStage, standing, WINDOW } from '@/lib/progress/derive';
+import { gameById } from '@/content/curriculum';
 import type { Decision, Round } from '@/lib/progress/types';
 
 const t0 = new Date(2026, 11, 1, 12).getTime();
@@ -89,5 +90,30 @@ describe('gates', () => {
     for (const n of [2, 3, 4, 5, 6, 7, 8]) expect(fresh.get(n)).toBe('open');
     const st = stageStatuses(computeGates([], [{ gate: 1, on: true, at: t0 }, { gate: 2, on: true, at: t0 }]));
     expect(st.get(3)).toBe('in-progress');
+  });
+});
+
+describe('sessions and long-term standing', () => {
+  const facts = (game: string, good: number, total: number, at = t0) =>
+    Array.from({ length: total }, (_, i) => dec({ game, spot: `${game}:x`, evLost: null, correct: i < good, at: at + i }));
+  it('a 5-question session alone never passes a gate', () => {
+    const ds = facts('hand-ranking-duel', 5, 5);
+    expect(standing(gameById('hand-ranking-duel')!, ds).met).toBe(false);
+    expect(computeGates([round('hand-ranking-duel', { score: 100, n: 5 })], [], ds)[0].met).not.toContain('hand-ranking-duel');
+  });
+  it('the gate looks at the last 20 decisions', () => {
+    const g = gameById('hand-ranking-duel')!;
+    expect(standing(g, facts('hand-ranking-duel', 16, WINDOW)).met).toBe(true); // 80%
+    expect(standing(g, facts('hand-ranking-duel', 15, WINDOW)).met).toBe(false);
+    // old misses fall out of the window
+    const ds = [...facts('hand-ranking-duel', 0, 10), ...facts('hand-ranking-duel', 20, 20, t0 + 100)];
+    expect(standing(g, ds)).toMatchObject({ n: 20, score: 100, met: true });
+    expect(computeGates([], [], ds)[0].met).toContain('hand-ranking-duel');
+  });
+  it('EV games are graded over the window', () => {
+    const g = gameById('btn-vs-bb-flop')!;
+    const ds = Array.from({ length: WINDOW }, (_, i) => dec({ game: 'btn-vs-bb-flop', evLost: 0.02, at: t0 + i }));
+    expect(standing(g, ds)).toMatchObject({ grade: 'A', met: true });
+    expect(standing(g, ds.slice(0, 10)).met).toBe(false);
   });
 });

@@ -15,6 +15,7 @@
 //   {{adds CHART OTHER ACTION}}         hands in CHART's range that are not in OTHER's
 //   {{bet SCENARIO STREET_WHO N}}       the Nth bet size of a postflop solve ("bet btn-bb-srp flop_ip 0" -> "33%")
 //   {{spot-pot SCENARIO}} {{spot-stack SCENARIO}}  pot and stacks on the flop of a postflop solve
+//   {{spr SCENARIO}}                    stack-to-pot ratio on that flop ("5.6")
 //                                      (postflop figures need the solve manifest: server only)
 import { chartById, sizeOf, strategyFor, actionRange } from '@/lib/poker/preflop';
 import { actionShares, chartReach } from '@/lib/poker/situations';
@@ -113,6 +114,7 @@ export function figure(token: string, data: FigureData = {}): string {
     }
     case 'spot-pot': return bb(sc().pot_bb);
     case 'spot-stack': return bb(sc().stack_bb);
+    case 'spr': return (sc().stack_bb / sc().pot_bb).toFixed(1);
     default: throw new Error(`figures: unknown {{${token}}}`);
   }
 }
