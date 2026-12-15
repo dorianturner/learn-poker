@@ -1,0 +1,20 @@
+# Files that encode the rules, the architecture and the behavioural contract.
+# Changing them changes what "correct" means, so the owner reads every change.
+# Keep in sync with PROTECTED in scripts/check/pr-rules.mjs, which enforces this
+# with the `owner-approved` label (GitHub won't let a solo owner approve their own PR).
+
+/.github/                             @dorianturner
+/.claude/                             @dorianturner
+/AGENTS.md                            @dorianturner
+/CLAUDE.md                            @dorianturner
+/REVIEW.md                            @dorianturner
+/docs/ARCHITECTURE.md                 @dorianturner
+/docs/decisions/                      @dorianturner
+/.dependency-cruiser.cjs              @dorianturner
+/scripts/check/                       @dorianturner
+/tsconfig.json                        @dorianturner
+/package.json                         @dorianturner
+/db/schema.ts                         @dorianturner
+/drizzle/                             @dorianturner
+/tests/unit/contracts.test.ts         @dorianturner
+/tests/unit/server-contracts.test.ts  @dorianturner
